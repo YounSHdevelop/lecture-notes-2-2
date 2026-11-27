@@ -74,9 +74,10 @@ footer { margin-top: 32px; color: var(--muted); font-size: .82rem; }
   <div class="info">
     <h2>수업 정보</h2>
     <ul>
-      <li><strong>교재</strong> 1장 운영체제 개요 · 2장 컴퓨터의 구조 · 3장 프로세스 · 4장 스레드와 IPC · 5장 CPU 스케줄링 · 6장 임계구역과 동기화 (이론은 교재 사진 기준, 설명은 강의 녹음 기준)</li>
+      <li><strong>교재</strong> 1장 운영체제 개요 · 2장 컴퓨터의 구조 · 3장 프로세스 · 4장 스레드와 IPC · 5장 CPU 스케줄링 · 6장 임계구역과 동기화 · 7장 교착상태 · 8장 물리 메모리 관리 (7장부터는 교재 사진 없이 녹음 기준, 이론은 교재 사진 기준, 설명은 강의 녹음 기준)</li>
       <li><strong>수업</strong> 월·수 · 강의 녹음은 수업txt/운영체제 MMDD.txt (9/21과 9/28 사이 버퍼·병렬 처리 부분은 녹음 없음)</li>
       <li><strong>중간고사</strong> <b>10/21(수)</b> — 범위는 <b>6장 동기화까지</b>(10/19 수업, 교재 265쪽까지) · 시간·장소는 공지 확인</li>
+      <li><strong>기말고사</strong> 11/16 공지: 약 3주 뒤 · 범위는 <b>12장까지</b>(교재 508쪽까지), 일부는 범위에서 빼 준다고 함 — 뺄 부분은 녹음으로 확인 안 됨, 공지 확인</li>
       <li><strong>강조</strong> <b>평균 대기 시간 계산은 출제</b> · 시스템 콜 · 레지스터("꼭 외워라") · 프로세스 상태도("평생 잊지 마") · fork · 선점/비선점(별표 5개) · 동기/비동기 · 임계구역 해결 3조건 · 세마포어("오늘의 가장 핵심") · synchronized</li>
       <li><strong>안 냄</strong> 운영체제 목표·특징, 역사 연도, 커널 구조, 스케줄링 목표 — 교수님이 "읽어만 보라 / 시험 안 낸다"고 한 것은 페이지 아래 접힌 칸에만</li>
     </ul>
@@ -158,6 +159,26 @@ footer { margin-top: 32px; color: var(--muted); font-size: .82rem; }
   <ul class="weeks">
     <li><a class="week" href="1019/1019_학습자료.html" data-week="1019">
       <div class="n">10월 19일 (월) · 8주차 ① · 중간고사 범위 끝</div><h2>10만 원씩 두 번 넣었는데, 왜 통장엔 10만 원뿐일까?</h2><p>경쟁 상태 · 임계구역, 해결 3조건(상호 배제 ★), 틀린 잠금 코드 3개, 검사와 지정 · 뮤텍스, 세마포어 S 값(init · wait · post), 모니터 synchronized, 우선순위 역전 · 상속</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+  </ul>
+
+  <div class="section-title">9주차 · 7장 교착상태</div>
+  <ul class="weeks">
+    <li><a class="week" href="1028/1028_학습자료.html" data-week="1028">
+      <div class="n">10월 28일 (수) · 9주차 ② · 녹음 기준</div><h2>철학자 다섯 명이 포크를 하나씩 들고 굶는 이유는?</h2><p>교착상태 vs 기아, 식사하는 철학자, 필요조건 4가지(상호 배제 · 비선점 · 점유와 대기 · 순환 대기), 자원 할당 그래프, 예방 · 회피 · 검출, 예방 4가지가 안 되는 이유, 은행원 알고리즘 안정/불안정</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+  </ul>
+
+  <div class="section-title">10주차 · 7장 마무리 · 8장 물리 메모리 관리</div>
+  <ul class="weeks">
+    <li><a class="week" href="1102/1102_학습자료.html" data-week="1102">
+      <div class="n">11월 2일 (월) · 10주차 ① · 녹음 기준</div><h2>교착상태는 어떻게 되돌리고, 내 변수 주소는 누가 바꿔 줄까?</h2><p>검출(타임아웃 · 자원 할당 그래프), 회복 · 트랜잭션 · 체크포인트 · 롤백, OS가 메모리 뒤쪽에 있는 이유, 경계 · 한계 레지스터, 컴파일 2단계 · 분할 컴파일 · DLL, 논리 주소 vs 물리 주소 · MMU</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+    <li><a class="week" href="1104/1104_학습자료.html" data-week="1104">
+      <div class="n">11월 4일 (수) · 10주차 ② · 녹음 기준</div><h2>메모리보다 큰 프로그램은 어떻게 실행됐을까?</h2><p>메모리 오버레이(일부만 올라와도 실행 ★), 스왑 영역, 가변 분할(세그멘테이션) vs 고정 분할(페이징), 외부 · 내부 단편화, 최초 · 최적 · 최악 배치, 조각 모음, 버디 시스템</p>
       <div class="bar"><span></span></div><div class="pct">0%</div>
     </a></li>
   </ul>
