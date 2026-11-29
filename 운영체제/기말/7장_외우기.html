@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>운영체제 10월 28일 · 교착상태 외우기 정리</title>
+<title>운영체제 7장 교착상태 · 외우기 정리</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* study-html v3 · 교수님 설명을 다시 듣는 페이지 — 모든 수업 파일이 이 블록을 바이트 동일하게 공유한다 */
@@ -299,7 +299,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
 }
 </style>
 </head>
-<body data-course="운영체제" data-week="1028-외우기">
+<body data-course="운영체제" data-week="7장-외우기">
 <header class="topbar"><div class="wrap">
   <a class="home" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>운영체제</a>
   <span class="bar" aria-hidden="true"><i id="pbar"></i></span><span class="pct" id="ppct">0%</span>
@@ -309,23 +309,25 @@ body.wr-only .cloze-box>p.rv-d{display:none}
 
 <main class="wrap">
   <div class="hero">
-    <div class="eyebrow">10월 28일 (수) · 9주차 ② · 7장 교착상태 · 외우기 정리</div>
-    <h1>교착상태, 외울 건 외우고 풀 건 풀자</h1>
-    <p class="lead"><a href="1028_학습자료.html">10/28 학습자료</a>를 다 읽은 다음에 보는 정리 페이지예요. 위쪽 "외울 단어"는 <b>키워드 가리기</b>를 눌러 단어를 가린 채 떠올려 보고, 아래쪽 "이해할 것"은 순서대로 따라 풀어 보세요.</p>
+    <div class="eyebrow">기말 대비 · 7장 교착상태 전체 (10/28 + 11/2 앞부분) · 외우기 정리</div>
+    <h1>7장 교착상태, 한 장에 외우고 풀자</h1>
+    <p class="lead">7장은 <a href="../1028/1028_학습자료.html">10/28</a>에 시작해서 <a href="../1102/1102_학습자료.html">11/2</a> 앞부분(검출 · 회복)에서 끝나요. 두 수업을 7장 하나로 묶은 정리 페이지예요. 위쪽 "외울 단어"는 <b>키워드 가리기</b>를 눌러 단어를 가린 채 떠올려 보고, 아래쪽 "이해할 것"은 순서대로 따라 풀어 보세요.</p>
     <div class="goal">
       <h2>이 페이지로 하는 것</h2>
       <ol>
         <li>상호 배제 · 비선점 · 점유와 대기 · 순환 대기를 안 보고 뜻까지 말한다</li>
         <li>예방 4가지가 각각 왜 안 되는지 한 줄씩 말한다</li>
-        <li>은행원 알고리즘 표를 보고 안정 / 불안정을 직접 판정한다</li>
+        <li>검출 3가지와 회복(체크포인트 · 트랜잭션 · 롤백)을 ATM 예시로 설명한다</li>
+        <li>은행원 알고리즘 표를 보고 안정 / 불안정을 판정한다 (시간 남으면)</li>
       </ol>
-      <div class="time">약 15분 · 외울 단어 → 이해할 것 5개 → 답안 문장</div>
+      <div class="time">약 25분 · 외울 단어 → 이해할 것 7개 → 답안 문장</div>
     </div>
     <div class="exam">
       <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>교수님이 시험 얘기한 것</h2>
       <ul>
         <li>필요조건 4가지: "기억하세요" · 정보처리기사에 꽤 많이 나온다</li>
-        <li>실제론 검출만 쓰지만 시험에 예방 · 회피가 나오니 가르친다 → 예방 4가지가 <b>안 되는 이유</b>와 은행원 알고리즘</li>
+        <li>실제론 검출만 쓰지만 시험에 예방 · 회피가 나오니 가르친다 → 예방 4가지가 <b>안 되는 이유</b>, 회피(은행원 알고리즘)는 개념 위주 (10/28)</li>
+        <li>체크포인트 · 롤백: "이게 바로 데드락을 처리하는 <b>진짜 방법</b>이죠" (11/2, 294쪽)</li>
       </ul>
     </div>
     <nav class="flow" aria-label="순서">
@@ -335,7 +337,9 @@ body.wr-only .cloze-box>p.rv-d{display:none}
       <a href="#u3"><b>4</b>자원 할당 그래프</a>
       <a href="#u4"><b>5</b>예방이 안 되는 이유</a>
       <a href="#u5"><b>6</b>은행원 계산</a>
-      <a href="#ans"><b>7</b>답안 문장</a>
+      <a href="#u6"><b>7</b>검출 3가지</a>
+      <a href="#u7"><b>8</b>회복 · 롤백</a>
+      <a href="#ans"><b>9</b>답안 문장</a>
     </nav>
   </div>
 
@@ -357,18 +361,40 @@ body.wr-only .cloze-box>p.rv-d{display:none}
         <li><span class="kw">비선점</span>(non-preemptive) : 남이 쓰는 자원을 뺏을 수 없다</li>
         <li><span class="kw">점유와 대기</span>(hold and wait) : 자원 하나를 쥔 채 다른 자원을 기다린다</li>
         <li><span class="kw">순환 대기</span>(circular wait) : 기다리는 관계가 원을 이룬다</li></ul></div>
-      <div class="grp"><h4>③ 처리 방법 3가지</h4><ul>
+      <div class="grp"><h4>③ 자원 할당 그래프</h4><ul>
+        <li><span class="kw">자원 할당 그래프</span> : 프로세스와 자원의 점유 · 요청 관계를 화살표로 그린 그래프</li>
+        <li>프로세스 : <span class="kw">동그라미</span> · 자원 : <span class="kw">네모</span></li>
+        <li><span class="kw">점유</span> : 자원에서 프로세스로 향하는 실선</li>
+        <li><span class="kw">요청</span> : 프로세스에서 자원으로 향하는 점선</li>
+        <li>화살표를 따라가 <span class="kw">원</span>(사이클)이 생기면 : 순환 대기</li></ul></div>
+      <div class="grp"><h4>④ 처리 방법 3가지</h4><ul>
         <li><span class="kw">예방</span>(prevention) : 필요조건 하나를 깨서 아예 안 생기게 시스템을 바꾼다 (예방주사)</li>
         <li><span class="kw">회피</span>(avoidance) : 안정 상태를 유지할 만큼만 자원을 나눠 준다</li>
         <li><span class="kw">검출</span>(detection) : 놔뒀다가 생기면 그때 조치한다, 실제로 쓰는 방식</li></ul></div>
-      <div class="grp"><h4>④ 은행원 알고리즘 <span class="ex-t">★</span><span class="mn">우동 10인분이면 손님 10명</span></h4><ul>
+      <div class="grp"><h4>⑤ 예방 4가지가 안 되는 이유 <span class="ex-t">★</span><span class="mn">공유 · 뺏기 · 미리 다 · 번호</span></h4><ul>
+        <li>상호 배제 예방 : <span class="kw">프린터</span>를 같이 쓰면 출력이 안 된다</li>
+        <li>비선점 예방 : <span class="kw">모든 자원</span>을 뺏을 수 있게 만들 수는 없다</li>
+        <li>점유와 대기 예방(<span class="kw">All or Nothing</span>) : 쓸 자원을 미리 알 수 없고, <span class="kw">일괄 작업 시스템</span>이 된다</li>
+        <li>순환 대기 예방(자원 <span class="kw">번호</span>) : 하드디스크(3번)를 쓴 뒤 키보드(1번)를 못 쓴다</li></ul></div>
+      <div class="grp"><h4>⑥ 회피 · 은행원 알고리즘 <span class="ex-t">개념 위주</span><span class="mn">우동 10인분이면 손님 10명</span></h4><ul>
         <li><span class="kw">은행원 알고리즘</span> : 최악의 경우를 피하도록 자원을 나눠 주는 회피 방식</li>
         <li><span class="kw">안정 상태</span>(safe) : 남은 자원으로 모든 프로세스를 끝낼 수 있는 상태</li>
         <li><span class="kw">불안정 상태</span>(unsafe) : 남은 자원으로 끝낼 수 있는 프로세스가 없는 상태, 교착상태는 그중 일부</li>
         <li><span class="kw">Max</span> : 프로세스가 쓸 최대 자원 수, 시작 전에 미리 선언</li>
         <li><span class="kw">Allocation</span> : 지금 받아서 쓰고 있는 자원 수</li>
         <li><span class="kw">Expect</span> : 앞으로 더 필요한 수, Max − Allocation</li>
-        <li><span class="kw">Available</span> : 지금 남은 자원 수, 전체 − Allocation 합계</li></ul></div>
+        <li><span class="kw">Available</span> : 지금 남은 자원 수, 전체 − Allocation 합계</li>
+        <li>은행원 알고리즘의 단점 : <span class="kw">Max</span>를 미리 정하기 어렵고, 정해도 다 안 써서 자원이 논다</li></ul></div>
+      <div class="grp"><h4>⑦ 검출 3가지 (11/2, 290쪽) <span class="mn">무시 · 시간 · 그래프</span></h4><ul>
+        <li><span class="kw">아무것도 안 함</span> : 찾기 어려우니 신경 쓰지 않는다</li>
+        <li><span class="kw">타임아웃</span> : 일정 시간 응답이 없으면 교착상태로 본다 ("프로그램이 응답하지 않습니다")</li>
+        <li>타임아웃의 한계 : <span class="kw">디스크 지연 · 과부하</span>도 같은 현상이고, 닫으면 작업이 날아간다</li>
+        <li>자원 할당 그래프 검출 : 그래프에 <span class="kw">원</span>이 생기면 교착상태로 판단한다</li></ul></div>
+      <div class="grp"><h4>⑧ 회복 (11/2, 294쪽) <span class="ex-t">★ 진짜 방법</span><span class="mn">찍고 · 하고 · 되감기</span></h4><ul>
+        <li><span class="kw">회복</span> : 교착상태 프로세스를 종료하고 하나씩 <span class="kw">순차적으로</span> 다시 실행, 작업 시작 전 상태로 되돌린다</li>
+        <li><span class="kw">트랜잭션</span>(transaction) : 더 이상 쪼갤 수 없는 최소 작업 단위 (ATM 이체의 −100만과 +100만)</li>
+        <li><span class="kw">체크포인트</span> : 락을 쓰기 전에 데이터의 현재 값을 찍어 저장해 둔 지점</li>
+        <li><span class="kw">롤백</span>(rollback) : 문제가 생기면 트랜잭션 이전 시점(체크포인트)으로 되돌리는 것</li></ul></div>
       <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
     </div>
     <div class="next"><label><input type="checkbox" data-done="words">다 떠올렸어요</label><a href="#u1">이해할 것으로 →</a></div>
@@ -479,7 +505,7 @@ lock2 요청 → 기다림      lock1 요청 → 기다림
   <!-- 이해 5 -->
   <section class="ch" id="u5">
     <div class="ch-head"><span class="ch-num">이해 5</span>
-      <div><h2>은행원 알고리즘, 표 보고 안정 · 불안정 판정하기</h2><div class="sub">Expect 구하기 → Available 구하기 → 끝낼 수 있는 사람 찾기</div></div></div>
+      <div><h2>은행원 알고리즘, 표 보고 안정 · 불안정 판정하기</h2><div class="sub">시간 남으면 · 교수님이 콕 찍진 않음 ("그냥 산수입니다") · 개념과 289쪽 판정만이라도</div></div></div>
     <div class="hook"><p class="q">우동 10인분, 스파게티 20인분을 준비했으면 손님은 몇 명 받을까?</p>
       <p class="h">보통은 30명. 은행원 알고리즘은 10명. 10명이 전부 우동을 시켜도 다 줄 수 있으니까요. 최악을 피하는 게 핵심이에요.</p></div>
 
@@ -525,8 +551,50 @@ lock2 요청 → 기다림      lock1 요청 → 기다림
       <li><b>Max를 미리 정하기 어렵다</b> : 실행 전에 얼마나 쓸지 다 알 수 없다</li>
       <li><b>자원이 논다</b> : Max를 10으로 선언해도 실제로는 다 안 쓰는 경우가 많은데, 최악 기준으로 안 내주니 남는 자원을 못 쓴다</li>
     </ul>
-    <p>그래서 실제로는 <b>검출</b>을 써요. 검출 · 회복은 11/2에 이어져요.</p>
-    <div class="next"><label><input type="checkbox" data-done="u5">이해했어요</label><a href="#ans">답안 문장으로 →</a></div>
+    <p>그래서 실제로는 <b>검출</b>을 써요. 바로 다음이 검출이에요.</p>
+    <div class="next"><label><input type="checkbox" data-done="u5">이해했어요</label><a href="#u6">다음 →</a></div>
+  </section>
+
+  <!-- 이해 6 -->
+  <section class="ch" id="u6">
+    <div class="ch-head"><span class="ch-num">이해 6</span>
+      <div><h2>"프로그램이 응답하지 않습니다" 창, 그게 교착상태를 찾은 걸까?</h2><div class="sub">검출 3가지 · 타임아웃이 썩 좋지 않은 이유 (11/2, 290쪽)</div></div></div>
+    <p>예방 · 회피로 못 막고 이미 걸려 버렸다면, 먼저 "걸렸는지" 알아내야죠. 이게 <mark>검출</mark>이에요. 교수님 말로 "별거 없어요". 세 가지예요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>검출 방법</th><th>어떻게</th><th>한계</th></tr></thead>
+      <tbody>
+        <tr><td><b>아무것도 안 함</b></td><td>찾기 어려우니 나든 안 나든 신경 안 씀</td><td>당연히 좋은 방법은 아님</td></tr>
+        <tr><td><b>타임아웃</b></td><td>일정 시간 반응이 없으면 교착상태로 봄 ("프로그램이 응답하지 않습니다")</td><td>디스크가 느리거나 과부하여도 같은 창이 뜸 · 닫으면 작업이 날아감</td></tr>
+        <tr><td><b>자원 할당 그래프</b></td><td>그래프를 계속 그려 두고 원(사이클)이 생기면 교착상태로 판단</td><td>이해 3의 그 그래프, 원 = 순환 대기</td></tr>
+      </tbody></table></div>
+    <h3>타임아웃은 왜 썩 좋지 않을까?</h3>
+    <ol class="plain">
+      <li><b>오해할 수 있어요.</b> "응답하지 않습니다"는 교착상태가 아니어도 떠요. 하드디스크가 느리게 반응하거나 컴퓨터에 과부하가 걸려도 똑같거든요.</li>
+      <li><b>해결이 아니에요.</b> 그 창에서 할 수 있는 건 사실상 "프로그램 닫기"예요. 프로세스를 죽이는 거라 밤새 쓴 리포트가 날아가요.</li>
+    </ol>
+    <p>그래서 윈도우는 교착상태에 거의 손을 안 대는 것과 마찬가지예요. 그런데 은행 DB라면? 예금 기록이 날아가면 안 되죠. 그래서 "조치"가 필요해요. 그게 다음 회복이에요.</p>
+    <div class="next"><label><input type="checkbox" data-done="u6">이해했어요</label><a href="#u7">다음 →</a></div>
+  </section>
+
+  <!-- 이해 7 -->
+  <section class="ch" id="u7">
+    <div class="ch-head"><span class="ch-num">이해 7</span>
+      <div><h2>통장에서 100만 원만 빠지고 멈췄다면, 어디로 되돌려야 할까?</h2><div class="sub">★ 회복 · 트랜잭션 · 체크포인트 · 롤백, "데드락을 처리하는 진짜 방법" (11/2, 294쪽)</div></div></div>
+    <p>회복의 기본은 교착상태를 일으킨 프로세스를 <b>죽였다가 다시 시작</b>하는 거예요. 다섯 개를 한꺼번에 다시 시작하면 또 몰려서 교착상태가 나니까 <mark>하나씩 순차적으로</mark> 다시 실행해요.</p>
+    <p>더 중요한 건, 죽일 때 그 프로세스를 <mark>작업 시작 전 상태로 되돌려</mark> 놔야 한다는 거예요. 반쯤 하다 만 흔적이 남으면 안 되거든요.</p>
+    <div class="hook"><p class="q">ATM에서 A가 B에게 100만 원 이체: ① A −100만, ② B +100만</p>
+      <p class="h">①만 하고 프로세스가 죽으면? A의 돈은 사라졌는데 B에겐 안 들어왔어요. 그래서 ①과 ②는 둘 다 되거나 둘 다 안 되거나 해야 해요.</p></div>
+    <h3>순서: 찍고, 하고, 망하면 되감기</h3>
+    <ol class="plain">
+      <li><b>체크포인트</b> : 락을 쓰기 전에, 쓸 데이터의 현재 값(A, B 잔액)을 찍어서 저장해 둔다</li>
+      <li><b>트랜잭션</b> 수행 : ①과 ②를 쪼갤 수 없는 한 덩어리로 실행한다</li>
+      <li>끝까지 되면 문제없음. 중간에 교착상태 · 타임아웃이 나면 <b>롤백</b> : 체크포인트 시점으로 되돌린다</li>
+      <li>"아예 안 일어난 상태"가 됐으니 처음부터 다시 시도한다</li>
+    </ol>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"롤백은 교착상태가 난 바로 그 시점으로 되돌리는 것"</div><div class="o"><b>○ 맞는 답</b><br>트랜잭션 이전 시점(체크포인트)으로 되돌려 아예 안 일어난 상태로 만드는 것. A도 B도 이체 전 금액</div></div>
+    <p>왜 DB가 이렇게 공들일까요? DB는 락을 쓰니까 교착상태가 늘 생길 수 있는데, 데이터가 굉장히 중요하고 매번 찾아낼 수도 없으니 "체크포인트 만들고 시작, 문제 생기면 롤백"을 써요.</p>
+    <div class="prof"><span class="av">교수</span><div class="bubble">데드락을 매번 찾아낼 수가 없으니까 체크포인트를 만들어서 트랜잭션을 시작해. 중간에 데드락이 걸려서 문제가 생기면 롤백을 시켜서 원래 지점으로 돌아가는 방식을 사용합니다. 이게 바로 우리가 데드락을 처리하는 진짜 방법이죠.<small>11/2 강의 중 (말을 조금 다듬음)</small></div></div>
+    <div class="next"><label><input type="checkbox" data-done="u7">이해했어요</label><a href="#ans">답안 문장으로 →</a></div>
   </section>
 
   <!-- 답안 문장 -->
@@ -542,21 +610,29 @@ lock2 요청 → 기다림      lock1 요청 → 기다림
     <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>회피</span>
       <p>회피는 시스템이 항상 안정 상태를 유지하도록 자원을 할당하는 방법이며, 대표적인 것이 은행원 알고리즘이다.</p>
       <div class="mn">외우는 법: <b>Expect = Max − Allocation, 남은 걸로 한 명이라도 끝나면 이어서 계산</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>검출</span>
+      <p>교착상태 검출 방법에는 아무것도 하지 않는 방법, 일정 시간 응답이 없으면 교착상태로 보는 타임아웃 방법, 자원 할당 그래프에 원(사이클)이 생기면 교착상태로 판단하는 방법이 있다. 타임아웃은 디스크 지연이나 과부하에서도 같은 현상이 나타나 정확하지 않다.</p>
+      <div class="mn">외우는 법: <b>무시 · 시간 · 그래프</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>회복</span>
+      <p>교착상태 회복은 프로세스를 종료한 뒤 순차적으로 다시 실행하는 것으로, 작업 시작 전 상태로 되돌려야 한다. 데이터베이스는 잠금을 쓰기 전 현재 값을 저장하는 체크포인트를 만든 뒤 트랜잭션을 수행하고, 문제가 생기면 체크포인트 시점으로 되돌리는 롤백을 한다.</p>
+      <div class="mn">외우는 법: <b>찍고(체크포인트) · 하고(트랜잭션) · 망하면 되감기(롤백)</b></div></div>
 
     <div class="box">
       <h3 style="margin-top:0">마지막 5분: 화면 덮고 공책에 쓰기</h3>
       <ol class="plain">
         <li>상 · 비 · 점 · 순 네 개의 이름과 뜻</li>
         <li>예방 4가지가 각각 왜 안 되는지 한 줄씩</li>
-        <li>289쪽 표가 왜 불안정인지 (Available과 Expect 숫자로)</li>
+        <li>검출 3가지, 타임아웃이 썩 좋지 않은 이유 2개</li>
+        <li>ATM 이체로 체크포인트 · 트랜잭션 · 롤백 순서</li>
+        <li>(시간 남으면) 289쪽 표가 왜 불안정인지</li>
       </ol>
       <p style="margin-bottom:0">다 쓴 다음 위로 올라가 맞춰 보세요. 틀린 것만 다시 보면 돼요.</p>
     </div>
-    <div class="next"><label><input type="checkbox" data-done="ans">공책에 다 써 봤어요</label><a href="1028_학습자료.html">학습자료로 돌아가기 →</a></div>
+    <div class="next"><label><input type="checkbox" data-done="ans">공책에 다 써 봤어요</label><a href="../index.html">과목 홈으로 →</a></div>
   </section>
 </main>
 
-<footer>운영체제 · 10월 28일 (수) · 7장 교착상태 외우기 정리 · 진행률은 이 브라우저에만 저장됩니다.</footer>
+<footer>운영체제 · 7장 교착상태 (10/28 · 11/2) 외우기 정리 · 진행률은 이 브라우저에만 저장됩니다.</footer>
 <script>
 /* study-html v3 공통 스크립트 */
 (function () {
