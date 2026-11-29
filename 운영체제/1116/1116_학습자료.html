@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운영체제 11월 16일 · 연관 매핑(TLB), 다단계 매핑, 세그멘테이션, 가상 메모리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* study-html v3 · 교수님 설명을 다시 듣는 페이지 — 모든 수업 파일이 이 블록을 바이트 동일하게 공유한다 */
+:root{
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,"D2Coding",monospace;
+  --bg:#F5F7F6; --surface:#FFFFFF; --ink:#1A2523; --ink-2:#4A5754; --ink-3:#6E7B78; --line:#E3E8E6;
+  --teal:#0F766E; --teal-soft:#E6F4F1; --teal-ink:#0B5C55;
+  --exam:#B45309; --exam-soft:#FFF4DC; --exam-line:#F5C772;
+  --mark:#FDE68A; --mark-ink:#3B2F05;
+  --ok:#15803D; --ok-soft:#E8F6EC; --no:#B91C1C; --no-soft:#FDECEC;
+  --code-bg:#1E2A28; --code-ink:#E6EEEC; --code-hl:#FDE68A; --code-dim:#8FA39F;
+  --r:14px;
+}
+:root[data-theme="dark"]{
+  --bg:#111716; --surface:#18201F; --ink:#E8EEEC; --ink-2:#B4C0BD; --ink-3:#8D9A97; --line:#2A3533;
+  --teal:#2DD4BF; --teal-soft:#14302C; --teal-ink:#5EEAD4;
+  --exam:#FBBF24; --exam-soft:#2E2512; --exam-line:#6B5220;
+  --mark:#6B5A1E; --mark-ink:#FDE68A;
+  --ok:#4ADE80; --ok-soft:#14291B; --no:#F87171; --no-soft:#2E1616;
+  --code-bg:#0B1110;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:.9em;background:var(--teal-soft);color:var(--teal-ink);border-radius:5px;padding:1px 5px}
+a{color:var(--teal)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon[hidden]{display:none}
+button{font-family:inherit}
+
+/* 상단 바 */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:52px;font-size:14px}
+.topbar .home{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden;min-width:40px}
+.topbar .bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.topbar .pct{color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.tbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:8px;height:34px;width:34px;cursor:pointer;display:grid;place-items:center;flex:none}
+.tbtn:hover{color:var(--ink);border-color:var(--ink-3)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* 히어로 */
+.hero{padding:40px 0 8px}
+.eyebrow{font-size:14px;color:var(--teal);font-weight:600}
+.hero h1{font-size:clamp(26px,5vw,32px);line-height:1.3;margin:6px 0 12px;letter-spacing:-.02em}
+.hero .lead{font-size:18px;color:var(--ink-2);margin:0 0 24px}
+.goal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.goal h2{margin:0 0 8px;font-size:15px;color:var(--ink-3);font-weight:600}
+.goal ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.goal li{counter-increment:g;display:flex;gap:12px;padding:5px 0;font-weight:500}
+.goal li::before{content:counter(g);flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal-soft);color:var(--teal-ink);font-size:14px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.goal .time{margin-top:10px;font-size:14px;color:var(--ink-3)}
+.exam{background:var(--exam-soft);border:2px solid var(--exam-line);border-radius:var(--r);padding:14px 20px;margin-top:14px}
+.exam h2{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;font-weight:800;color:var(--exam);letter-spacing:.04em}
+.exam ul{margin:0;padding-left:18px;font-size:16px}
+.exam li{margin:2px 0}
+
+/* 오늘의 흐름 = 목차 */
+.flow{display:flex;gap:8px;margin:24px 0 8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.flow a{flex:1 0 118px;text-decoration:none;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;transition:border-color .15s,background .15s}
+.flow a b{display:block;color:var(--teal);font-size:12px}
+.flow a:hover{border-color:var(--teal)}
+.flow a.done{border-color:var(--teal);background:var(--teal-soft)}
+.flow a.done b::after{content:" ✓"}
+.flow a.active{box-shadow:inset 0 -3px 0 var(--teal)}
+
+/* 장면 */
+.ch{padding:48px 0 8px}
+.ch-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.ch-num{flex:none;font-size:14px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:10px;padding:6px 10px;margin-top:4px;white-space:nowrap}
+.ch-head h2{margin:0;font-size:clamp(21px,4vw,26px);line-height:1.35;letter-spacing:-.02em}
+.ch-head .sub{color:var(--ink-3);font-size:15px;margin-top:4px}
+.ch h3{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}
+.ch p{margin:0 0 16px}
+.ch ul.plain,.ch ol.plain{margin:0 0 16px;padding-left:22px}
+.ch ul.plain li,.ch ol.plain li{margin:4px 0}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 2px;font-weight:600}
+
+.hook{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 20px}
+.hook .q{font-size:19px;font-weight:700;margin:0 0 4px;line-height:1.5}
+.hook .h{color:var(--ink-3);font-size:15px;margin:0}
+
+.prof{display:flex;gap:12px;margin:20px 0}
+.prof .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+:root[data-theme="dark"] .prof .av{color:#062b27}
+.prof .bubble{background:var(--teal-soft);border-radius:4px 14px 14px 14px;padding:12px 16px;font-size:16px;color:var(--teal-ink);flex:1}
+.prof .bubble small{display:block;color:var(--ink-3);font-size:12px;margin-top:4px}
+
+.analogy{border-left:4px solid var(--teal);padding:4px 0 4px 16px;margin:20px 0;color:var(--ink-2)}
+.analogy b{color:var(--ink)}
+
+.code{background:var(--code-bg);color:var(--code-ink);border-radius:var(--r);padding:16px 18px;font-size:14.5px;line-height:1.7;overflow-x:auto;margin:16px 0 8px;white-space:pre}
+.code .c{color:var(--code-dim)}
+.code .hl{background:color-mix(in srgb,var(--code-hl) 22%,transparent);color:var(--code-hl);border-radius:4px;padding:0 3px}
+.code .file{display:block;color:var(--code-dim);font-size:12px;margin-bottom:6px;letter-spacing:.03em}
+.anno{list-style:none;margin:0 0 20px;padding:0}
+.anno li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.anno li:last-child{border:0}
+.anno .k{flex:none;font-family:var(--mono);font-size:14px;background:var(--mark);color:var(--mark-ink);border-radius:5px;padding:1px 7px;height:fit-content;margin-top:3px;max-width:45%;overflow-wrap:anywhere}
+
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:20px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig svg text{font-family:var(--font)}
+.fig figcaption{font-size:14px;color:var(--ink-3);text-align:center;margin-top:8px}
+
+.table-wrap{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-wrap table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+.table-wrap th,.table-wrap td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.table-wrap th{background:var(--teal-soft);color:var(--teal-ink);font-weight:700;white-space:nowrap}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap td.hl,.table-wrap th.hl{background:color-mix(in srgb,var(--mark) 45%,transparent)}
+.table-wrap caption{caption-side:bottom;font-size:13px;color:var(--ink-3);padding:8px;text-align:left}
+
+.key{background:var(--exam-soft);border:2px solid var(--exam-line);border-radius:var(--r);padding:16px 20px;margin:24px 0}
+.key .lbl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--exam);letter-spacing:.04em}
+.key .lbl svg,.exam h2 svg{width:16px;height:16px;fill:currentColor}
+.key p{margin:6px 0 0;font-size:18px;font-weight:700;line-height:1.55}
+.key .mn{margin-top:8px;font-size:15px;color:var(--ink-2);font-weight:500}
+.key .mn b{color:var(--exam)}
+
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 24px}
+.vs>div{border-radius:12px;padding:12px 14px;font-size:15px}
+.vs .x{background:var(--no-soft)} .vs .o{background:var(--ok-soft)}
+.vs>div>b:first-child{display:block;font-size:13px}
+.vs .x>b:first-child{color:var(--no)} .vs .o>b:first-child{color:var(--ok)}
+@media(max-width:560px){.vs{grid-template-columns:1fr}}
+
+.check{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:24px 0}
+.check .lbl{font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.04em}
+.check .q{font-weight:700;margin:4px 0 12px}
+.check .opts{display:grid;gap:8px}
+.check .o{text-align:left;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.5;transition:border-color .15s,background .15s}
+.check .o:hover{border-color:var(--teal)}
+.check .o.right{border-color:var(--ok);background:var(--ok-soft)}
+.check .o.wrong{border-color:var(--no);background:var(--no-soft)}
+.check .fb{display:none;margin-top:12px;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
+.check .fb b{color:var(--ink)}
+.check.answered .fb{display:block}
+.check.answered .o{cursor:default}
+
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 0;padding:12px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);font-size:15px}
+.next label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;min-height:32px}
+.next input{width:20px;height:20px;accent-color:var(--teal);cursor:pointer}
+.next a{color:var(--teal);text-decoration:none;font-weight:600}
+
+/* 시험 직전 복습 */
+.review{border-top:2px solid var(--line);margin-top:48px}
+.rv-h{display:flex;align-items:baseline;gap:8px;font-size:19px;margin:36px 0 6px}
+.rv-h small{font-size:14px;color:var(--ink-3);font-weight:500}
+.rv-d{color:var(--ink-3);font-size:15px;margin:0 0 12px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme="dark"] .btn.pri{color:#062b27}
+
+/* 공책 정리 칸 (코넬식, 스크립트가 장면의 "시험엔 이렇게"로 채움) */
+.nb{padding:0;overflow:hidden}
+.nb-head,.nb-row{display:grid;grid-template-columns:34% 1fr}
+.nb-head{background:var(--teal-soft);color:var(--teal-ink);font-weight:700;font-size:14px}
+.nb-head span{padding:10px 16px}
+.nb-head span+span{border-left:2px solid var(--teal)}
+.nb-row{border-top:1px solid var(--line)}
+.nb-q{padding:14px 16px;font-weight:700;font-size:15px;line-height:1.55;display:flex;gap:8px}
+.nb-n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;margin-top:1px}
+:root[data-theme="dark"] .nb-n{color:#062b27}
+.nb-a{position:relative;padding:14px 16px 40px;border-left:2px solid var(--teal);font-size:15.5px;line-height:1.75}
+.nb-a p{margin:0}
+.nb-sub{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--ink-3)}
+.nb-draw li{margin:4px 0}
+.nb-mn{margin-top:6px;font-size:13.5px;font-weight:700;color:var(--exam)}
+.nb-ok{position:absolute;right:12px;bottom:8px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);cursor:pointer}
+.nb-ok input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer}
+.nb-row.done .nb-q{color:var(--ink-3)}
+.nb.hide .nb-a:not(.open){background:var(--bg);cursor:pointer}
+.nb.hide .nb-a:not(.open) .nb-txt,.nb.hide .nb-a:not(.open) .nb-txt *{color:transparent!important;background:none!important;user-select:none}
+.nb.hide .nb-a:not(.open)::before{content:"눌러서 답 확인";position:absolute;left:16px;top:14px;font-size:13px;color:var(--ink-3)}
+.nb-draw,.nb-sum{border-top:1px solid var(--line);padding:14px 16px;font-size:15px}
+.nb-draw ol{margin:6px 0 0;padding-left:20px}
+.nb-sum p{margin:6px 0 0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:10px;color:var(--ink-2)}
+.nb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 16px 16px}
+.nb-foot .btns{margin-top:14px}
+.nb-count{margin-top:14px;font-size:14px;color:var(--teal-ink);font-weight:700}
+@media(max-width:640px){
+  .nb-head{display:none}
+  .nb-row{grid-template-columns:1fr}
+  .nb-a{border-left:0;border-top:1px dashed var(--line)}
+}
+
+.sheet .grp{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sheet .grp:last-of-type{border-bottom:0}
+.sheet h4{margin:0 0 6px;font-size:16px}
+.sheet ul{margin:0;padding-left:20px;font-size:15.5px}
+.sheet li{margin:3px 0}
+.sheet .kw{font-weight:700;background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 2px;border-radius:2px;transition:color .15s}
+.sheet .mn{display:inline-block;font-size:13px;font-weight:700;color:var(--exam);background:var(--exam-soft);border-radius:6px;padding:0 7px;margin-left:4px}
+.sheet .ex-t{color:var(--exam);font-weight:800;font-size:14px}
+.sheet .legend{font-size:13px;color:var(--ink-3);margin:0 0 6px}
+.sheet.hide .kw{color:transparent;background:var(--mark);cursor:pointer;user-select:none}
+.sheet.hide .kw.open{color:var(--mark-ink)}
+
+.cloze-box p{margin:0;line-height:2.1}
+.cloze{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--teal);color:transparent;background:var(--teal-soft);border-radius:4px 4px 0 0;padding:0 6px;cursor:pointer;line-height:1.5;transition:color .15s}
+.cloze.open{color:var(--teal-ink);font-weight:700}
+.cloze{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+
+.fc-top{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-3);margin-bottom:10px}
+.fc-stage{perspective:1200px}
+.fc-card{all:unset;display:block;width:100%;min-height:190px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .35s}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-card:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:var(--r)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;justify-content:center;border:1.5px solid var(--line);background:var(--bg)}
+.fc-face.back{transform:rotateY(180deg);background:var(--teal-soft);border-color:var(--teal)}
+.fc-face .lbl{font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.06em;margin-bottom:6px}
+.fc-face .txt{font-size:17px;font-weight:600;line-height:1.6}
+.fc-items,.fc-print{display:none}
+.fc-keys{font-size:13px;color:var(--ink-3);margin-top:8px}
+
+.quiz .q{padding:16px 0;border-bottom:1px solid var(--line)}
+.quiz .q:first-child{padding-top:0}
+.quiz .qt{font-weight:700;margin:0 0 10px}
+.quiz .qt b{color:var(--teal);margin-right:4px}
+.quiz .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:16px;line-height:1.5}
+.quiz .opt:hover{border-color:var(--teal)}
+.quiz .opt input{margin-top:5px;accent-color:var(--teal);flex:none}
+.quiz .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.quiz .opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.quiz .explain{display:none;margin-top:10px;font-size:15px;color:var(--ink-2);background:var(--bg);border-radius:10px;padding:10px 14px}
+.quiz .q.graded .explain{display:block}
+.quiz-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.quiz-foot [data-quiz-score]{font-weight:800;color:var(--teal)}
+.quiz-foot [data-quiz-score].perfect{color:var(--ok)}
+
+.explain-box .eq{font-weight:700;margin:0 0 10px}
+.explain-box textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.explain-box .eb-foot{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink-3)}
+.model-answer{display:none;margin-top:12px;background:var(--teal-soft);color:var(--ink);border-radius:10px;padding:12px 16px;font-size:15.5px}
+.model-answer.open{display:block}
+
+details.ref{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 20px;margin-top:36px}
+details.ref summary{cursor:pointer;padding:16px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref summary::after{content:"펼치기";font-size:13px;color:var(--ink-3);font-weight:500}
+details.ref[open] summary::after{content:"접기"}
+details.ref summary small{font-weight:500;color:var(--ink-3);font-size:14px}
+details.ref .ref-body{padding-bottom:16px;font-size:16px}
+details.ref h4{margin:16px 0 6px;font-size:16px}
+details.ref p{margin:0 0 10px}
+
+footer{color:var(--ink-3);font-size:13px;padding:48px 0 64px;text-align:center}
+
+@media(max-width:560px){
+  body{font-size:16.5px}
+  .hero{padding-top:28px}
+  .ch{padding-top:40px}
+  .ch-head{flex-direction:column;gap:8px}
+  .ch-num{margin-top:0}
+  .goal,.hook,.check,.key,.box{padding-left:16px;padding-right:16px}
+}
+/* 틀린 문제 체크 (연습문제 페이지만, data-week가 "연습문제"로 시작) */
+.wr-btn{margin-left:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-3);border-radius:8px;padding:0 9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:30px;vertical-align:middle;white-space:nowrap}
+.wr-btn:hover{border-color:var(--no);color:var(--no)}
+li.wrong{background:var(--no-soft);box-shadow:inset 3px 0 0 var(--no);border-radius:6px;padding-left:8px}
+li.wrong>.wr-btn{border-color:var(--no);background:var(--no);color:#fff}
+:root[data-theme="dark"] li.wrong>.wr-btn{color:#2e1616}
+body.wr-on{padding-bottom:84px}
+.wr-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 32px);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.wr-bar b{color:var(--no);font-variant-numeric:tabular-nums}
+.wr-bar .btn{min-height:36px;padding:5px 12px;font-size:14px}
+.wr-bar .btn[disabled]{opacity:.45;cursor:not-allowed}
+body.wr-only .cloze-box li:not(.wrong):not(.wr-has),body.wr-only main>section.ch:not(.wr-has),body.wr-only .flow{display:none}
+body.wr-only .cloze-box>p.rv-d{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .wr-btn,.wr-bar{display:none!important}
+  .topbar,.flow,.next,.btns,.btn,.quiz-foot,.fc-stage,.fc-top,.fc-keys,.eb-foot,textarea{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .fc-print{display:block}
+  .check .fb,.quiz .explain,.model-answer{display:block}
+  .cloze{color:inherit}
+  .ch{break-inside:auto;padding-top:20px}
+  .key,.check,.fig,.table-wrap{break-inside:avoid}
+  .nb-ok,.nb-count,.nb-foot{display:none!important}
+  .nb .nb-a .nb-txt,.nb .nb-a .nb-txt *{color:inherit!important}
+  .nb .nb-a::before{content:none!important}
+  .nb-row{break-inside:avoid}
+  body.print-nb main>:not(#review),body.print-nb #review>:not(.nb-wrap),body.print-nb footer{display:none!important}
+  body.print-nb .review{border-top:0;margin-top:0}
+}
+</style>
+</head>
+<body data-course="운영체제" data-week="1116">
+<header class="topbar"><div class="wrap">
+  <a class="home" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>운영체제</a>
+  <span class="bar" aria-hidden="true"><i id="pbar"></i></span><span class="pct" id="ppct">0%</span>
+  <button class="tbtn" id="btn-print" type="button" aria-label="인쇄"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg></button>
+  <button class="tbtn" id="btn-theme" type="button" aria-label="다크 모드 전환"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">11월 16일 (월) · 12주차 ① · 9장 가상 메모리 기초 · 교재 사진 없음 · 녹음 기준</div>
+    <h1>페이지 테이블이 메모리에 있으면, 주소 하나 바꿀 때마다 느려지지 않을까?</h1>
+    <p class="lead">지난 시간(11/9)에 페이징으로 주소를 P(페이지 번호)와 D(거리)로 나누고, 페이지 테이블이 생각보다 엄청 크다는 걸 봤죠. 오늘은 354쪽 <b>연관 매핑</b>부터 시작해서, 그 큰 테이블을 <b>빠르게</b>(TLB) 그리고 <b>작게</b>(다단계 매핑) 쓰는 방법, 세그멘테이션에서 주소가 범위를 넘으면 생기는 <b>트랩</b>, 그리고 마지막으로 현대 OS가 다 쓰는 <b>가상 메모리 시스템</b>의 첫 부분까지 가는 날이에요. 중간에 <b>기말고사 범위 공지</b>도 있었어요.</p>
+    <div class="goal">
+      <h2>이 페이지를 다 보면 할 수 있는 것</h2>
+      <ol>
+        <li>연관 매핑과 TLB가 왜 필요한지, TLB 히트와 미스 때 무슨 일이 생기는지 설명할 수 있다</li>
+        <li>다단계 매핑의 정의를 쓰고, 상위 테이블을 보고 어느 페이지가 어디 있는지(또는 아직 안 만들어졌는지) 찾을 수 있다</li>
+        <li>세그먼트 테이블(시작 주소 · 크기)로 주소를 변환하고, 범위를 넘으면 트랩(세그멘테이션 폴트)이 난다는 걸 판단할 수 있다</li>
+        <li>가상 메모리 시스템이 무엇이고, 가상 메모리 크기가 무엇으로 정해지는지 말할 수 있다</li>
+      </ol>
+      <div class="time">약 30분 · 장면 6개 · 장면마다 확인 문제 1개</div>
+    </div>
+    <div class="exam">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>교수님이 시험 얘기한 것</h2>
+      <ul>
+        <li><b>기말고사 공지 [33:06~34:19]</b> — 약 <b>3주</b> 남음. 범위는 <b>12장까지, 1쪽부터 508쪽까지</b>. "내가 양심이 있으니까 <b>이만큼은 시험 범위에서 뺀다</b>"고 했지만, <b>어디를 빼는지는 녹음으로 확인 안 됨</b>(책을 보여 주며 말한 것으로 보여요. 수업 들은 친구에게 꼭 확인하세요)</li>
+        <li><b>연관 매핑</b> — "<b>별표</b> 해 놓으세요" [04:46]. 캐시해 온 페이지 테이블의 이름이 <b>TLB</b> [05:21]</li>
+        <li><b>다단계 매핑 정의</b> — 359쪽 위에 정의, "일정 영역으로 묶고 상위 테이블을 하나 더 만드는 방법" [13:39~13:50]</li>
+        <li><b>361쪽 표 9-1</b> (직접 · 연관 · 역 · 다단계 매핑 비교) — "시험 보러 오실 때 한번 읽어 보고 오시면" [18:19]</li>
+        <li><b>트랩</b> — 세그먼트 크기를 넘는 주소를 요청하면 나는 오류, "<b>별표</b> 해 놓으십시오" [29:57~30:13]. 유닉스에선 <b>세그멘테이션 폴트</b>로 보임 [31:48]</li>
+      </ul>
+    </div>
+    <nav class="flow" aria-label="오늘의 흐름">
+      <a href="#c1"><b>장면 1</b>연관 매핑 · TLB</a>
+      <a href="#c2"><b>장면 2</b>역매핑 · 다단계 매핑</a>
+      <a href="#c3"><b>장면 3</b>캐시 매핑 3가지</a>
+      <a href="#c4"><b>장면 4</b>세그멘테이션 · 트랩</a>
+      <a href="#c5"><b>장면 5</b>가상 메모리 시스템</a>
+      <a href="#c6"><b>장면 6</b>C 드라이브는 왜 비워야 해?</a>
+      <a href="#review"><b>복습</b>시험 직전 정리</a>
+    </nav>
+  </div>
+
+  <!-- 장면 1 -->
+  <section class="ch" id="c1">
+    <div class="ch-head"><span class="ch-num">장면 1</span>
+      <div><h2>주소 하나 바꾸는데 메모리를 왔다 갔다 하면 얼마나 느려질까?</h2><div class="sub">직접 매핑 · ★ 연관 매핑(associative mapping) · TLB · TLB 히트 / 미스 · 354쪽</div></div></div>
+
+    <div class="hook"><p class="q">CPU 안에서는 1클락, 메모리에서 가져오면 최소 5클락. 그럼 몇 배 느려질까요?</p>
+      <p class="h">교수님 계산으로 <b>5배</b>예요. 그런데 주소를 바꿀 때마다 쓰는 페이지 테이블이 바로 그 느린 메모리에 있어요.</p></div>
+
+    <p>복습부터 해요. 프로세스가 논리 주소 100번지를 달라고 하면, MMU(메모리 관리자)는 이걸 물리 주소(예: 130번지)로 바꿔야 하죠. 바꾸려면 <b>페이지 테이블</b>을 봐야 하는데, 이 테이블은 <b>메모리의 OS 영역</b>에 있어요.</p>
+    <p>문제는 속도예요. MMU가 주소를 바꾸는 일 자체는 <b>클락 한 번</b>이면 돼요. 그런데 메모리에서 뭘 가져오려면 MMU가 가고 싶은 위치를 MAR(메모리 주소 레지스터)에 놓고, 메모리가 그 위치의 데이터를 꺼내 주고, MMU가 그걸 가져가는 동안 <b>적어도 4~5클락</b>이 걸린대요. 주소 하나 바꿀 때마다 이러면 전부 5배 느려지는 거죠.</p>
+    <p>그래서 나온 방법이에요. 페이지 테이블 <b>전체</b>는 메모리에 두되, 그중 <b>일부를 미리 캐시해서</b> MMU 쪽, 즉 <b>CPU 안쪽</b>에 갖다 놓는 거예요. 이 방식을 <mark>연관 매핑</mark>이라고 하고, CPU 안으로 캐시해 온 그 테이블의 이름이 <mark>TLB</mark>예요. 지난 시간까지 본 "페이지 테이블 전체를 메모리에 두고 보는" 방식은 <mark>직접 매핑</mark>(direct mapping)이라고 불러요.</p>
+
+    <div class="prof"><span class="av">교수</span><div class="bubble">페이지 맵 테이블에 있는 일부를 캐시해서 MMU 쪽에 갖다 놓습니다. 그런 방식을 뭐라고 합니까? 연관 매핑이라고 합니다. 별표 해 놓으세요. 가장 흔히 쓰이는 방법이겠죠.<small>11/16 강의 중 (말을 조금 다듬음)</small></div></div>
+
+    <h3>TLB 히트 · TLB 미스</h3>
+    <p>캐시를 쓰는 것과 똑같아요. 주소를 바꿀 땐 먼저 <b>TLB부터</b> 봐요. TLB엔 전체가 아니라 일부만 들어 있으니까 안을 다 뒤져 봐야 하죠.</p>
+    <ul class="plain">
+      <li><mark>TLB 히트</mark> : 원하는 페이지 정보가 TLB에 있음. 클락 한 번 만에 주소 변환이 끝나서 아주 유리해요.</li>
+      <li><mark>TLB 미스</mark> : TLB에 없음. 실제 메모리로 가서 전체 페이지 테이블을 뒤져 값을 가져온 다음에 변환해야 해요. 4~5배 이상 시간이 걸려요.</li>
+    </ul>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 250" role="img" aria-label="TLB 동작: 논리 주소가 들어오면 CPU 안의 MMU가 먼저 TLB를 찾는다. 히트면 1클락에 물리 주소로 변환, 미스면 메모리 OS 영역의 전체 페이지 테이블을 찾아서 변환하는데 4~5클락 이상 걸린다">
+        <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--teal)"/></marker>
+          <marker id="a1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--exam)"/></marker></defs>
+        <rect x="20" y="30" width="300" height="190" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="170" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-2)">CPU 안쪽 (빠름)</text>
+        <rect x="40" y="50" width="110" height="44" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="95" y="77" text-anchor="middle" font-size="13" fill="var(--ink)">논리 주소</text>
+        <rect x="190" y="50" width="110" height="44" rx="6" fill="var(--teal)"/>
+        <text x="245" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)">MMU</text>
+        <rect x="190" y="124" width="110" height="62" rx="6" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="2"/>
+        <text x="245" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="var(--exam)">TLB</text>
+        <text x="245" y="170" text-anchor="middle" font-size="11.5" fill="var(--exam)">테이블 일부 캐시</text>
+        <path d="M150 72 L186 72" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+        <path d="M245 94 L245 120" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+        <text x="110" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ok)">히트</text>
+        <text x="110" y="170" text-anchor="middle" font-size="12" fill="var(--ok)">1클락에 변환 끝</text>
+        <rect x="400" y="30" width="220" height="190" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="510" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-2)">메인 메모리 (느림)</text>
+        <rect x="420" y="100" width="180" height="90" rx="6" fill="var(--teal-soft)"/>
+        <text x="510" y="132" text-anchor="middle" font-size="12" fill="var(--teal-ink)">OS 영역</text>
+        <text x="510" y="156" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--teal-ink)">전체 페이지 테이블</text>
+        <path d="M300 155 L416 145" stroke="var(--exam)" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#a1e)"/>
+        <text x="358" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--exam)">미스</text>
+        <text x="510" y="210" text-anchor="middle" font-size="12" fill="var(--exam)">4~5클락 이상</text>
+        <text x="320" y="244" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--teal-ink)">먼저 TLB를 보고, 없을 때만 메모리로 간다</text>
+      </svg>
+      <figcaption>자주 쓰는 페이지 정보는 CPU 안(TLB)에, 전체는 메모리에</figcaption>
+    </figure>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>연관 매핑은 메모리에 있는 페이지 테이블의 일부를 CPU 안쪽(MMU)의 TLB에 캐시해 두고, 주소 변환 시 먼저 TLB를 찾아 있으면(TLB 히트) 바로 변환하고 없으면(TLB 미스) 메모리의 전체 페이지 테이블을 찾아 변환하는 방식이다.</p>
+      <div class="mn">외우는 법: <b>전체는 메모리(직접 매핑), 일부는 CPU 안 TLB(연관 매핑)</b> · <b>히트 1클락 / 미스 5배</b></div></div>
+
+    <div class="check" data-id="k1" data-answer="2"><div class="lbl">바로 확인</div>
+      <div class="q">주소를 변환하려는데 필요한 페이지 정보가 TLB에 없었다(TLB 미스). 다음에 일어나는 일은?</div>
+      <div class="opts">
+        <button class="o">주소 변환을 멈추고 프로세스를 강제 종료한다</button>
+        <button class="o">TLB를 처음부터 다시 만든 뒤 1클락에 변환한다</button>
+        <button class="o">메모리로 가서 전체 페이지 테이블을 찾아 변환한다 (시간이 더 걸림)</button></div>
+      <div class="fb">TLB엔 <b>일부</b>만 있으니 없을 수도 있어요. 그땐 메모리의 <b>전체 페이지 테이블</b>을 뒤져서 바꿔요. 메모리는 느리니까 4~5배 이상 걸리죠. 프로세스를 죽이는 건 장면 4의 <b>트랩</b> 얘기예요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c1">이해했어요</label><a href="#c2">다음 장면 →</a></div>
+  </section>
+
+  <!-- 장면 2 -->
+  <section class="ch" id="c2">
+    <div class="ch-head"><span class="ch-num">장면 2</span>
+      <div><h2>천조 개짜리 페이지 테이블, 어떻게 메모리에 넣을까?</h2><div class="sub">역매핑(inverted mapping, 이런 게 있다 정도) · ★ 다단계 매핑(multi-level mapping) · P1 · P2 · D · 359쪽</div></div></div>
+
+    <p>테이블을 빠르게 하는 건 해결했어요. 남은 문제는 <b>크기</b>예요. 지난 시간에 32비트만 돼도 페이지 테이블 하나가 약 2MB, 프로세스가 100개면 테이블만 200MB라고 했죠. 페이지 테이블은 <b>프로세스 개수만큼</b> 필요하거든요. 이걸 줄이려는 방법이 두 가지 나와요.</p>
+
+    <h3>역매핑 — 테이블을 딱 하나만?</h3>
+    <p>발상을 거꾸로 해요. 프로세스마다 테이블을 두는 게 아니라, <b>물리 메모리를 기준</b>으로 "이 물리 주소엔 지금 <b>어느 프로세스(PID)</b>의 <b>몇 번 페이지</b>가 들어 있다"를 쭉 적은 테이블을 하나 둬요. 거꾸로 만들었다고 해서 <mark>역매핑</mark>이에요.</p>
+    <ul class="plain">
+      <li>장점 : 프로세스가 100개든 200개든 테이블이 <b>한 개</b>면 돼요.</li>
+      <li>단점 : 내 페이지가 있는지 보려면 테이블을 <b>다 뒤져 봐야</b> 하고, 다 뒤졌는데 없으면 그제야 "아직 안 올라왔구나(스왑 영역이나 하드디스크에 있구나)"를 알게 돼요. 속도가 어마어마하게 느려요.</li>
+    </ul>
+    <p>느린 게 싫어서 연관 매핑까지 쓰는데 더 느려지면 쓸 수가 없겠죠. 교수님도 "<b>이런 게 있다 정도만</b> 보시면 된다"고 했어요.</p>
+
+    <h3>다단계 매핑 — 잘라서, 필요할 때 만든다</h3>
+    <p>64비트 시스템에서 한 페이지를 2<sup>12</sup>로 잡으면, 페이지 번호에 쓰는 비트가 64 − 12 = 52비트라서 페이지 테이블 칸이 2<sup>52</sup>개, 약 <b>4,500조 개</b>예요(교수님은 "천조 단위"라고 표현). 이게 프로세스 개수만큼 있어야 하니 도저히 다 만들 수가 없어요. 게임이나 동영상 플레이어처럼 큰 프로그램은 페이지도 엄청 많이 차지하고요.</p>
+    <p>그래서 테이블을 <b>조각 내서</b> 만들어요. 원래 테이블을 일정 크기로 잘라 두고, 그 조각들이 <b>지금 어디에 있는지</b>를 적은 <b>상위 테이블(1차 테이블)</b>을 하나 더 만드는 거예요. 이게 <mark>다단계 매핑</mark>이에요.</p>
+
+    <div class="prof"><span class="av">교수</span><div class="bubble">359쪽 위에 정의를 내려놨는데, 다단계 매핑은 일정 영역으로 크기를 묶고, 그 묶은 것의 상위 테이블을 하나 더 만드는 방법이다.<small>11/16 강의 중 (말을 조금 다듬음)</small></div></div>
+
+    <p>교재 그림으로 보면 쉬워요. 페이지 테이블을 <b>5칸씩</b> 묶었다고 해요. 상위 테이블엔 이렇게 적혀 있어요.</p>
+    <ul class="plain">
+      <li>0번 칸 : 70, 즉 70번지에 가면 페이지 <b>0~4</b>의 테이블이 있다</li>
+      <li>1번 칸 : 130, 즉 130번지에 가면 페이지 <b>5~9</b>의 테이블이 있다</li>
+      <li>2번 칸 : I(invalid), 즉 그 뒤 페이지들의 테이블은 <b>아직 안 만들었다</b></li>
+    </ul>
+    <p>"아직 안 만들었다"가 핵심이에요. 나머지는 <mark>나중에 필요할 때 만들어서 붙이면</mark> 되니까, 처음부터 거대한 테이블을 다 만들 필요가 없어요.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 260" role="img" aria-label="다단계 매핑: 주소를 P1, P2, D로 나눈다. P1으로 상위 테이블을 찾으면 0번은 70번지(페이지 0~4 테이블), 1번은 130번지(페이지 5~9 테이블), 2번은 I로 아직 없음. P2로 그 조각 안에서 프레임 번호를 찾는다">
+        <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--teal)"/></marker></defs>
+        <text x="40" y="22" font-size="13" font-weight="700" fill="var(--ink-2)">주소</text>
+        <rect x="80" y="8" width="60" height="26" rx="4" fill="var(--teal)"/><text x="110" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--surface)">P1</text>
+        <rect x="142" y="8" width="60" height="26" rx="4" fill="var(--exam)"/><text x="172" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--surface)">P2</text>
+        <rect x="204" y="8" width="60" height="26" rx="4" fill="var(--line)"/><text x="234" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">D</text>
+        <text x="130" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal-ink)">상위(1차) 테이블</text>
+        <g font-size="13" text-anchor="middle">
+          <rect x="70" y="76" width="40" height="36" fill="var(--teal-soft)" stroke="var(--surface)" stroke-width="2"/><text x="90" y="99" fill="var(--ink-3)">0</text>
+          <rect x="110" y="76" width="80" height="36" fill="var(--teal-soft)" stroke="var(--surface)" stroke-width="2"/><text x="150" y="99" font-weight="700" fill="var(--teal-ink)">70</text>
+          <rect x="70" y="112" width="40" height="36" fill="var(--teal-soft)" stroke="var(--surface)" stroke-width="2"/><text x="90" y="135" fill="var(--ink-3)">1</text>
+          <rect x="110" y="112" width="80" height="36" fill="var(--teal-soft)" stroke="var(--surface)" stroke-width="2"/><text x="150" y="135" font-weight="700" fill="var(--teal-ink)">130</text>
+          <rect x="70" y="148" width="40" height="36" fill="var(--bg)" stroke="var(--line)"/><text x="90" y="171" fill="var(--ink-3)">2</text>
+          <rect x="110" y="148" width="80" height="36" fill="var(--bg)" stroke="var(--line)"/><text x="150" y="171" font-weight="700" fill="var(--no)">I</text>
+        </g>
+        <text x="130" y="206" text-anchor="middle" font-size="12" fill="var(--no)">I = 아직 안 만듦</text>
+        <text x="130" y="224" text-anchor="middle" font-size="12" fill="var(--ink-3)">필요해지면 그때 만들어 붙임</text>
+        <rect x="360" y="52" width="200" height="72" rx="6" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+        <text x="460" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal-ink)">70번지: 페이지 0~4</text>
+        <text x="460" y="102" text-anchor="middle" font-size="12" fill="var(--ink-3)">(2차 테이블 조각)</text>
+        <rect x="360" y="140" width="200" height="72" rx="6" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+        <text x="460" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal-ink)">130번지: 페이지 5~9</text>
+        <text x="460" y="190" text-anchor="middle" font-size="12" fill="var(--ink-3)">(2차 테이블 조각)</text>
+        <g stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#a2)">
+          <path d="M190 94 C270 94, 290 88, 356 88"/><path d="M190 130 C270 130, 290 176, 356 176"/></g>
+        <text x="460" y="240" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--exam)">P2로 조각 안의 칸 → 프레임 번호</text>
+      </svg>
+      <figcaption>P1 = 상위 테이블의 몇 번 칸, P2 = 그 조각 안의 몇 번 칸</figcaption>
+    </figure>
+
+    <p>그래서 주소도 원래 <b>P, D</b>였던 게 <b>P1, P2, D</b>로 나뉘어요. P1으로 상위 테이블에 가서 조각의 위치를 찾고, P2로 그 조각 안에 가서 프레임 번호로 바꿔요. 이때 <b>P2 쪽 테이블이 없으면(I) 그때 새 2차 테이블을 만들어서</b> 집어넣어요. 교수님 말로 현재 <b>64비트 체계에서 이 방식</b>(4단계 테이블)을 쓴대요. 페이지 테이블이 워낙 크니까요.</p>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>다단계 매핑은 페이지 테이블을 일정 영역으로 묶고, 그 묶음들의 위치를 가리키는 상위 테이블을 하나 더 만드는 방법이다. 주소는 P1, P2, D로 나뉘며, 아직 필요 없는 하위 테이블은 만들지 않았다가(invalid) 필요할 때 생성한다.</p>
+      <div class="mn">외우는 법: <b>묶고 → 위에 하나 더</b> · <b>역매핑은 테이블 1개지만 다 뒤져야 해서 느림</b></div></div>
+
+    <div class="check" data-id="k2" data-answer="0"><div class="lbl">바로 확인</div>
+      <div class="q">위 그림처럼 페이지 테이블을 5칸씩 묶었다. 페이지 12번의 정보를 찾으려고 상위 테이블에 갔더니 그 칸이 I였다. 무슨 뜻이고 어떻게 할까?</div>
+      <div class="opts">
+        <button class="o">12번이 속한 조각(10~14)의 테이블이 아직 없으니 새로 만들어 붙인다</button>
+        <button class="o">12번은 70번지 조각 안에 있으니 거기로 간다</button>
+        <button class="o">주소가 범위를 넘었으니 트랩이 발생한다</button></div>
+      <div class="fb">12 ÷ 5 = 2 나머지 2, 즉 상위 테이블 <b>2번 칸</b>이에요. 2번 칸이 I면 그 조각 테이블은 <b>아직 안 만든 것</b>이라 <b>필요할 때 만들어 붙여요</b>. 70번지는 페이지 0~4예요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c2">이해했어요</label><a href="#c3">다음 장면 →</a></div>
+  </section>
+
+  <!-- 장면 3 -->
+  <section class="ch" id="c3">
+    <div class="ch-head"><span class="ch-num">장면 3</span>
+      <div><h2>캐시에 데이터를 올릴 때, 자리를 정해 줄까 아무 데나 둘까?</h2><div class="sub">캐시 직접 매핑(362쪽) · 캐시 연관 매핑(364쪽) · 캐시 집합 연관 매핑(365쪽) · 나머지는 집에서 읽기</div></div></div>
+
+    <p>TLB가 결국 "캐시"였죠. 교재는 이어서 <b>캐시 자체를 어떻게 채우는지</b>도 세 가지로 보여 줘요. 교수님 말로 "방금 설명한 것하고 <b>똑같아요</b>". 다른 점은 하나뿐이에요. 캐시는 <b>일부 데이터만</b> 가져오니까, 올라온 데이터가 <b>원래 메모리 몇 번지</b>에 있던 건지 알아야 한다는 것(그걸 적어 두는 표시를 <b>태그</b>라고 해요).</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>방식</th><th>어디에 올리나</th><th>좋은 점 / 문제</th></tr></thead>
+      <tbody>
+        <tr><td><b>직접 매핑</b></td><td>메모리를 일정 크기로 나눠서, 같은 위치의 블록들은 캐시의 <b>정해진 한 자리</b>에만 (그중 하나만 올라옴)</td><td>몇 번째 블록인지만 표시하면 됨 / 같은 자리 블록 넷이 우연히 동시에 필요하면 서로 밀어냄</td></tr>
+        <tr><td><b>연관 매핑</b></td><td>위치 상관없이 필요한 걸 <b>아무 자리에나</b></td><td>자리 싸움 없음 / 주소를 <b>풀네임</b>으로 다 적어야 하고, 찾을 때 <b>전부 뒤져야</b> 함 (다 뒤졌는데 없으면 억울)</td></tr>
+        <tr class="hl"><td class="hl"><b>집합 연관 매핑</b></td><td class="hl">캐시를 집합 몇 개로 쪼개고, <b>들어갈 집합은 정해져</b> 있지만 <b>집합 안에선 아무 자리나</b></td><td class="hl">둘을 섞은 "짬뽕" · 직접 매핑을 조금 완화</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="analogy"><b>집합 연관 매핑을 쉽게</b> — 직접 매핑에선 네 블록이 한 자리를 두고 싸웠잖아요. 캐시를 두 덩어리(집합)로 나눠 두면, 위 집합 자리가 차 있어도 "나 위에 못 들어가네?" 하고 <b>아래 집합의 자리를 하나 더</b> 쓸 수 있게 되는 거예요.</div>
+
+    <div class="prof"><span class="av">교수</span><div class="bubble">직접 매핑과 연관 매핑을 짬뽕 만들어 놓은 게 365쪽 집합 연관 매핑이에요. 나중에 집에 가서 읽어 보시면 아마 무슨 말인지 이해가 되실 거예요. 캐시 나머지 내용들은 앞에 거랑 비슷하니까 다시 읽어 보시고요.<small>11/16 강의 중 (말을 조금 다듬음)</small></div></div>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>캐시 직접 매핑은 메모리 블록이 캐시의 정해진 위치에만 올라가는 방식, 캐시 연관 매핑은 위치에 상관없이 올라가되 전체 주소를 함께 저장해 찾을 때 모두 검색해야 하는 방식, 캐시 집합 연관 매핑은 캐시를 여러 집합으로 나눠 집합은 정해져 있지만 집합 안에서는 아무 위치에나 올라가는 방식이다.</p>
+      <div class="mn">외우는 법: <b>직접 = 지정석 / 연관 = 자유석(다 뒤짐) / 집합 연관 = 구역은 지정, 구역 안은 자유석</b></div></div>
+
+    <div class="check" data-id="k3" data-answer="1"><div class="lbl">바로 확인</div>
+      <div class="q">"데이터를 캐시 아무 자리에나 올릴 수 있지만, 원래 주소를 풀네임으로 적어야 하고 찾을 때 전부 뒤져야 한다." 어떤 방식일까?</div>
+      <div class="opts">
+        <button class="o">캐시 직접 매핑</button>
+        <button class="o">캐시 연관 매핑</button>
+        <button class="o">캐시 집합 연관 매핑</button></div>
+      <div class="fb">어디에 올라갈지 아무도 모르니 <b>풀네임</b>을 적고 <b>다 뒤져야</b> 하는 건 <b>연관 매핑</b>이에요. 직접 매핑은 자리가 정해져 있고, 집합 연관은 집합까지는 정해져 있어요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c3">이해했어요</label><a href="#c4">다음 장면 →</a></div>
+  </section>
+
+  <!-- 장면 4 -->
+  <section class="ch" id="c4">
+    <div class="ch-head"><span class="ch-num">장면 4</span>
+      <div><h2>내 세그먼트 밖의 주소를 달라고 하면 어떻게 될까?</h2><div class="sub">세그먼트 테이블 = 시작 주소(base) + 크기(limit) · 주소 = S, D · ★ 트랩(trap) · 세그멘테이션 폴트 · 367쪽</div></div></div>
+
+    <p>지금까지는 전부 메모리를 같은 크기로 나눈 <b>페이징</b> 얘기였어요. 그럼 가변 분할인 <b>세그멘테이션</b>으로 했다면 테이블이 어떻게 생겼을까요? 세그먼트는 크기가 <b>프로세스 크기에 따라</b> 제각각이죠. 그래서 세그먼트 테이블엔 칸마다 두 가지를 적어요. <mark>시작 주소</mark>와 <mark>크기(limit, 제한)</mark>예요.</p>
+    <p>예를 들어 0번 세그먼트가 "시작 120, 크기 280"이면, 120번지에서 시작해서 <b>400번지 미만</b>에서 끝난다는 뜻이에요. 280까지만 허용한다는 거죠. 주소는 <b>S(세그먼트 번호)</b>와 <b>D(그 세그먼트 시작에서 떨어진 거리)</b>로 나타내요.</p>
+    <p>물리 주소로 바꾸는 건 페이징과 똑같이 <b>시작 주소 + D</b>예요. 그런데 <b>한 가지를 더 봐요</b>. D가 크기(limit)를 벗어나면? 자기 공간을 벗어나 남의 집에 들어가는 거잖아요. 그래서 주소 변환을 멈추고 그 프로세스를 <b>죽여 버려요</b>. 이때 나는 오류가 <mark>트랩</mark>이에요.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 230" role="img" aria-label="세그먼트 주소 변환: 세그먼트 0번은 시작 120, 크기 280. D가 280보다 작으면 120 더하기 D로 변환, D가 280 이상이면 변환을 멈추고 트랩">
+        <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--teal)"/></marker></defs>
+        <text x="120" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-2)">세그먼트 테이블</text>
+        <g font-size="12.5" text-anchor="middle">
+          <rect x="30" y="32" width="50" height="30" fill="var(--teal)"/><text x="55" y="52" fill="var(--surface)" font-weight="700">S</text>
+          <rect x="80" y="32" width="80" height="30" fill="var(--teal)"/><text x="120" y="52" fill="var(--surface)" font-weight="700">시작 주소</text>
+          <rect x="160" y="32" width="70" height="30" fill="var(--teal)"/><text x="195" y="52" fill="var(--surface)" font-weight="700">크기</text>
+          <rect x="30" y="62" width="50" height="32" fill="var(--teal-soft)" stroke="var(--surface)"/><text x="55" y="83" fill="var(--ink)">0</text>
+          <rect x="80" y="62" width="80" height="32" fill="var(--teal-soft)" stroke="var(--surface)"/><text x="120" y="83" font-weight="700" fill="var(--teal-ink)">120</text>
+          <rect x="160" y="62" width="70" height="32" fill="var(--teal-soft)" stroke="var(--surface)"/><text x="195" y="83" font-weight="700" fill="var(--teal-ink)">280</text>
+        </g>
+        <rect x="290" y="40" width="130" height="56" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+        <text x="355" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal-ink)">D &lt; 크기?</text>
+        <text x="355" y="84" text-anchor="middle" font-size="12" fill="var(--ink-3)">먼저 크기 검사</text>
+        <path d="M230 78 L286 70" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#a4)"/>
+        <path d="M420 60 L466 50" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#a4)"/>
+        <rect x="470" y="26" width="150" height="50" rx="8" fill="var(--ok-soft)"/>
+        <text x="545" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ok)">예 → 120 + D</text>
+        <text x="545" y="66" text-anchor="middle" font-size="12" fill="var(--ok)">D = 50 → 170번지</text>
+        <path d="M420 84 L466 120" stroke="var(--no)" stroke-width="2" fill="none"/>
+        <rect x="470" y="104" width="150" height="62" rx="8" fill="var(--no-soft)"/>
+        <text x="545" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="var(--no)">아니요 → 트랩</text>
+        <text x="545" y="145" text-anchor="middle" font-size="12" fill="var(--no)">D = 300 → 변환 멈춤</text>
+        <text x="545" y="160" text-anchor="middle" font-size="12" fill="var(--no)">프로세스 종료</text>
+        <rect x="30" y="130" width="400" height="30" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+        <rect x="80" y="130" width="230" height="30" fill="var(--teal-soft)"/>
+        <text x="195" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="var(--teal-ink)">0번 세그먼트 (120 ~ 399)</text>
+        <text x="80" y="178" text-anchor="middle" font-size="11.5" fill="var(--ink-3)">120</text>
+        <text x="310" y="178" text-anchor="middle" font-size="11.5" fill="var(--ink-3)">400</text>
+        <text x="370" y="150" text-anchor="middle" font-size="12" fill="var(--no)">남의 집</text>
+        <text x="320" y="214" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--teal-ink)">물리 주소 = 시작 주소 + D, 단 D가 크기를 넘으면 트랩</text>
+      </svg>
+      <figcaption>세그멘테이션은 변환 전에 크기(limit) 검사를 한 번 더 한다</figcaption>
+    </figure>
+
+    <div class="prof"><span class="av">교수</span><div class="bubble">제한 크기를 보고 그 주소가 제한 크기보다 크면 주소 변환을 멈추고 그걸 죽여 버립니다. 다른 곳을 액세스한다고 생각하기 때문에. 그때 발생하는 오류가, 별표 해 놓으십시오, 트랩입니다.<small>11/16 강의 중 (말을 조금 다듬음)</small></div></div>
+
+    <h3>트랩이 내 눈엔 뭐로 보일까?</h3>
+    <p>교재 코드는 배열을 세 칸(a[0]~a[2])만 잡아 놓고 <code>a[10]</code>에 100을 넣으려는 코드예요. 자기가 쓰겠다고 정의한 메모리 공간을 벗어나니까 에러가 나죠. 그 에러가 바로 트랩이에요.</p>
+    <pre class="code"><span class="file">367쪽 근처 코드 (녹음 기준으로 옮김)</span>int a[3];        <span class="c">// a[0] ~ a[2] 세 칸만 내 공간</span>
+<span class="hl">a[10] = 100;</span>    <span class="c">// 내 공간 밖 → 트랩</span></pre>
+    <p>그런데 유닉스에서 이런 프로그램을 돌리면 에러 메시지에 "트랩"이라고 안 떠요. <mark>세그멘테이션 폴트</mark>(segmentation fault)라고 떠요. 이름에 "세그멘테이션"이 들어 있죠? OS가 내부적으로는 페이징으로 메모리를 관리하지만, <b>프로세스는 세그먼트(프로세스) 단위로</b> 관리하기 때문이에요. 여러분이 C 짜다가 본 그 에러가 오늘 배운 트랩이었던 거예요.</p>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>세그먼트 테이블은 시작 주소와 크기(limit)로 구성되며, 물리 주소는 시작 주소에 D를 더해 구한다. 이때 D가 세그먼트 크기를 벗어나면(크기 이상이면) 주소 변환을 멈추고 프로세스를 종료하는데, 이 오류를 트랩이라 하며 유닉스에서는 세그멘테이션 폴트로 나타난다.</p>
+      <div class="mn">외우는 법: <b>남의 집 들어가면 트랩</b> · <b>트랩의 다른 얼굴 = 세그멘테이션 폴트</b></div></div>
+
+    <div class="vs"><div class="x"><b>✗ 헷갈리는 생각</b>D가 크기를 넘으면 옆 세그먼트로 넘어가서 계속 읽는다.</div>
+      <div class="o"><b>○ 맞는 생각</b>크기를 넘으면 <b>변환을 멈추고 프로세스를 죽인다</b>(트랩). 남의 공간은 못 건드려요.</div></div>
+
+    <div class="check" data-id="k4" data-answer="2"><div class="lbl">바로 확인</div>
+      <div class="q">0번 세그먼트가 시작 120, 크기 280이다. (S = 0, D = 279)와 (S = 0, D = 280)을 요청하면 각각 어떻게 될까?</div>
+      <div class="opts">
+        <button class="o">둘 다 트랩</button>
+        <button class="o">399번지 / 400번지</button>
+        <button class="o">399번지 / 트랩</button></div>
+      <div class="fb">허용 범위는 120번지부터 <b>400번지 미만</b>, 즉 D는 0~279예요. D = 279는 120 + 279 = <b>399번지</b>. D = 280은 크기를 넘어서 <b>트랩</b>이에요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c4">이해했어요</label><a href="#c5">다음 장면 →</a></div>
+  </section>
+
+  <!-- 장면 5 -->
+  <section class="ch" id="c5">
+    <div class="ch-head"><span class="ch-num">장면 5</span>
+      <div><h2>메모리 4GB 컴퓨터와 32GB 컴퓨터, 프로그램을 따로 만들어야 할까?</h2><div class="sub">가상 메모리 시스템(virtual memory system) · 0부터 시작하는 무한히 큰 공간 · 가상 메모리 크기 = 물리 메모리 + 스왑 영역 · DAT</div></div></div>
+
+    <div class="hook"><p class="q">내 프로그램이 16GB · 32GB 컴퓨터에선 도는데 4GB에선 안 돈다면?</p>
+      <p class="h">교수님 말로 "옛날 컴퓨터 쓰는 사람을 무시하는 것"이죠. 그렇다고 4GB용, 16GB용, 32GB용을 따로 만드는 건 프로그래머에게 엄청난 부담이에요.</p></div>
+
+    <p>이제 메모리 하부가 어떻게 생겼는지, 페이징과 페이지 테이블을 어떻게 관리하는지는 다 배웠어요. 다음 단계가 <b>버추얼 메모리</b>예요. <b>현대의 모든 운영체제</b>, 스마트폰까지 전부 이걸로 관리해요.</p>
+    <p>아이디어는 이래요. 실제 메모리가 4GB든 16GB든 32GB든, 운영체제가 <b>전부 128GB(혹은 256GB) 메모리가 있는 컴퓨터처럼 보이게</b> 만들어 줘요. 프로그래머한테 "물리 메모리 신경 쓰지 말고 네 마음대로 해"라고 하는 거죠. 그럼 4GB밖에 없는 컴퓨터의 모자란 부분은? 11/4에 배운 <mark>스왑 영역</mark>으로 채워요.</p>
+    <p>정리하면 <mark>가상 메모리 시스템</mark>은 물리 메모리 크기에 상관없이, 실제로는 없지만 마치 있는 것처럼 <b>아주 큰 메모리를 누구나 똑같이</b> 쓸 수 있게 해 주는 시스템이에요.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 220" role="img" aria-label="가상 메모리: 물리 메모리가 4GB, 16GB, 32GB로 달라도 OS는 모두 같은 큰 메모리처럼 보이게 하고, 모자란 부분은 스왑 영역으로 채운다">
+        <g font-size="13" text-anchor="middle">
+          <text x="110" y="22" font-weight="700" fill="var(--ink-2)">4GB 컴퓨터</text>
+          <rect x="40" y="34" width="140" height="150" rx="6" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="1.5"/>
+          <rect x="40" y="154" width="140" height="30" rx="6" fill="var(--teal)"/><text x="110" y="174" font-weight="700" fill="var(--surface)">물리 4GB</text>
+          <text x="110" y="100" font-weight="700" fill="var(--exam)">스왑 영역</text><text x="110" y="120" font-size="12" fill="var(--exam)">(모자란 만큼)</text>
+          <text x="320" y="22" font-weight="700" fill="var(--ink-2)">16GB 컴퓨터</text>
+          <rect x="250" y="34" width="140" height="150" rx="6" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="1.5"/>
+          <rect x="250" y="124" width="140" height="60" rx="6" fill="var(--teal)"/><text x="320" y="159" font-weight="700" fill="var(--surface)">물리 16GB</text>
+          <text x="320" y="84" font-weight="700" fill="var(--exam)">스왑 영역</text>
+          <text x="530" y="22" font-weight="700" fill="var(--ink-2)">32GB 컴퓨터</text>
+          <rect x="460" y="34" width="140" height="150" rx="6" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="1.5"/>
+          <rect x="460" y="94" width="140" height="90" rx="6" fill="var(--teal)"/><text x="530" y="144" font-weight="700" fill="var(--surface)">물리 32GB</text>
+          <text x="530" y="68" font-weight="700" fill="var(--exam)">스왑 영역</text>
+        </g>
+        <text x="320" y="210" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--teal-ink)">프로그래머 눈에는 셋 다 똑같이 큰 메모리 (가상 메모리)</text>
+      </svg>
+      <figcaption>모자란 부분은 스왑 영역(하드디스크)으로 메꾼다</figcaption>
+    </figure>
+
+    <h3>가상 메모리 시스템의 특징</h3>
+    <ul class="plain">
+      <li><b>0부터 시작하는 무한히 큰 공간</b> : 모든 프로그램은 0번지부터 시작하는 아주 큰 메모리를 가진 것처럼 프로그래밍할 수 있어요. 옛날 32비트에선 최대 4GB(2<sup>32</sup>)를 넘을 수 없었지만, 64비트가 되면서 거의 무한대에 가까워졌어요.</li>
+      <li><b>모자라면 스왑으로</b> : 물리 메모리가 모자란 만큼은 스왑 영역으로 채워요. 그래서 <mark>가상 메모리의 크기 = 물리 메모리 크기 + 스왑 영역 크기</mark>예요.</li>
+    </ul>
+    <p>여기서 주의할 점이 있어요. 모자란 공간을 하드디스크에 의존하니까 당연히 <b>느려질 수밖에</b> 없어요. 교수님 말로 "<b>실행할 수 있다</b>와 <b>빠르다 · 느리다</b>는 다른 문제"예요. 느릴 순 있어도 실행을 못 하진 않는다는 거죠.</p>
+    <p>가상 메모리에서 주소를 바꾸는 걸 교재에 <b>DAT</b>(동적 주소 변환)라고 써 놨어요. 이게 동적으로 어떻게 변환되는지는 <b>다음 시간</b>에 설명한대요.</p>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>가상 메모리 시스템은 물리 메모리의 크기에 상관없이 모든 프로세스가 0번지부터 시작하는 매우 큰 메모리 공간을 사용할 수 있게 해 주는 시스템이다. 물리 메모리가 부족한 부분은 스왑 영역으로 채우므로, 가상 메모리의 크기는 물리 메모리 크기와 스왑 영역 크기를 합한 것이다.</p>
+      <div class="mn">외우는 법: <b>없는데 있는 척</b> · <b>가상 = 물리 + 스왑</b> · <b>실행 가능과 속도는 별개</b></div></div>
+
+    <div class="check" data-id="k5" data-answer="0"><div class="lbl">바로 확인</div>
+      <div class="q">물리 메모리가 8GB이고 스왑 영역을 24GB로 잡은 컴퓨터에서, 사용할 수 있는 가상 메모리의 크기는?</div>
+      <div class="opts">
+        <button class="o">32GB</button>
+        <button class="o">8GB</button>
+        <button class="o">24GB</button></div>
+      <div class="fb">가상 메모리 크기 = 물리 메모리 + 스왑 영역 = 8 + 24 = <b>32GB</b>예요. 대신 스왑을 많이 쓸수록 느려져요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c5">이해했어요</label><a href="#c6">다음 장면 →</a></div>
+  </section>
+
+  <!-- 장면 6 -->
+  <section class="ch" id="c6">
+    <div class="ch-head"><span class="ch-num">장면 6</span>
+      <div><h2>C 드라이브가 꽉 차면 왜 컴퓨터가 멎어 버릴까?</h2><div class="sub">가상 메모리 크기 설정 · 윈도우 스왑 파일(.swp, 숨김 시스템 파일) · 블루스크린 · C 드라이브 5GB 이상 비우기</div></div></div>
+
+    <p>교재 옆 박스에 보면 <b>가상 메모리의 크기를 설정</b>할 수 있다고 나와요. 가상 메모리를 아예 안 쓰게도, 쓰게도 만들 수 있어요. 그런데 여기에 교수님이 "또 하나의 큰 문제"라며 짚은 게 있어요.</p>
+    <p>윈도우는 스왑 영역을 <b>확장자 .swp인 숨김 시스템 파일</b>로 윈도우 디렉터리 안에 둬요. 윈도우는 보통 <b>C 드라이브</b>에 깔리니까 그 파일도 C 드라이브에 있죠. 평소엔 작게 잡아 놨다가, 메모리를 많이 쓰기 시작하면 이 파일을 <b>계속 늘려요</b>.</p>
+    <p>이제 상황을 그려 봐요. C 드라이브에 동영상, 게임을 잔뜩 넣어서 꽉 찼어요. 그 상태로 메모리 4GB~8GB짜리 컴퓨터에서 고사양 게임을 돌려요. 메모리가 모자라니 스왑을 늘려야 하는데, C 드라이브가 꽉 차서 <b>못 늘려요</b>. 그러면 <mark>블루스크린</mark>이 뜨면서 컴퓨터가 멎어 버려요.</p>
+    <p>그래서 C 드라이브가 꽉 차면 "디스크 정리하세요" 메시지가 자꾸 뜨는 거예요. D 드라이브는 꽉 차도 OS 입장에서 별로 안 중요해요. 중요한 파일이 없거든요. C엔 바로 <b>가상 메모리 영역</b>이 잡혀 있어서 문제인 거죠.</p>
+
+    <div class="prof"><span class="av">교수</span><div class="bubble">그래서 여러분들, C 드라이브는요 최소한 5기가 이상은 항상 비워 놓으셔야 됩니다.<small>11/16 강의 중 (말을 조금 다듬음)</small></div></div>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>윈도우는 가상 메모리의 스왑 영역을 C 드라이브의 숨김 시스템 파일(.swp)로 관리하며 메모리 사용량에 따라 크기를 늘리므로, C 드라이브에 여유 공간이 없으면 스왑 영역을 늘리지 못해 시스템이 멈출 수 있다.</p>
+      <div class="mn">외우는 법: <b>C 드라이브 = 가상 메모리의 집</b> · <b>최소 5GB는 비워 두기</b></div></div>
+
+    <div class="check" data-id="k6" data-answer="1"><div class="lbl">바로 확인</div>
+      <div class="q">D 드라이브는 꽉 차도 괜찮은데 C 드라이브가 꽉 차면 위험한 이유는?</div>
+      <div class="opts">
+        <button class="o">C 드라이브가 D 드라이브보다 느려서</button>
+        <button class="o">C 드라이브에 가상 메모리(스왑) 영역이 있어서, 메모리가 모자랄 때 늘릴 수 없게 되므로</button>
+        <button class="o">TLB가 C 드라이브에 저장되어 있어서</button></div>
+      <div class="fb">윈도우의 스왑 파일은 <b>C 드라이브</b>에 있고 메모리를 많이 쓰면 <b>계속 늘어나요</b>. C가 꽉 차면 못 늘려서 블루스크린이 뜰 수 있어요. TLB는 CPU 안(MMU 쪽)에 있어요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c6">이해했어요</label><a href="#review">복습으로 →</a></div>
+  </section>
+
+  <!-- 복습 -->
+  <section class="ch review" id="review">
+    <div class="ch-head"><span class="ch-num">복습</span>
+      <div><h2>시험 직전 복습</h2><div class="sub">한 장 정리 → 빈칸 → 카드 → 퀴즈 → 내 말로</div></div></div>
+
+    <h3 class="rv-h">한 장 정리 <small>공책에 옮겨 적기</small></h3>
+    <p class="rv-d">"키워드 가리기"를 누르면 형광펜 부분이 가려져요. 눌러서 하나씩 확인하세요.</p>
+    <div class="box sheet" id="sheet">
+      <p class="legend">★ 출제 · / 대비</p>
+      <div class="grp"><h4>① 연관 매핑 · TLB <span class="ex-t">★ 별표</span><span class="mn">일부는 CPU 안에</span></h4><ul>
+        <li>문제 : 페이지 테이블은 메모리에 있고, 메모리 접근은 최소 5클락(CPU 안은 1클락)</li>
+        <li><span class="kw">직접 매핑</span> : 전체 페이지 테이블을 메모리에 두고 보는 방식</li>
+        <li><span class="kw">연관 매핑</span> : 테이블 일부를 CPU 안쪽(MMU)에 캐시, 그 테이블 이름이 <span class="kw">TLB</span></li>
+        <li>TLB 히트 : 1클락에 변환 / TLB 미스 : 메모리의 전체 테이블을 찾아 변환(4~5배 이상)</li></ul></div>
+      <div class="grp"><h4>② 역매핑 · 다단계 매핑 <span class="ex-t">★ 359쪽 정의</span><span class="mn">묶고 위에 하나 더</span></h4><ul>
+        <li><span class="kw">역매핑</span> : 물리 메모리 기준(PID · 페이지 번호), 테이블 1개 / 다 뒤져야 해서 너무 느림(이런 게 있다 정도)</li>
+        <li><span class="kw">다단계 매핑</span> : 일정 영역으로 묶고 상위 테이블을 하나 더 만드는 방법</li>
+        <li>주소 : P, D 대신 <span class="kw">P1, P2, D</span> · 상위 칸이 I면 아직 안 만듦, 필요할 때 생성</li>
+        <li>쓰는 이유 : 64비트 · 페이지 2<sup>12</sup>면 테이블이 2<sup>52</sup>칸(약 4,500조)이라 다 만들 수 없음</li></ul></div>
+      <div class="grp"><h4>③ 캐시 매핑 3가지 <span class="mn">지정석 / 자유석 / 구역 지정</span></h4><ul>
+        <li><span class="kw">캐시 직접 매핑</span> : 정해진 한 자리에만, 같은 자리끼리 밀어냄</li>
+        <li><span class="kw">캐시 연관 매핑</span> : 아무 자리에나, 풀네임 주소 저장, 찾을 때 전부 검색</li>
+        <li><span class="kw">캐시 집합 연관 매핑</span> : 집합은 정해짐, 집합 안에선 아무 자리나(둘을 섞음)</li></ul></div>
+      <div class="grp"><h4>④ 세그멘테이션 · 트랩 <span class="ex-t">★ 별표</span><span class="mn">남의 집 들어가면 트랩</span></h4><ul>
+        <li>세그먼트 테이블 : <span class="kw">시작 주소</span>와 <span class="kw">크기(limit)</span> · 주소는 S, D</li>
+        <li>물리 주소 : 시작 주소 + D (시작 120 · 크기 280이면 120~399번지)</li>
+        <li><span class="kw">트랩</span> : D가 크기를 벗어나면 변환을 멈추고 프로세스 종료</li>
+        <li>유닉스에선 <span class="kw">세그멘테이션 폴트</span>로 보임</li></ul></div>
+      <div class="grp"><h4>⑤ 가상 메모리 시스템 <span class="mn">없는데 있는 척</span></h4><ul>
+        <li><span class="kw">가상 메모리 시스템</span> : 물리 크기에 상관없이 아주 큰 메모리를 쓰게 해 주는 시스템, 현대 모든 OS</li>
+        <li>특징 1 : 모든 프로그램은 <span class="kw">0번지부터</span> 시작하는 무한히 큰 공간처럼 프로그래밍</li>
+        <li>특징 2 : 가상 메모리 크기 = <span class="kw">물리 메모리 + 스왑 영역</span></li>
+        <li>실행 가능 / 빠르기는 별개 · 주소 변환은 <span class="kw">DAT</span>(동적 주소 변환, 다음 시간)</li></ul></div>
+      <div class="grp"><h4>⑥ C 드라이브 <span class="mn">5GB 비우기</span></h4><ul>
+        <li>윈도우 스왑 : C 드라이브의 숨김 시스템 파일(.swp), 메모리 많이 쓰면 계속 늘어남</li>
+        <li>C가 꽉 차면 스왑을 못 늘려 <span class="kw">블루스크린</span> · C는 최소 5GB 이상 비워 두기</li></ul></div>
+      <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
+    </div>
+
+    <h3 class="rv-h">빈칸 채우기 <small>눌러서 정답 확인</small></h3>
+    <div class="box cloze-box">
+      <p>메모리에 있는 페이지 테이블의 일부를 CPU 안쪽에 캐시해 두는 방식을 <span class="cloze">연관 매핑</span>이라 하고, 그 캐시된 테이블을 <span class="cloze">TLB</span>라 한다. 찾는 정보가 그 안에 있으면 <span class="cloze">TLB 히트</span>로 1클락 만에 변환된다. 물리 메모리를 기준으로 PID와 페이지 번호를 적은 테이블 하나만 두는 방식은 <span class="cloze">역매핑</span>이다. 페이지 테이블을 일정 영역으로 묶고 상위 테이블을 하나 더 만드는 방법은 <span class="cloze">다단계 매핑</span>이며, 이때 주소는 <span class="cloze">P1, P2, D</span>로 나뉜다. 세그먼트 테이블은 시작 주소와 크기로 이루어지며, D가 크기를 넘으면 <span class="cloze">트랩</span>이 발생하고 유닉스에서는 <span class="cloze">세그멘테이션 폴트</span>로 나타난다. 가상 메모리의 크기는 물리 메모리 크기에 <span class="cloze">스왑 영역</span>의 크기를 더한 것이다.</p>
+      <div class="btns"><button class="btn" type="button" data-cloze="open">모두 보기</button><button class="btn" type="button" data-cloze="close">모두 가리기</button></div>
+    </div>
+
+    <h3 class="rv-h">플래시카드 <small>알면 →, 모르면 ←</small></h3>
+    <div class="box fc-wrap" data-fc>
+      <div class="fc-top"><span class="fc-count"></span><span class="fc-known"></span></div>
+      <div class="fc-stage"></div>
+      <div class="btns"><button class="btn" type="button" data-fc-dunno>모르겠어요</button><button class="btn" type="button" data-fc-flip>뒤집기</button><button class="btn pri" type="button" data-fc-know>알아요</button><button class="btn" type="button" data-fc-reset>모르는 카드만 다시</button></div>
+      <div class="fc-keys">키보드: Space 뒤집기 · → 알아요 · ← 모르겠어요</div>
+      <div class="fc-items">
+        <div class="fc-item"><div class="q">연관 매핑이 필요한 이유는?</div><div class="a">페이지 테이블이 메모리에 있는데, 메모리 접근은 CPU 안보다 최소 5배(1클락 대 5클락) 느려서 주소 변환마다 느려지기 때문이다.</div></div>
+        <div class="fc-item"><div class="q">연관 매핑이란? (별표)</div><div class="a">메모리에 있는 페이지 테이블의 일부를 CPU 안쪽(MMU)에 캐시해 두고 주소 변환에 쓰는 방식. 캐시된 테이블 이름은 TLB.</div></div>
+        <div class="fc-item"><div class="q">TLB 히트와 TLB 미스는?</div><div class="a">히트 : 원하는 정보가 TLB에 있어 1클락에 변환. 미스 : 없어서 메모리의 전체 페이지 테이블을 찾아 변환(4~5배 이상 느림).</div></div>
+        <div class="fc-item"><div class="q">역매핑의 장점과 단점은?</div><div class="a">장점 : 물리 메모리 기준 테이블 하나로 모든 프로세스를 관리. 단점 : 원하는 페이지를 찾으려면 다 뒤져야 해서 너무 느려 실제로 쓰기 어렵다.</div></div>
+        <div class="fc-item"><div class="q">다단계 매핑의 정의는? (359쪽)</div><div class="a">페이지 테이블을 일정 영역으로 묶고, 그 묶음의 위치를 가리키는 상위 테이블을 하나 더 만드는 방법.</div></div>
+        <div class="fc-item"><div class="q">다단계 매핑에서 상위 테이블 칸이 I(invalid)이면?</div><div class="a">그 부분의 하위(2차) 테이블을 아직 안 만든 것. 필요할 때 새로 만들어 붙인다.</div></div>
+        <div class="fc-item"><div class="q">캐시 직접 · 연관 · 집합 연관 매핑의 차이는?</div><div class="a">직접 : 정해진 한 자리에만. 연관 : 아무 자리나(풀네임 주소, 전부 검색). 집합 연관 : 집합은 정해지고 집합 안에선 아무 자리나.</div></div>
+        <div class="fc-item"><div class="q">세그먼트 테이블에는 무엇이 들어 있나?</div><div class="a">세그먼트마다 시작 주소와 크기(limit). 물리 주소는 시작 주소 + D.</div></div>
+        <div class="fc-item"><div class="q">트랩이란? (별표)</div><div class="a">세그먼트 크기를 넘는 주소를 요청했을 때 주소 변환을 멈추고 프로세스를 종료시키는 오류. 유닉스에선 세그멘테이션 폴트로 보인다.</div></div>
+        <div class="fc-item"><div class="q">가상 메모리 시스템이란?</div><div class="a">물리 메모리 크기에 상관없이 모든 프로세스가 0번지부터 시작하는 아주 큰 메모리를 쓸 수 있게 해 주는 시스템. 모자란 부분은 스왑 영역으로 채운다.</div></div>
+        <div class="fc-item"><div class="q">가상 메모리의 크기는?</div><div class="a">물리 메모리 크기 + 스왑 영역 크기.</div></div>
+        <div class="fc-item"><div class="q">C 드라이브를 5GB 이상 비워 둬야 하는 이유는?</div><div class="a">윈도우의 스왑 파일이 C 드라이브에 있어 메모리를 많이 쓰면 늘어나야 하는데, C가 꽉 차면 못 늘려 블루스크린이 뜰 수 있기 때문.</div></div>
+      </div>
+      <ol class="fc-print"></ol>
+    </div>
+
+    <h3 class="rv-h">퀴즈 <small>다 풀고 채점하기</small></h3>
+    <form class="box quiz" data-quiz>
+      <div class="q" data-answer="2"><p class="qt"><b>Q1</b>교수님이 "별표"라고 한, 페이지 테이블의 일부를 CPU 안쪽에 캐시해 두는 방식과 그 테이블의 이름을 바르게 짝지은 것은?</p>
+        <label class="opt"><input type="radio" name="q1" value="0">직접 매핑 — TLB</label>
+        <label class="opt"><input type="radio" name="q1" value="1">역매핑 — PCB</label>
+        <label class="opt"><input type="radio" name="q1" value="2">연관 매핑 — TLB</label>
+        <label class="opt"><input type="radio" name="q1" value="3">다단계 매핑 — MAR</label>
+        <div class="explain">테이블 <b>일부를 캐시</b>하는 게 <b>연관 매핑</b>, 그 캐시가 <b>TLB</b>예요. 직접 매핑은 전체 테이블을 메모리에 두고 보는 방식이고, MAR은 메모리에 접근할 주소를 놓는 레지스터예요.</div></div>
+      <div class="q" data-answer="0"><p class="qt"><b>Q2</b>MMU가 주소를 변환할 때 맨 처음 확인하는 곳은?</p>
+        <label class="opt"><input type="radio" name="q2" value="0">CPU 안쪽의 TLB</label>
+        <label class="opt"><input type="radio" name="q2" value="1">메모리 OS 영역의 전체 페이지 테이블</label>
+        <label class="opt"><input type="radio" name="q2" value="2">스왑 영역</label>
+        <label class="opt"><input type="radio" name="q2" value="3">세그먼트 테이블의 크기 칸</label>
+        <div class="explain">캐시랑 똑같이 <b>TLB부터</b> 봐요. 있으면(히트) 1클락에 끝, 없을 때(미스)만 메모리의 전체 페이지 테이블로 가요.</div></div>
+      <div class="q" data-answer="3"><p class="qt"><b>Q3</b>페이지 테이블을 5칸씩 묶은 다단계 매핑에서 상위 테이블이 [0번 : 70, 1번 : 130, 2번 : I]이다. 페이지 7번의 정보는 어디서 찾을까?</p>
+        <label class="opt"><input type="radio" name="q3" value="0">70번지 조각의 3번째 칸(인덱스 2)</label>
+        <label class="opt"><input type="radio" name="q3" value="1">아직 없으니 새로 만든다</label>
+        <label class="opt"><input type="radio" name="q3" value="2">130번지 조각의 1번째 칸(인덱스 0)</label>
+        <label class="opt"><input type="radio" name="q3" value="3">130번지 조각의 3번째 칸(인덱스 2)</label>
+        <div class="explain">7 ÷ 5 = 1 나머지 2. 상위 테이블 <b>1번 칸</b> → <b>130번지</b>(페이지 5~9 조각), 그 안에서 <b>인덱스 2</b>(5, 6, 7 중 세 번째)예요. 이게 P1 = 1, P2 = 2인 셈이에요.</div></div>
+      <div class="q" data-answer="1"><p class="qt"><b>Q4</b>역매핑에 대한 설명으로 <b>틀린</b> 것은?</p>
+        <label class="opt"><input type="radio" name="q4" value="0">물리 메모리를 기준으로 PID와 페이지 번호를 적는다</label>
+        <label class="opt"><input type="radio" name="q4" value="1">프로세스마다 테이블이 하나씩 필요해 메모리를 많이 쓴다</label>
+        <label class="opt"><input type="radio" name="q4" value="2">원하는 페이지를 찾으려면 테이블을 다 뒤져야 한다</label>
+        <label class="opt"><input type="radio" name="q4" value="3">속도가 너무 느려 실제로 쓰기 어렵다</label>
+        <div class="explain">역매핑은 프로세스가 몇 개든 테이블이 <b>한 개</b>면 되는 게 장점이에요. 프로세스마다 테이블이 필요한 건 원래 방식(직접 매핑)의 문제예요.</div></div>
+      <div class="q" data-answer="1"><p class="qt"><b>Q5</b>세그먼트 테이블에서 1번 세그먼트가 시작 500, 크기 200이다. (S = 1, D = 150)의 물리 주소는?</p>
+        <label class="opt"><input type="radio" name="q5" value="0">150번지</label>
+        <label class="opt"><input type="radio" name="q5" value="1">650번지</label>
+        <label class="opt"><input type="radio" name="q5" value="2">트랩 발생</label>
+        <label class="opt"><input type="radio" name="q5" value="3">700번지</label>
+        <div class="explain">먼저 크기 검사 : 150 &lt; 200이라 통과. 물리 주소 = 시작 500 + D 150 = <b>650번지</b>. 700은 500 + 200, 즉 세그먼트가 끝나는 경계예요.</div></div>
+      <div class="q" data-answer="3"><p class="qt"><b>Q6</b>같은 세그먼트(시작 500, 크기 200)에 (S = 1, D = 230)을 요청하면?</p>
+        <label class="opt"><input type="radio" name="q6" value="0">730번지로 변환된다</label>
+        <label class="opt"><input type="radio" name="q6" value="1">다음 세그먼트에서 30번째 주소로 넘어간다</label>
+        <label class="opt"><input type="radio" name="q6" value="2">TLB 미스가 나서 메모리를 다시 찾는다</label>
+        <label class="opt"><input type="radio" name="q6" value="3">트랩이 발생해 프로세스가 종료된다 (유닉스에선 세그멘테이션 폴트)</label>
+        <div class="explain">230은 크기 200을 넘어요. 남의 공간에 접근하려는 거라 변환을 멈추고 프로세스를 죽여요. 이게 <b>트랩</b>, 유닉스 메시지로는 <b>세그멘테이션 폴트</b>예요.</div></div>
+      <div class="q" data-answer="0"><p class="qt"><b>Q7</b>물리 메모리 16GB, 스왑 영역 16GB인 컴퓨터에 대한 설명으로 맞는 것은?</p>
+        <label class="opt"><input type="radio" name="q7" value="0">가상 메모리는 32GB이고, 16GB를 넘게 쓰면 실행은 되지만 느려질 수 있다</label>
+        <label class="opt"><input type="radio" name="q7" value="1">가상 메모리는 16GB이고, 넘으면 실행할 수 없다</label>
+        <label class="opt"><input type="radio" name="q7" value="2">가상 메모리는 32GB이고, 속도는 물리 메모리만 쓸 때와 똑같다</label>
+        <label class="opt"><input type="radio" name="q7" value="3">가상 메모리는 스왑 영역 크기와 같은 16GB이다</label>
+        <div class="explain">가상 메모리 = 물리 + 스왑 = <b>32GB</b>. 물리를 넘는 부분은 하드디스크(스왑)에 의존하니 <b>느려질 수 있어요</b>. "실행할 수 있다"와 "빠르다 · 느리다"는 다른 문제예요.</div></div>
+      <div class="q" data-answer="2"><p class="qt"><b>Q8</b>캐시 집합 연관 매핑을 가장 잘 설명한 것은?</p>
+        <label class="opt"><input type="radio" name="q8" value="0">모든 블록이 캐시의 정해진 한 자리에만 올라간다</label>
+        <label class="opt"><input type="radio" name="q8" value="1">위치 상관없이 아무 자리에나 올리고 찾을 땐 전부 검색한다</label>
+        <label class="opt"><input type="radio" name="q8" value="2">캐시를 집합으로 나눠 들어갈 집합은 정해져 있고, 집합 안에선 아무 자리에나 올라간다</label>
+        <label class="opt"><input type="radio" name="q8" value="3">물리 메모리 기준으로 PID와 페이지 번호를 적는다</label>
+        <div class="explain">직접 매핑과 연관 매핑의 "짬뽕"이에요. ①은 직접 매핑, ②는 연관 매핑, ④는 역매핑 설명이에요.</div></div>
+      <div class="quiz-foot"><button class="btn pri" type="submit">채점하기</button><button class="btn" type="button" data-quiz-reset>다시 풀기</button><span data-quiz-score aria-live="polite"></span></div>
+    </form>
+
+    <h3 class="rv-h">내 말로 설명하기 <small>친구한테 말하듯이</small></h3>
+    <div class="box explain-box">
+      <p class="eq">페이지 테이블의 두 가지 문제(느리다, 너무 크다)를 각각 어떤 방법으로 해결하는지 설명하고, 가상 메모리 시스템이 프로그래머에게 왜 좋은지 덧붙여 보세요.</p>
+      <textarea data-save="explain1" placeholder="여기에 적으면 이 브라우저에 자동 저장돼요"></textarea>
+      <div class="eb-foot"><button class="btn" type="button" data-toggle-model>모범 답안 보기</button><span data-saved-msg></span></div>
+      <div class="model-answer">페이지 테이블은 메모리에 있어서, 주소를 바꿀 때마다 메모리에 갔다 오면 CPU 안보다 5배쯤 느려져요. 그래서 테이블의 일부를 CPU 안쪽 TLB에 캐시해 두는 연관 매핑을 써요. TLB에 있으면 1클락에 바로 바꾸고, 없을 때만 메모리의 전체 테이블을 찾아요. 또 64비트에선 테이블 칸이 2의 52승 개나 돼서 다 만들 수가 없어요. 그래서 테이블을 일정 크기로 묶고 상위 테이블을 하나 더 만드는 다단계 매핑을 써요. 주소는 P1, P2, D로 나뉘고, 아직 필요 없는 조각은 안 만들어 뒀다가 필요할 때 만들어요. 가상 메모리 시스템은 실제 메모리가 4GB든 32GB든 모든 프로그램이 0번지부터 시작하는 아주 큰 메모리를 쓰는 것처럼 해 줘서, 프로그래머가 컴퓨터마다 프로그램을 따로 만들 필요가 없어요. 모자란 부분은 스왑 영역으로 채우니까 가상 메모리 크기는 물리 메모리와 스왑 영역을 합친 거예요.</div>
+    </div>
+
+    <details class="ref"><summary>더 알아두면 좋은 것 <small>시험 비중 낮음 · 읽어 오라고 한 것 · 여담</small></summary><div class="ref-body">
+      <h4>361쪽 표 9-1 (시험 보러 올 때 읽고 오기)</h4>
+      <p>교수님이 "책 361쪽 표 9-1에 직접 매핑, 연관 매핑, 역매핑, 다단계 매핑의 차이점을 표로 정리해 놨으니 나중에 시험 보러 오실 때 한번 읽어 보고 오시면 된다"고 했어요. 이 페이지는 교재 사진 없이 만들어서 표 내용을 그대로 옮기지 못했어요. 시험 전에 교재에서 꼭 한 번 읽어 보세요.</p>
+      <h4>캐시 매핑 나머지 내용 (집에서 읽어 보기)</h4>
+      <p>362쪽 캐시 직접 매핑 그림(블록 4개가 한 자리를 두고 경쟁하는 예), 364쪽 캐시 연관 매핑, 365쪽 집합 연관 매핑 그림은 교수님이 "간단하게" 설명하고 "나머지는 앞에 거랑 비슷하니까 다시 읽어 보라"고 했어요. 태그 비트를 어떻게 나누는지 같은 세부 내용은 녹음으로 정확히 확인되지 않아 적지 않았어요.</p>
+      <h4>기말고사 범위에서 빼는 부분</h4>
+      <p>교수님이 "내가 이만큼은 뺄게, 양심이 있으니까 이만큼은 시험 범위에서 뺀다"고 했지만, 녹음에는 어느 장 · 몇 쪽인지 말이 남아 있지 않아요(손으로 책을 보여 준 것으로 보여요). 범위는 1쪽 ~ 508쪽(12장까지)이라는 것만 확실해요. 11/25 수업에서 <b>교재 439~440쪽(유닉스 관련)은 범위에서 뺀다</b>고 했어요.</p>
+      <h4>녹음 상태에 대해</h4>
+      <p>음성 인식이 "Trans Look Ahead Buffer"로 잡혔는데, TLB의 정식 이름은 <b>Translation Look-aside Buffer</b>예요. 다단계 매핑의 칸 개수는 교수님이 "천조 정도"라고 했는데 2<sup>52</sup>를 직접 계산하면 약 4,500조예요. 세그멘테이션 예제 코드는 녹음에서 "int A는 10이라고 선언, A10에 100을 넣는다 · 원래 공간은 A0~A2"로 섞여 들려서, 배열 세 칸에 a[10]을 쓰는 코드로 정리했어요. 교재 코드와 비교해 보세요.</p>
+      <h4>여담</h4>
+      <p>수업 시작할 때 "이번 주 목요일이 수능이고, 너희도 곧 3학년이니 시간 잘 쓰라"는 얘기가 있었어요.</p>
+    </div></details>
+  </section>
+</main>
+
+<footer>운영체제 · 11월 16일 (월) · 9장 가상 메모리 기초 · 진행률은 이 브라우저에만 저장됩니다.</footer>
+<script>
+/* study-html v3 공통 스크립트 */
+(function () {
+  'use strict';
+  var body = document.body;
+  var NS = 'study:' + (body.dataset.course || 'course') + ':' + (body.dataset.week || 'w') + ':';
+  function load(k, f) { try { var v = localStorage.getItem(NS + k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } }
+  function save(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* 테마: 기본 라이트, 전 과목 공통 키 */
+  var THEME_KEY = 'study:theme';
+  function applyTheme(t) {
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+    var sun = $('.icon-sun'), moon = $('.icon-moon');
+    if (sun) sun.toggleAttribute('hidden', t === 'dark');
+    if (moon) moon.toggleAttribute('hidden', t !== 'dark');
+  }
+  var savedTheme = null; try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  applyTheme(savedTheme || 'light');
+  var tb = $('#btn-theme');
+  if (tb) tb.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  });
+  var pb = $('#btn-print');
+  if (pb) pb.addEventListener('click', function () { $$('details').forEach(function (d) { d.open = true; }); window.print(); });
+
+  /* 진행률 = 이해했어요 + 바로 확인 정답 + 퀴즈 정답 + 아는 카드 → index 가 읽는 pct */
+  var st = load('progress', { quiz: 0, quizTotal: 0, fc: 0, fcTotal: 0 });
+  var doneBoxes = $$('input[data-done]');
+  var checks = $$('.check[data-answer]');
+  var checkPicks = load('checks', {});
+  function updateProgress() {
+    var done = 0, total = 0;
+    total += doneBoxes.length; done += doneBoxes.filter(function (c) { return c.checked; }).length;
+    total += checks.length; done += checks.filter(function (b) { var p = checkPicks[b.dataset.id]; return p !== undefined && p === +b.dataset.answer; }).length;
+    total += st.quizTotal; done += st.quiz;
+    total += st.fcTotal; done += st.fc;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var bar = $('#pbar'), el = $('#ppct');
+    if (bar) bar.style.width = pct + '%';
+    if (el) el.textContent = pct + '%';
+    save('progress', st); save('pct', pct);
+  }
+
+  /* 이해했어요 체크 → 흐름 카드 표시 */
+  var doneState = load('scenes', {});
+  function markFlow() {
+    doneBoxes.forEach(function (c) {
+      var a = $('.flow a[href="#' + c.dataset.done + '"]');
+      if (a) a.classList.toggle('done', c.checked);
+    });
+  }
+  doneBoxes.forEach(function (c) {
+    c.checked = !!doneState[c.dataset.done];
+    c.addEventListener('change', function () { doneState[c.dataset.done] = c.checked; save('scenes', doneState); markFlow(); updateProgress(); });
+  });
+  markFlow();
+
+  /* 흐름(목차) 현재 위치 */
+  var secs = $$('main section[id]');
+  function onScroll() {
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= 140) cur = s.id; });
+    $$('.flow a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 바로 확인 */
+  checks.forEach(function (box) {
+    var ans = +box.dataset.answer, opts = $$('.o', box);
+    function show(i) {
+      box.classList.add('answered');
+      opts.forEach(function (o, j) { o.classList.toggle('right', j === ans); o.classList.toggle('wrong', j === i && i !== ans); o.setAttribute('aria-disabled', 'true'); });
+    }
+    opts.forEach(function (o, i) {
+      o.type = 'button';
+      o.addEventListener('click', function () {
+        if (box.classList.contains('answered')) return;
+        checkPicks[box.dataset.id] = i; save('checks', checkPicks); show(i); updateProgress();
+      });
+    });
+    var p = checkPicks[box.dataset.id];
+    if (p !== undefined) show(p);
+  });
+
+  /* 빈칸 */
+  $$('.cloze').forEach(function (c) {
+    c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0'); c.setAttribute('aria-label', '빈칸, 누르면 정답');
+    function t() { c.classList.toggle('open'); }
+    c.addEventListener('click', t);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+  $$('[data-cloze]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.dataset.cloze === 'open';
+      $$('.cloze', b.closest('.cloze-box') || document).forEach(function (c) { c.classList.toggle('open', open); });
+    });
+  });
+
+  /* 플래시카드 */
+  $$('[data-fc]').forEach(function (wrap) {
+    var items = $$('.fc-item', wrap).map(function (el, i) { return { i: i, q: $('.q', el).innerHTML, a: $('.a', el).innerHTML }; });
+    if (!items.length) return;
+    var stage = $('.fc-stage', wrap), count = $('.fc-count', wrap), knownEl = $('.fc-known', wrap);
+    var known = load('fc-known', {});
+    var order = items.map(function (x) { return x.i; }), pos = 0, flipped = false;
+    var print = $('.fc-print', wrap);
+    if (print) print.innerHTML = items.map(function (x) { return '<li><strong>Q.</strong> ' + x.q + '<br><strong>A.</strong> ' + x.a + '</li>'; }).join('');
+    function render() {
+      var k = Object.keys(known).filter(function (key) { return known[key]; }).length;
+      knownEl.textContent = '아는 카드 ' + k + ' / ' + items.length;
+      st.fc = k; st.fcTotal = items.length; updateProgress();
+      if (!order.length) { stage.innerHTML = '<div class="fc-face" style="position:static;min-height:190px"><div class="txt">모든 카드를 알고 있어요.</div></div>'; count.textContent = '완료'; return; }
+      var it = items[order[pos]];
+      stage.innerHTML = '<button type="button" class="fc-card' + (flipped ? ' flipped' : '') + '" aria-label="카드 뒤집기">' +
+        '<div class="fc-face front"><div class="lbl">질문</div><div class="txt">' + it.q + '</div></div>' +
+        '<div class="fc-face back"><div class="lbl">정답</div><div class="txt">' + it.a + '</div></div></button>';
+      $('.fc-card', stage).addEventListener('click', flip);
+      count.textContent = (pos + 1) + ' / ' + order.length;
+    }
+    function flip() { flipped = !flipped; var c = $('.fc-card', stage); if (c) c.classList.toggle('flipped', flipped); }
+    function next(mark) { if (!order.length) return; known[order[pos]] = mark; save('fc-known', known); flipped = false; pos = (pos + 1) % order.length; render(); }
+    $('[data-fc-flip]', wrap).addEventListener('click', flip);
+    $('[data-fc-know]', wrap).addEventListener('click', function () { next(true); });
+    $('[data-fc-dunno]', wrap).addEventListener('click', function () { next(false); });
+    $('[data-fc-reset]', wrap).addEventListener('click', function () {
+      var unknown = items.filter(function (x) { return !known[x.i]; }).map(function (x) { return x.i; });
+      order = unknown.length ? unknown : items.map(function (x) { return x.i; });
+      if (!unknown.length) { known = {}; save('fc-known', known); }
+      pos = 0; flipped = false; render();
+    });
+    wrap.setAttribute('tabindex', '0');
+    wrap.addEventListener('keydown', function (e) {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      if (e.key === ' ') { e.preventDefault(); flip(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); next(true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); next(false); }
+    });
+    render();
+  });
+
+  /* 퀴즈 */
+  $$('[data-quiz]').forEach(function (form) {
+    var qs = $$('.q', form), scoreEl = $('[data-quiz-score]', form);
+    st.quizTotal = qs.length;
+    function grade(silent) {
+      var correct = 0;
+      qs.forEach(function (q) {
+        var ans = +q.dataset.answer, picked = $('input:checked', q);
+        q.classList.add('graded');
+        $$('.opt', q).forEach(function (o, i) { o.classList.toggle('correct', i === ans); o.classList.toggle('wrong', !!picked && +picked.value === i && i !== ans); });
+        $$('input', q).forEach(function (r) { r.disabled = true; });
+        if (picked && +picked.value === ans) correct++;
+      });
+      scoreEl.textContent = correct + ' / ' + qs.length + (correct === qs.length ? ' 완벽해요' : '');
+      scoreEl.classList.toggle('perfect', correct === qs.length);
+      st.quiz = correct; updateProgress();
+      if (!silent) save('quiz-picks', qs.map(function (q) { var p = $('input:checked', q); return p ? +p.value : null; }));
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var missing = qs.filter(function (q) { return !$('input:checked', q); });
+      if (missing.length) { missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); scoreEl.textContent = '아직 ' + missing.length + '문항 남았어요'; return; }
+      grade(false);
+    });
+    $('[data-quiz-reset]', form).addEventListener('click', function () {
+      qs.forEach(function (q) { q.classList.remove('graded'); $$('.opt', q).forEach(function (o) { o.classList.remove('correct', 'wrong'); }); $$('input', q).forEach(function (r) { r.disabled = false; r.checked = false; }); });
+      scoreEl.textContent = ''; scoreEl.classList.remove('perfect'); st.quiz = 0; save('quiz-picks', null); updateProgress();
+    });
+    var picks = load('quiz-picks', null);
+    if (picks && picks.length === qs.length) {
+      qs.forEach(function (q, i) { if (picks[i] !== null) { var r = $$('input', q)[picks[i]]; if (r) r.checked = true; } });
+      grade(true);
+    }
+  });
+
+  /* 내 말로 설명 */
+  $$('textarea[data-save]').forEach(function (ta) {
+    var key = ta.dataset.save, msg = $('[data-saved-msg]', ta.closest('.explain-box'));
+    ta.value = load(key, '');
+    var t;
+    ta.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { save(key, ta.value); if (msg) { msg.textContent = '자동 저장됨'; setTimeout(function () { msg.textContent = ''; }, 1500); } }, 400);
+    });
+  });
+  $$('[data-toggle-model]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = $('.model-answer', b.closest('.explain-box'));
+      var open = m.classList.toggle('open');
+      b.textContent = open ? '모범 답안 닫기' : '모범 답안 보기';
+    });
+  });
+
+  /* 한 장 정리: 키워드 가리기 */
+  var sheet = $('#sheet');
+  if (sheet) {
+    $$('[data-note]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.note === 'hide') { sheet.classList.add('hide'); $$('.kw.open', sheet).forEach(function (k) { k.classList.remove('open'); }); }
+        else sheet.classList.remove('hide');
+      });
+    });
+    $$('.kw', sheet).forEach(function (k) {
+      k.setAttribute('tabindex', '0');
+      function t() { if (sheet.classList.contains('hide')) k.classList.toggle('open'); }
+      k.addEventListener('click', t);
+      k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+    });
+  }
+
+  /* 공책 정리 칸: 장면 질문(왼쪽) + "시험엔 이렇게"(오른쪽) + 그려 볼 그림 + 요약 */
+  var review = $('#review');
+  var scenes = $$('section.ch:not(.review)').filter(function (s) { return $('.key', s); });
+  if (review && scenes.length) {
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    var rows = scenes.map(function (s, i) {
+      var key = $('.key', s), h2 = $('.ch-head h2', s), sub = $('.ch-head .sub', s);
+      var txt = $$('p', key).map(function (p) { return '<p>' + p.innerHTML + '</p>'; }).join('');
+      var mn = $('.mn', key);
+      return '<div class="nb-row"><div class="nb-q"><span class="nb-n">' + (i + 1) + '</span><span>' + (h2 ? h2.innerHTML : '') + (sub ? '<small class="nb-sub">' + sub.innerHTML + '</small>' : '') + '</span></div>' +
+        '<div class="nb-a" tabindex="0"><div class="nb-txt">' + txt + (mn ? '<div class="nb-mn">' + mn.innerHTML + '</div>' : '') + '</div>' +
+        '<label class="nb-ok"><input type="checkbox" data-nb="' + i + '">공책에 적었어요</label></div></div>';
+    }).join('');
+    var figs = $$('section.ch:not(.review) .fig figcaption').map(function (c) {
+      var sec = c.closest('section'), n = sec ? $('.ch-num', sec) : null;
+      var svg = $('svg', c.closest('.fig')), what = svg && svg.getAttribute('aria-label');
+      return '<li>' + (n ? esc(n.textContent) + ' · ' : '') + (what ? esc(what) + '<br><small class="nb-sub">' + c.innerHTML + '</small>' : c.innerHTML) + '</li>';
+    });
+    var h1 = $('.hero h1');
+    var wrapEl = document.createElement('div');
+    wrapEl.className = 'nb-wrap';
+    wrapEl.innerHTML = '<h3 class="rv-h">공책 정리 칸 <small>왼쪽 질문 · 오른쪽 답 · 맨 아래 요약</small></h3>' +
+      '<p class="rv-d">공책에 세로줄을 하나 긋고 왼쪽 좁은 칸에 질문, 오른쪽 넓은 칸에 답을 옮겨 적어요. 그림은 보지 말고 직접 그려 보고, 맨 아래엔 내 말로 한두 줄 요약. 다음 날엔 "답 가리기"를 누르고 질문만 보며 소리 내어 답해 보세요.</p>' +
+      '<div class="box nb" id="nb"><div class="nb-head"><span>질문 (왼쪽 칸)</span><span>공책에 적을 답 (오른쪽 칸)</span></div>' + rows +
+      (figs.length ? '<div class="nb-draw"><b>직접 그려 볼 그림</b><ol>' + figs.join('') + '</ol></div>' : '') +
+      '<div class="nb-sum"><b>맨 아래 요약 칸</b><p>' + (h1 ? '"' + h1.innerHTML + '" — 이 질문에 내 말로 답해서 한두 줄로 적기' : '오늘 배운 것을 내 말로 한두 줄') + '</p></div>' +
+      '<div class="nb-foot"><div class="btns"><button class="btn" type="button" data-nb-hide>답 가리기</button><button class="btn" type="button" data-nb-show>모두 보기</button><button class="btn" type="button" data-nb-print>공책 칸만 인쇄</button></div><span class="nb-count"></span></div></div>';
+    var head = $('.ch-head', review);
+    review.insertBefore(wrapEl, head ? head.nextSibling : review.firstChild);
+    var nb = $('#nb'), nbState = load('notebook', {});
+    function nbCount() {
+      var boxes = $$('[data-nb]', nb), n = boxes.filter(function (b) { return b.checked; }).length;
+      $('.nb-count', nb).textContent = '공책에 적은 것 ' + n + ' / ' + boxes.length;
+    }
+    $$('[data-nb]', nb).forEach(function (b) {
+      b.checked = !!nbState[b.dataset.nb];
+      b.closest('.nb-row').classList.toggle('done', b.checked);
+      b.addEventListener('change', function () { nbState[b.dataset.nb] = b.checked; save('notebook', nbState); b.closest('.nb-row').classList.toggle('done', b.checked); nbCount(); });
+    });
+    $$('.nb-a', nb).forEach(function (a) {
+      function t(e) { if (e.target.closest('.nb-ok')) return; if (nb.classList.contains('hide')) a.classList.toggle('open'); }
+      a.addEventListener('click', t);
+      a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(e); } });
+    });
+    $('[data-nb-hide]', nb).addEventListener('click', function () { nb.classList.add('hide'); $$('.nb-a.open', nb).forEach(function (a) { a.classList.remove('open'); }); });
+    $('[data-nb-show]', nb).addEventListener('click', function () { nb.classList.remove('hide'); });
+    $('[data-nb-print]', nb).addEventListener('click', function () {
+      body.classList.add('print-nb');
+      window.print();
+      setTimeout(function () { body.classList.remove('print-nb'); }, 500);
+    });
+    nbCount();
+  }
+
+  /* 틀린 문제 체크: 답 칸(.cloze)이 바로 붙은 문제마다 "틀림" 버튼 → 틀린 것만 모아 보기 */
+  if ((body.dataset.week || '').indexOf('연습문제') === 0) {
+    var wrong = load('wrong', {});
+    var items = $$('.cloze-box li').filter(function (li) {
+      return Array.prototype.some.call(li.children, function (c) { return c.classList.contains('cloze'); });
+    });
+    if (items.length) {
+      var seq = {};
+      items.forEach(function (li) {
+        var sec = li.closest('section'), sid = (sec && sec.id) || 'p';
+        seq[sid] = (seq[sid] || 0) + 1;
+        li.dataset.wr = sid + '-' + seq[sid];
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'wr-btn';
+        var ans = Array.prototype.filter.call(li.children, function (c) { return c.classList.contains('cloze'); })[0];
+        li.insertBefore(b, ans.nextSibling);
+        li._wrb = b;
+        b.addEventListener('click', function () {
+          if (wrong[li.dataset.wr]) delete wrong[li.dataset.wr]; else wrong[li.dataset.wr] = 1;
+          save('wrong', wrong); wrPaint();
+        });
+      });
+      var bar = document.createElement('div');
+      bar.className = 'wr-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '틀린 문제');
+      bar.innerHTML = '<span>틀린 문제 <b class="wr-n">0</b>개</span>' +
+        '<button type="button" class="btn pri wr-only">틀린 것만 보기</button>' +
+        '<button type="button" class="btn wr-clear">표시 지우기</button>';
+      body.appendChild(bar); body.classList.add('wr-on');
+      var onlyBtn = $('.wr-only', bar), clearBtn = $('.wr-clear', bar);
+      onlyBtn.addEventListener('click', function () {
+        var on = !body.classList.contains('wr-only');
+        body.classList.toggle('wr-only', on);
+        if (on) $$('li.wrong .cloze').forEach(function (c) { c.classList.remove('open'); });
+        wrPaint(); window.scrollTo(0, 0);
+      });
+      clearBtn.addEventListener('click', function () {
+        if (!confirm('틀림 표시를 모두 지울까요?')) return;
+        wrong = {}; save('wrong', wrong); body.classList.remove('wr-only'); wrPaint();
+      });
+      function wrPaint() {
+        var n = 0;
+        $$('.wr-has').forEach(function (el) { el.classList.remove('wr-has'); });
+        items.forEach(function (li) {
+          var on = !!wrong[li.dataset.wr], b = li._wrb;
+          li.classList.toggle('wrong', on);
+          b.textContent = on ? '틀림 ✓' : '틀림';
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (!on) return;
+          n++;
+          for (var p = li.parentElement; p && p !== body; p = p.parentElement) {
+            if (p.tagName === 'LI' || p.tagName === 'SECTION') p.classList.add('wr-has');
+          }
+        });
+        if (!n) body.classList.remove('wr-only');
+        $('.wr-n', bar).textContent = n;
+        onlyBtn.disabled = !n && !body.classList.contains('wr-only');
+        onlyBtn.textContent = body.classList.contains('wr-only') ? '전체 보기' : '틀린 것만 보기';
+        clearBtn.disabled = !n;
+      }
+      wrPaint();
+    }
+  }
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
