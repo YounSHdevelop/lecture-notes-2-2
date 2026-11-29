@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운영체제 10월 28일 · 교착상태 외우기 정리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* study-html v3 · 교수님 설명을 다시 듣는 페이지 — 모든 수업 파일이 이 블록을 바이트 동일하게 공유한다 */
+:root{
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,"D2Coding",monospace;
+  --bg:#F5F7F6; --surface:#FFFFFF; --ink:#1A2523; --ink-2:#4A5754; --ink-3:#6E7B78; --line:#E3E8E6;
+  --teal:#0F766E; --teal-soft:#E6F4F1; --teal-ink:#0B5C55;
+  --exam:#B45309; --exam-soft:#FFF4DC; --exam-line:#F5C772;
+  --mark:#FDE68A; --mark-ink:#3B2F05;
+  --ok:#15803D; --ok-soft:#E8F6EC; --no:#B91C1C; --no-soft:#FDECEC;
+  --code-bg:#1E2A28; --code-ink:#E6EEEC; --code-hl:#FDE68A; --code-dim:#8FA39F;
+  --r:14px;
+}
+:root[data-theme="dark"]{
+  --bg:#111716; --surface:#18201F; --ink:#E8EEEC; --ink-2:#B4C0BD; --ink-3:#8D9A97; --line:#2A3533;
+  --teal:#2DD4BF; --teal-soft:#14302C; --teal-ink:#5EEAD4;
+  --exam:#FBBF24; --exam-soft:#2E2512; --exam-line:#6B5220;
+  --mark:#6B5A1E; --mark-ink:#FDE68A;
+  --ok:#4ADE80; --ok-soft:#14291B; --no:#F87171; --no-soft:#2E1616;
+  --code-bg:#0B1110;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:.9em;background:var(--teal-soft);color:var(--teal-ink);border-radius:5px;padding:1px 5px}
+a{color:var(--teal)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon[hidden]{display:none}
+button{font-family:inherit}
+
+/* 상단 바 */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:52px;font-size:14px}
+.topbar .home{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden;min-width:40px}
+.topbar .bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.topbar .pct{color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.tbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:8px;height:34px;width:34px;cursor:pointer;display:grid;place-items:center;flex:none}
+.tbtn:hover{color:var(--ink);border-color:var(--ink-3)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* 히어로 */
+.hero{padding:40px 0 8px}
+.eyebrow{font-size:14px;color:var(--teal);font-weight:600}
+.hero h1{font-size:clamp(26px,5vw,32px);line-height:1.3;margin:6px 0 12px;letter-spacing:-.02em}
+.hero .lead{font-size:18px;color:var(--ink-2);margin:0 0 24px}
+.goal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.goal h2{margin:0 0 8px;font-size:15px;color:var(--ink-3);font-weight:600}
+.goal ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.goal li{counter-increment:g;display:flex;gap:12px;padding:5px 0;font-weight:500}
+.goal li::before{content:counter(g);flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal-soft);color:var(--teal-ink);font-size:14px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.goal .time{margin-top:10px;font-size:14px;color:var(--ink-3)}
+.exam{background:var(--exam-soft);border:2px solid var(--exam-line);border-radius:var(--r);padding:14px 20px;margin-top:14px}
+.exam h2{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;font-weight:800;color:var(--exam);letter-spacing:.04em}
+.exam ul{margin:0;padding-left:18px;font-size:16px}
+.exam li{margin:2px 0}
+
+/* 오늘의 흐름 = 목차 */
+.flow{display:flex;gap:8px;margin:24px 0 8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.flow a{flex:1 0 118px;text-decoration:none;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;transition:border-color .15s,background .15s}
+.flow a b{display:block;color:var(--teal);font-size:12px}
+.flow a:hover{border-color:var(--teal)}
+.flow a.done{border-color:var(--teal);background:var(--teal-soft)}
+.flow a.done b::after{content:" ✓"}
+.flow a.active{box-shadow:inset 0 -3px 0 var(--teal)}
+
+/* 장면 */
+.ch{padding:48px 0 8px}
+.ch-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.ch-num{flex:none;font-size:14px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:10px;padding:6px 10px;margin-top:4px;white-space:nowrap}
+.ch-head h2{margin:0;font-size:clamp(21px,4vw,26px);line-height:1.35;letter-spacing:-.02em}
+.ch-head .sub{color:var(--ink-3);font-size:15px;margin-top:4px}
+.ch h3{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}
+.ch p{margin:0 0 16px}
+.ch ul.plain,.ch ol.plain{margin:0 0 16px;padding-left:22px}
+.ch ul.plain li,.ch ol.plain li{margin:4px 0}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 2px;font-weight:600}
+
+.hook{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 20px}
+.hook .q{font-size:19px;font-weight:700;margin:0 0 4px;line-height:1.5}
+.hook .h{color:var(--ink-3);font-size:15px;margin:0}
+
+.prof{display:flex;gap:12px;margin:20px 0}
+.prof .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+:root[data-theme="dark"] .prof .av{color:#062b27}
+.prof .bubble{background:var(--teal-soft);border-radius:4px 14px 14px 14px;padding:12px 16px;font-size:16px;color:var(--teal-ink);flex:1}
+.prof .bubble small{display:block;color:var(--ink-3);font-size:12px;margin-top:4px}
+
+.analogy{border-left:4px solid var(--teal);padding:4px 0 4px 16px;margin:20px 0;color:var(--ink-2)}
+.analogy b{color:var(--ink)}
+
+.code{background:var(--code-bg);color:var(--code-ink);border-radius:var(--r);padding:16px 18px;font-size:14.5px;line-height:1.7;overflow-x:auto;margin:16px 0 8px;white-space:pre}
+.code .c{color:var(--code-dim)}
+.code .hl{background:color-mix(in srgb,var(--code-hl) 22%,transparent);color:var(--code-hl);border-radius:4px;padding:0 3px}
+.code .file{display:block;color:var(--code-dim);font-size:12px;margin-bottom:6px;letter-spacing:.03em}
+.anno{list-style:none;margin:0 0 20px;padding:0}
+.anno li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.anno li:last-child{border:0}
+.anno .k{flex:none;font-family:var(--mono);font-size:14px;background:var(--mark);color:var(--mark-ink);border-radius:5px;padding:1px 7px;height:fit-content;margin-top:3px;max-width:45%;overflow-wrap:anywhere}
+
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:20px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig svg text{font-family:var(--font)}
+.fig figcaption{font-size:14px;color:var(--ink-3);text-align:center;margin-top:8px}
+
+.table-wrap{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-wrap table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+.table-wrap th,.table-wrap td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.table-wrap th{background:var(--teal-soft);color:var(--teal-ink);font-weight:700;white-space:nowrap}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap td.hl,.table-wrap th.hl{background:color-mix(in srgb,var(--mark) 45%,transparent)}
+.table-wrap caption{caption-side:bottom;font-size:13px;color:var(--ink-3);padding:8px;text-align:left}
+
+.key{background:var(--exam-soft);border:2px solid var(--exam-line);border-radius:var(--r);padding:16px 20px;margin:24px 0}
+.key .lbl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--exam);letter-spacing:.04em}
+.key .lbl svg,.exam h2 svg{width:16px;height:16px;fill:currentColor}
+.key p{margin:6px 0 0;font-size:18px;font-weight:700;line-height:1.55}
+.key .mn{margin-top:8px;font-size:15px;color:var(--ink-2);font-weight:500}
+.key .mn b{color:var(--exam)}
+
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 24px}
+.vs>div{border-radius:12px;padding:12px 14px;font-size:15px}
+.vs .x{background:var(--no-soft)} .vs .o{background:var(--ok-soft)}
+.vs>div>b:first-child{display:block;font-size:13px}
+.vs .x>b:first-child{color:var(--no)} .vs .o>b:first-child{color:var(--ok)}
+@media(max-width:560px){.vs{grid-template-columns:1fr}}
+
+.check{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:24px 0}
+.check .lbl{font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.04em}
+.check .q{font-weight:700;margin:4px 0 12px}
+.check .opts{display:grid;gap:8px}
+.check .o{text-align:left;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.5;transition:border-color .15s,background .15s}
+.check .o:hover{border-color:var(--teal)}
+.check .o.right{border-color:var(--ok);background:var(--ok-soft)}
+.check .o.wrong{border-color:var(--no);background:var(--no-soft)}
+.check .fb{display:none;margin-top:12px;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
+.check .fb b{color:var(--ink)}
+.check.answered .fb{display:block}
+.check.answered .o{cursor:default}
+
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 0;padding:12px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);font-size:15px}
+.next label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;min-height:32px}
+.next input{width:20px;height:20px;accent-color:var(--teal);cursor:pointer}
+.next a{color:var(--teal);text-decoration:none;font-weight:600}
+
+/* 시험 직전 복습 */
+.review{border-top:2px solid var(--line);margin-top:48px}
+.rv-h{display:flex;align-items:baseline;gap:8px;font-size:19px;margin:36px 0 6px}
+.rv-h small{font-size:14px;color:var(--ink-3);font-weight:500}
+.rv-d{color:var(--ink-3);font-size:15px;margin:0 0 12px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme="dark"] .btn.pri{color:#062b27}
+
+/* 공책 정리 칸 (코넬식, 스크립트가 장면의 "시험엔 이렇게"로 채움) */
+.nb{padding:0;overflow:hidden}
+.nb-head,.nb-row{display:grid;grid-template-columns:34% 1fr}
+.nb-head{background:var(--teal-soft);color:var(--teal-ink);font-weight:700;font-size:14px}
+.nb-head span{padding:10px 16px}
+.nb-head span+span{border-left:2px solid var(--teal)}
+.nb-row{border-top:1px solid var(--line)}
+.nb-q{padding:14px 16px;font-weight:700;font-size:15px;line-height:1.55;display:flex;gap:8px}
+.nb-n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;margin-top:1px}
+:root[data-theme="dark"] .nb-n{color:#062b27}
+.nb-a{position:relative;padding:14px 16px 40px;border-left:2px solid var(--teal);font-size:15.5px;line-height:1.75}
+.nb-a p{margin:0}
+.nb-sub{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--ink-3)}
+.nb-draw li{margin:4px 0}
+.nb-mn{margin-top:6px;font-size:13.5px;font-weight:700;color:var(--exam)}
+.nb-ok{position:absolute;right:12px;bottom:8px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);cursor:pointer}
+.nb-ok input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer}
+.nb-row.done .nb-q{color:var(--ink-3)}
+.nb.hide .nb-a:not(.open){background:var(--bg);cursor:pointer}
+.nb.hide .nb-a:not(.open) .nb-txt,.nb.hide .nb-a:not(.open) .nb-txt *{color:transparent!important;background:none!important;user-select:none}
+.nb.hide .nb-a:not(.open)::before{content:"눌러서 답 확인";position:absolute;left:16px;top:14px;font-size:13px;color:var(--ink-3)}
+.nb-draw,.nb-sum{border-top:1px solid var(--line);padding:14px 16px;font-size:15px}
+.nb-draw ol{margin:6px 0 0;padding-left:20px}
+.nb-sum p{margin:6px 0 0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:10px;color:var(--ink-2)}
+.nb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 16px 16px}
+.nb-foot .btns{margin-top:14px}
+.nb-count{margin-top:14px;font-size:14px;color:var(--teal-ink);font-weight:700}
+@media(max-width:640px){
+  .nb-head{display:none}
+  .nb-row{grid-template-columns:1fr}
+  .nb-a{border-left:0;border-top:1px dashed var(--line)}
+}
+
+.sheet .grp{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sheet .grp:last-of-type{border-bottom:0}
+.sheet h4{margin:0 0 6px;font-size:16px}
+.sheet ul{margin:0;padding-left:20px;font-size:15.5px}
+.sheet li{margin:3px 0}
+.sheet .kw{font-weight:700;background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 2px;border-radius:2px;transition:color .15s}
+.sheet .mn{display:inline-block;font-size:13px;font-weight:700;color:var(--exam);background:var(--exam-soft);border-radius:6px;padding:0 7px;margin-left:4px}
+.sheet .ex-t{color:var(--exam);font-weight:800;font-size:14px}
+.sheet .legend{font-size:13px;color:var(--ink-3);margin:0 0 6px}
+.sheet.hide .kw{color:transparent;background:var(--mark);cursor:pointer;user-select:none}
+.sheet.hide .kw.open{color:var(--mark-ink)}
+
+.cloze-box p{margin:0;line-height:2.1}
+.cloze{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--teal);color:transparent;background:var(--teal-soft);border-radius:4px 4px 0 0;padding:0 6px;cursor:pointer;line-height:1.5;transition:color .15s}
+.cloze.open{color:var(--teal-ink);font-weight:700}
+.cloze{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+
+.fc-top{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-3);margin-bottom:10px}
+.fc-stage{perspective:1200px}
+.fc-card{all:unset;display:block;width:100%;min-height:190px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .35s}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-card:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:var(--r)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;justify-content:center;border:1.5px solid var(--line);background:var(--bg)}
+.fc-face.back{transform:rotateY(180deg);background:var(--teal-soft);border-color:var(--teal)}
+.fc-face .lbl{font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.06em;margin-bottom:6px}
+.fc-face .txt{font-size:17px;font-weight:600;line-height:1.6}
+.fc-items,.fc-print{display:none}
+.fc-keys{font-size:13px;color:var(--ink-3);margin-top:8px}
+
+.quiz .q{padding:16px 0;border-bottom:1px solid var(--line)}
+.quiz .q:first-child{padding-top:0}
+.quiz .qt{font-weight:700;margin:0 0 10px}
+.quiz .qt b{color:var(--teal);margin-right:4px}
+.quiz .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:16px;line-height:1.5}
+.quiz .opt:hover{border-color:var(--teal)}
+.quiz .opt input{margin-top:5px;accent-color:var(--teal);flex:none}
+.quiz .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.quiz .opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.quiz .explain{display:none;margin-top:10px;font-size:15px;color:var(--ink-2);background:var(--bg);border-radius:10px;padding:10px 14px}
+.quiz .q.graded .explain{display:block}
+.quiz-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.quiz-foot [data-quiz-score]{font-weight:800;color:var(--teal)}
+.quiz-foot [data-quiz-score].perfect{color:var(--ok)}
+
+.explain-box .eq{font-weight:700;margin:0 0 10px}
+.explain-box textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.explain-box .eb-foot{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink-3)}
+.model-answer{display:none;margin-top:12px;background:var(--teal-soft);color:var(--ink);border-radius:10px;padding:12px 16px;font-size:15.5px}
+.model-answer.open{display:block}
+
+details.ref{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 20px;margin-top:36px}
+details.ref summary{cursor:pointer;padding:16px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref summary::after{content:"펼치기";font-size:13px;color:var(--ink-3);font-weight:500}
+details.ref[open] summary::after{content:"접기"}
+details.ref summary small{font-weight:500;color:var(--ink-3);font-size:14px}
+details.ref .ref-body{padding-bottom:16px;font-size:16px}
+details.ref h4{margin:16px 0 6px;font-size:16px}
+details.ref p{margin:0 0 10px}
+
+footer{color:var(--ink-3);font-size:13px;padding:48px 0 64px;text-align:center}
+
+@media(max-width:560px){
+  body{font-size:16.5px}
+  .hero{padding-top:28px}
+  .ch{padding-top:40px}
+  .ch-head{flex-direction:column;gap:8px}
+  .ch-num{margin-top:0}
+  .goal,.hook,.check,.key,.box{padding-left:16px;padding-right:16px}
+}
+/* 틀린 문제 체크 (연습문제 페이지만, data-week가 "연습문제"로 시작) */
+.wr-btn{margin-left:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-3);border-radius:8px;padding:0 9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:30px;vertical-align:middle;white-space:nowrap}
+.wr-btn:hover{border-color:var(--no);color:var(--no)}
+li.wrong{background:var(--no-soft);box-shadow:inset 3px 0 0 var(--no);border-radius:6px;padding-left:8px}
+li.wrong>.wr-btn{border-color:var(--no);background:var(--no);color:#fff}
+:root[data-theme="dark"] li.wrong>.wr-btn{color:#2e1616}
+body.wr-on{padding-bottom:84px}
+.wr-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 32px);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.wr-bar b{color:var(--no);font-variant-numeric:tabular-nums}
+.wr-bar .btn{min-height:36px;padding:5px 12px;font-size:14px}
+.wr-bar .btn[disabled]{opacity:.45;cursor:not-allowed}
+body.wr-only .cloze-box li:not(.wrong):not(.wr-has),body.wr-only main>section.ch:not(.wr-has),body.wr-only .flow{display:none}
+body.wr-only .cloze-box>p.rv-d{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .wr-btn,.wr-bar{display:none!important}
+  .topbar,.flow,.next,.btns,.btn,.quiz-foot,.fc-stage,.fc-top,.fc-keys,.eb-foot,textarea{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .fc-print{display:block}
+  .check .fb,.quiz .explain,.model-answer{display:block}
+  .cloze{color:inherit}
+  .ch{break-inside:auto;padding-top:20px}
+  .key,.check,.fig,.table-wrap{break-inside:avoid}
+  .nb-ok,.nb-count,.nb-foot{display:none!important}
+  .nb .nb-a .nb-txt,.nb .nb-a .nb-txt *{color:inherit!important}
+  .nb .nb-a::before{content:none!important}
+  .nb-row{break-inside:avoid}
+  body.print-nb main>:not(#review),body.print-nb #review>:not(.nb-wrap),body.print-nb footer{display:none!important}
+  body.print-nb .review{border-top:0;margin-top:0}
+}
+</style>
+</head>
+<body data-course="운영체제" data-week="1028-외우기">
+<header class="topbar"><div class="wrap">
+  <a class="home" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>운영체제</a>
+  <span class="bar" aria-hidden="true"><i id="pbar"></i></span><span class="pct" id="ppct">0%</span>
+  <button class="tbtn" id="btn-print" type="button" aria-label="인쇄"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg></button>
+  <button class="tbtn" id="btn-theme" type="button" aria-label="다크 모드 전환"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">10월 28일 (수) · 9주차 ② · 7장 교착상태 · 외우기 정리</div>
+    <h1>교착상태, 외울 건 외우고 풀 건 풀자</h1>
+    <p class="lead"><a href="1028_학습자료.html">10/28 학습자료</a>를 다 읽은 다음에 보는 정리 페이지예요. 위쪽 "외울 단어"는 <b>키워드 가리기</b>를 눌러 단어를 가린 채 떠올려 보고, 아래쪽 "이해할 것"은 순서대로 따라 풀어 보세요.</p>
+    <div class="goal">
+      <h2>이 페이지로 하는 것</h2>
+      <ol>
+        <li>상호 배제 · 비선점 · 점유와 대기 · 순환 대기를 안 보고 뜻까지 말한다</li>
+        <li>예방 4가지가 각각 왜 안 되는지 한 줄씩 말한다</li>
+        <li>은행원 알고리즘 표를 보고 안정 / 불안정을 직접 판정한다</li>
+      </ol>
+      <div class="time">약 15분 · 외울 단어 → 이해할 것 5개 → 답안 문장</div>
+    </div>
+    <div class="exam">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>교수님이 시험 얘기한 것</h2>
+      <ul>
+        <li>필요조건 4가지: "기억하세요" · 정보처리기사에 꽤 많이 나온다</li>
+        <li>실제론 검출만 쓰지만 시험에 예방 · 회피가 나오니 가르친다 → 예방 4가지가 <b>안 되는 이유</b>와 은행원 알고리즘</li>
+      </ul>
+    </div>
+    <nav class="flow" aria-label="순서">
+      <a href="#words"><b>1</b>외울 단어</a>
+      <a href="#u1"><b>2</b>교착 vs 기아</a>
+      <a href="#u2"><b>3</b>왜 필요조건?</a>
+      <a href="#u3"><b>4</b>자원 할당 그래프</a>
+      <a href="#u4"><b>5</b>예방이 안 되는 이유</a>
+      <a href="#u5"><b>6</b>은행원 계산</a>
+      <a href="#ans"><b>7</b>답안 문장</a>
+    </nav>
+  </div>
+
+  <!-- 외울 단어 -->
+  <section class="ch" id="words">
+    <div class="ch-head"><span class="ch-num">외울 단어</span>
+      <div><h2>단어 : 정의, 가리고 떠올려 보기</h2><div class="sub">키워드 가리기 → 노란 칸을 하나씩 눌러 확인</div></div></div>
+
+    <div class="box sheet" id="sheet">
+      <p class="legend">한 줄에 "단어 : 뜻" 하나 · ★ 출제</p>
+      <div class="grp"><h4>① 기본 개념</h4><ul>
+        <li><span class="kw">교착상태</span>(deadlock) : 프로세스들이 서로 상대가 쥔 자원을 기다리며 영원히 멈춘 상태</li>
+        <li>교착상태의 가장 큰 특징 : 아무도 잘못하지 않았는데 <span class="kw">자연 발생</span>한다</li>
+        <li><span class="kw">기아 현상</span>(아사) : SJF 같은 특정 알고리즘 때문에 특정 프로세스만 계속 뒤로 밀리는 것</li>
+        <li><span class="kw">식사하는 철학자</span> 문제 : 원탁 5명 · 포크 5개, 모두 왼쪽 포크를 하나씩 잡으면 포크 2개 쥔 사람이 없어 아무도 못 먹는 교착상태 예제</li></ul></div>
+      <div class="grp"><h4>② 필요조건 4가지 <span class="ex-t">★ 기억하세요</span><span class="mn">상 · 비 · 점 · 순</span></h4><ul>
+        <li><span class="kw">필요조건</span> : 4개를 모두 만족해야 교착상태가 생기고, 하나라도 깨지면 안 생긴다</li>
+        <li><span class="kw">상호 배제</span>(mutual exclusion) : 자원을 남과 공유할 수 없다</li>
+        <li><span class="kw">비선점</span>(non-preemptive) : 남이 쓰는 자원을 뺏을 수 없다</li>
+        <li><span class="kw">점유와 대기</span>(hold and wait) : 자원 하나를 쥔 채 다른 자원을 기다린다</li>
+        <li><span class="kw">순환 대기</span>(circular wait) : 기다리는 관계가 원을 이룬다</li></ul></div>
+      <div class="grp"><h4>③ 처리 방법 3가지</h4><ul>
+        <li><span class="kw">예방</span>(prevention) : 필요조건 하나를 깨서 아예 안 생기게 시스템을 바꾼다 (예방주사)</li>
+        <li><span class="kw">회피</span>(avoidance) : 안정 상태를 유지할 만큼만 자원을 나눠 준다</li>
+        <li><span class="kw">검출</span>(detection) : 놔뒀다가 생기면 그때 조치한다, 실제로 쓰는 방식</li></ul></div>
+      <div class="grp"><h4>④ 은행원 알고리즘 <span class="ex-t">★</span><span class="mn">우동 10인분이면 손님 10명</span></h4><ul>
+        <li><span class="kw">은행원 알고리즘</span> : 최악의 경우를 피하도록 자원을 나눠 주는 회피 방식</li>
+        <li><span class="kw">안정 상태</span>(safe) : 남은 자원으로 모든 프로세스를 끝낼 수 있는 상태</li>
+        <li><span class="kw">불안정 상태</span>(unsafe) : 남은 자원으로 끝낼 수 있는 프로세스가 없는 상태, 교착상태는 그중 일부</li>
+        <li><span class="kw">Max</span> : 프로세스가 쓸 최대 자원 수, 시작 전에 미리 선언</li>
+        <li><span class="kw">Allocation</span> : 지금 받아서 쓰고 있는 자원 수</li>
+        <li><span class="kw">Expect</span> : 앞으로 더 필요한 수, Max − Allocation</li>
+        <li><span class="kw">Available</span> : 지금 남은 자원 수, 전체 − Allocation 합계</li></ul></div>
+      <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
+    </div>
+    <div class="next"><label><input type="checkbox" data-done="words">다 떠올렸어요</label><a href="#u1">이해할 것으로 →</a></div>
+  </section>
+
+  <!-- 이해 1 -->
+  <section class="ch" id="u1">
+    <div class="ch-head"><span class="ch-num">이해 1</span>
+      <div><h2>교착상태와 기아, 둘 다 멈췄는데 뭐가 달라?</h2><div class="sub">원인이 있느냐, 저절로 생기느냐</div></div></div>
+    <p>둘 다 "일이 안 되고 멈춰 있다"는 건 같아요. 차이는 <mark>원인</mark>이에요.</p>
+    <ul class="plain">
+      <li><b>기아</b>는 원인이 분명해요. SJF처럼 짧은 걸 먼저 하는 알고리즘을 썼기 때문에 긴 작업이 밀린 거죠.</li>
+      <li><b>교착상태</b>는 누구도 잘못하지 않았는데 서로 얽혀서 <mark>저절로</mark> 멈춰요.</li>
+    </ul>
+    <h3>교재 281쪽 락 두 개 코드</h3>
+    <div class="code"><span class="c">// P1                    // P2</span>
+lock1 잡음               lock2 잡음
+lock2 요청 → 기다림      lock1 요청 → 기다림
+임계구역 (못 들어감)     임계구역 (못 들어감)</div>
+    <p>P1은 lock1을 쥐고 lock2를, P2는 lock2를 쥐고 lock1을 기다려요. 서로 상대가 놓아 주기만 기다리니까 둘 다 영원히 못 들어가요. 이게 교착상태예요.</p>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"특정 프로세스만 계속 밀려서 멈추는 것이 교착상태"</div><div class="o"><b>○ 맞는 답</b><br>그건 기아. 교착상태는 서로 자원을 기다리다 자연 발생적으로 멈추는 것</div></div>
+    <div class="next"><label><input type="checkbox" data-done="u1">이해했어요</label><a href="#u2">다음 →</a></div>
+  </section>
+
+  <!-- 이해 2 -->
+  <section class="ch" id="u2">
+    <div class="ch-head"><span class="ch-num">이해 2</span>
+      <div><h2>왜 "필요조건"이라고 부를까?</h2><div class="sub">4개 다 맞아야 생긴다 · 하나만 깨도 안 생긴다</div></div></div>
+    <p>네 조건이 <mark>모두 동시에</mark> 맞아야만 교착상태가 생기기 때문이에요. 거꾸로 말하면 <mark>하나만 깨도</mark> 교착상태는 안 생겨요. 이 "거꾸로"가 바로 뒤에 나오는 <b>예방</b>의 아이디어예요.</p>
+    <p>철학자 예시에 하나씩 대 보면 이렇게 돼요. 오른쪽 칸 "깨지면?"을 보면 왜 하나만 깨도 풀리는지 보여요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>조건</th><th>철학자 문제에서는</th><th>이 조건이 깨지면?</th></tr></thead>
+      <tbody>
+        <tr><td><b>상호 배제</b></td><td>포크는 한 번에 한 명만 쥔다</td><td>둘이 같이 쓸 수 있으면 기다릴 일이 없다</td></tr>
+        <tr><td><b>비선점</b></td><td>힘센 철학자도 옆 사람 포크를 못 뺏는다</td><td>뺏을 수 있으면 그 사람은 먹는다</td></tr>
+        <tr><td><b>점유와 대기</b></td><td>왼쪽 포크를 쥔 채 오른쪽을 기다린다</td><td>한 명이 하나도 안 쥐고 기다리면 옆 사람이 2개를 잡는다</td></tr>
+        <tr><td><b>순환 대기</b></td><td>원탁이라 1 · 2 · 3 · 4 · 5 · 1로 돌아온다</td><td>기다림이 일자로 끝나면 맨 끝 사람부터 풀린다</td></tr>
+      </tbody></table></div>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"네 조건 중 하나만 만족해도 교착상태가 발생한다"</div><div class="o"><b>○ 맞는 답</b><br>네 개 모두 만족해야 발생, 하나라도 깨지면 발생 안 함</div></div>
+    <div class="next"><label><input type="checkbox" data-done="u2">이해했어요</label><a href="#u3">다음 →</a></div>
+  </section>
+
+  <!-- 이해 3 -->
+  <section class="ch" id="u3">
+    <div class="ch-head"><span class="ch-num">이해 3</span>
+      <div><h2>자원 할당 그래프는 어떻게 그리고, 어떻게 읽을까?</h2><div class="sub">동그라미 · 네모 · 화살표 방향 · 원 찾기</div></div></div>
+    <p>규칙은 네 개뿐이에요.</p>
+    <ul class="plain">
+      <li><b>프로세스</b> : 동그라미</li>
+      <li><b>자원</b> : 네모</li>
+      <li><b>점유</b>(쓰고 있음) : <mark>자원 → 프로세스</mark>, 실선. 자원이 그 프로세스한테 가 있다고 생각하면 돼요</li>
+      <li><b>요청</b>(기다림) : <mark>프로세스 → 자원</mark>, 점선. 프로세스가 자원 쪽으로 손을 뻗는 거예요</li>
+    </ul>
+    <figure class="fig">
+      <svg viewBox="0 0 640 230" role="img" aria-label="락 두 개 코드의 자원 할당 그래프">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="140" cy="115" r="38"/><circle cx="500" cy="115" r="38"/>
+          <rect x="280" y="18" width="80" height="44" rx="6"/><rect x="280" y="168" width="80" height="44" rx="6"/>
+          <path d="M280 190 L178 125" marker-end="url(#ar)"/>
+          <path d="M360 40 L462 105" marker-end="url(#ar)"/>
+          <path d="M175 100 L278 48" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+          <path d="M465 130 L362 182" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+        </g>
+        <g fill="currentColor" font-size="17" font-weight="700" text-anchor="middle">
+          <text x="140" y="121">P1</text><text x="500" y="121">P2</text>
+          <text x="320" y="46">lock2</text><text x="320" y="196">lock1</text>
+        </g>
+        <g fill="currentColor" font-size="13" text-anchor="middle" opacity=".75">
+          <text x="196" y="66">요청(점선)</text><text x="444" y="66">점유(실선)</text>
+          <text x="196" y="182">점유(실선)</text><text x="444" y="182">요청(점선)</text>
+        </g>
+      </svg>
+      <figcaption>P1 → lock2 → P2 → lock1 → P1, 화살표를 따라가면 출발점으로 돌아온다 = 원</figcaption>
+    </figure>
+    <h3>읽는 법: 화살표를 끝까지 따라가 보기</h3>
+    <ol class="plain">
+      <li>P1에서 출발: P1이 lock2를 <b>요청</b>해요</li>
+      <li>lock2는 P2가 <b>쥐고</b> 있어요</li>
+      <li>P2는 lock1을 <b>요청</b>해요</li>
+      <li>lock1은 P1이 <b>쥐고</b> 있어요</li>
+      <li>다시 P1으로 돌아왔어요. <mark>원이 생기면 순환 대기</mark>예요</li>
+    </ol>
+    <div class="analogy"><b>외우는 법</b> — 화살표 머리는 "자원이 가 있는 쪽"(점유) 아니면 "손 뻗는 쪽"(요청). 실선은 이미 쥔 것, 점선은 아직 바라는 것.</div>
+    <div class="next"><label><input type="checkbox" data-done="u3">이해했어요</label><a href="#u4">다음 →</a></div>
+  </section>
+
+  <!-- 이해 4 -->
+  <section class="ch" id="u4">
+    <div class="ch-head"><span class="ch-num">이해 4</span>
+      <div><h2>조건 하나만 깨면 되는데, 예방은 왜 다 못 쓸까?</h2><div class="sub">시험 포인트는 "어떻게"보다 "왜 안 되는지"</div></div></div>
+    <p>예방은 필요조건 4개 중 하나를 깨는 거라서, 조건마다 하나씩 4가지가 있어요. 교수님 결론은 <mark>4가지 다 현실적으로 못 쓴다</mark>예요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>예방법</th><th>어떻게 깨나</th><th>왜 못 쓰나</th></tr></thead>
+      <tbody>
+        <tr><td><b>상호 배제</b> 예방</td><td>자원을 공유하게 만든다</td><td>프린터를 여럿이 동시에 쓰면 제대로 출력이 안 된다</td></tr>
+        <tr><td><b>비선점</b> 예방</td><td>모든 자원을 뺏을 수 있게 만든다 (우선순위 높으면 무조건 양보)</td><td>CPU는 되지만 모든 자원을 그렇게 만들 수는 없다</td></tr>
+        <tr><td><b>점유와 대기</b> 예방</td><td>쓸 자원 목록을 미리 내고, 다 쓸 수 있을 때만 실행 (All or Nothing)</td><td>① 쓸 자원을 미리 다 알 수 없다<br>② 다들 키보드 · 마우스를 요청하니 한 번에 하나만 돌아 <b>일괄 작업 시스템</b>이 된다</td></tr>
+        <tr><td><b>순환 대기</b> 예방</td><td>자원에 번호를 붙여, 낮은 번호에서 높은 번호 순으로만 쓰게 한다</td><td>하드디스크(3번)를 쓴 다음엔 키보드(1번) · 마우스(2번)를 못 쓴다</td></tr>
+      </tbody></table></div>
+    <h3>순환 대기 예방은 왜 원을 막을까?</h3>
+    <p>자원을 항상 <b>번호가 올라가는 쪽</b>으로만 쓰니까, 되돌아오는 화살표가 생길 수 없어요. 원이 되려면 출발점으로 돌아오는 선이 있어야 하는데 그게 막힌 거죠. 원리는 맞는데, 하드디스크 쓰고 나서 키보드를 못 쓰니 컴퓨터가 못 움직여요.</p>
+    <div class="analogy"><b>외우는 법</b> — <b>공유</b>(프린터) · <b>뺏기</b>(모든 자원은 불가) · <b>미리 다</b>(일괄 작업) · <b>번호</b>(키보드 못 씀)</div>
+    <p>그럼 안 쓰는 걸 왜 배울까요? 교착상태는 OS와 DB 둘 다에 걸쳐 있어서 정보처리기사에 자주 나오고, 시험에 "예방 · 회피" 얘기가 나왔을 때 당황하지 말라고 가르친 거예요.</p>
+    <div class="next"><label><input type="checkbox" data-done="u4">이해했어요</label><a href="#u5">다음 →</a></div>
+  </section>
+
+  <!-- 이해 5 -->
+  <section class="ch" id="u5">
+    <div class="ch-head"><span class="ch-num">이해 5</span>
+      <div><h2>은행원 알고리즘, 표 보고 안정 · 불안정 판정하기</h2><div class="sub">Expect 구하기 → Available 구하기 → 끝낼 수 있는 사람 찾기</div></div></div>
+    <div class="hook"><p class="q">우동 10인분, 스파게티 20인분을 준비했으면 손님은 몇 명 받을까?</p>
+      <p class="h">보통은 30명. 은행원 알고리즘은 10명. 10명이 전부 우동을 시켜도 다 줄 수 있으니까요. 최악을 피하는 게 핵심이에요.</p></div>
+
+    <h3>푸는 순서</h3>
+    <ol class="plain">
+      <li><b>Expect</b>를 구한다 : Max − Allocation</li>
+      <li><b>Available</b>을 구한다 : 전체 − Allocation 합계</li>
+      <li>Available로 끝낼 수 있는 프로세스(Expect ≤ Available)를 찾는다</li>
+      <li>있으면 그 프로세스를 끝내고, 그 프로세스가 <mark>쥐고 있던 자원을 돌려받아</mark> Available에 더한다</li>
+      <li>3~4를 반복해서 모두 끝나면 <mark>안정</mark>, 중간에 막히면 <mark>불안정</mark></li>
+    </ol>
+
+    <h3>교재 288쪽 : 전체 자원 14개</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>프로세스</th><th>Max</th><th>Allocation</th><th>Expect</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>5</td><td>2</td><td>3</td></tr>
+        <tr><td>P2</td><td>6</td><td>4</td><td class="hl">2</td></tr>
+        <tr><td>P3</td><td>10</td><td>6</td><td>4</td></tr>
+        <tr><td><b>합계</b></td><td></td><td>12</td><td class="hl">Available = 14 − 12 = 2</td></tr>
+      </tbody></table></div>
+    <ol class="plain">
+      <li>남은 2개로 P2(2개 필요)를 끝낸다. P2가 쥐고 있던 자원 6개(원래 4개 + 받은 2개)를 돌려받아 Available <b>6</b></li>
+      <li>6개로 P1(3개 필요)을 끝낸다. P1이 쥐고 있던 5개를 돌려받아 Available <b>8</b></li>
+      <li>8개로 P3(4개 필요)를 끝낸다</li>
+      <li>모두 끝났으니 <mark>안정 상태</mark></li>
+    </ol>
+
+    <h3>교재 289쪽 : P1이 Max 7, Allocation 3으로 바뀜</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>프로세스</th><th>Max</th><th>Allocation</th><th>Expect</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>7</td><td>3</td><td>4</td></tr>
+        <tr><td>P2</td><td>6</td><td>4</td><td>2</td></tr>
+        <tr><td>P3</td><td>10</td><td>6</td><td>4</td></tr>
+        <tr><td><b>합계</b></td><td></td><td>13</td><td class="hl">Available = 14 − 13 = 1</td></tr>
+      </tbody></table></div>
+    <p>남은 1개로는 Expect 4 · 2 · 4 중 아무도 못 끝내요. 그래서 <mark>불안정 상태</mark>예요. 은행원 알고리즘은 288쪽 같은 상태는 유지하고, 289쪽 같은 상태로 넘어가게 만드는 요청이 오면 <b>자원을 안 내줘요</b>.</p>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"불안정 상태이므로 교착상태다"</div><div class="o"><b>○ 맞는 답</b><br>불안정 상태 중 일부만 교착상태. 회피는 위험 자체를 안 지려고 안정 상태만 유지</div></div>
+
+    <h3>은행원 알고리즘의 단점 2가지</h3>
+    <ul class="plain">
+      <li><b>Max를 미리 정하기 어렵다</b> : 실행 전에 얼마나 쓸지 다 알 수 없다</li>
+      <li><b>자원이 논다</b> : Max를 10으로 선언해도 실제로는 다 안 쓰는 경우가 많은데, 최악 기준으로 안 내주니 남는 자원을 못 쓴다</li>
+    </ul>
+    <p>그래서 실제로는 <b>검출</b>을 써요. 검출 · 회복은 11/2에 이어져요.</p>
+    <div class="next"><label><input type="checkbox" data-done="u5">이해했어요</label><a href="#ans">답안 문장으로 →</a></div>
+  </section>
+
+  <!-- 답안 문장 -->
+  <section class="ch" id="ans">
+    <div class="ch-head"><span class="ch-num">답안 문장</span>
+      <div><h2>시험지에 그대로 쓸 문장</h2><div class="sub">읽고 → 가리고 → 공책에 써 보기</div></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>필요조건</span>
+      <p>교착상태의 필요조건은 상호 배제, 비선점, 점유와 대기, 순환 대기의 4가지이며, 네 조건을 모두 만족할 때만 발생한다. 하나라도 만족하지 않으면 발생하지 않는다.</p>
+      <div class="mn">외우는 법: <b>상 · 비 · 점 · 순</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>예방</span>
+      <p>예방은 필요조건 중 하나를 만족하지 않도록 시스템을 바꾸는 방법이지만, 프린터 공유 불가 · 모든 자원 선점 불가 · 자원 미리 파악 불가와 일괄 작업화 · 번호 순서 제약 때문에 현실적으로 사용할 수 없다.</p>
+      <div class="mn">외우는 법: <b>공유 · 뺏기 · 미리 다 · 번호</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>회피</span>
+      <p>회피는 시스템이 항상 안정 상태를 유지하도록 자원을 할당하는 방법이며, 대표적인 것이 은행원 알고리즘이다.</p>
+      <div class="mn">외우는 법: <b>Expect = Max − Allocation, 남은 걸로 한 명이라도 끝나면 이어서 계산</b></div></div>
+
+    <div class="box">
+      <h3 style="margin-top:0">마지막 5분: 화면 덮고 공책에 쓰기</h3>
+      <ol class="plain">
+        <li>상 · 비 · 점 · 순 네 개의 이름과 뜻</li>
+        <li>예방 4가지가 각각 왜 안 되는지 한 줄씩</li>
+        <li>289쪽 표가 왜 불안정인지 (Available과 Expect 숫자로)</li>
+      </ol>
+      <p style="margin-bottom:0">다 쓴 다음 위로 올라가 맞춰 보세요. 틀린 것만 다시 보면 돼요.</p>
+    </div>
+    <div class="next"><label><input type="checkbox" data-done="ans">공책에 다 써 봤어요</label><a href="1028_학습자료.html">학습자료로 돌아가기 →</a></div>
+  </section>
+</main>
+
+<footer>운영체제 · 10월 28일 (수) · 7장 교착상태 외우기 정리 · 진행률은 이 브라우저에만 저장됩니다.</footer>
+<script>
+/* study-html v3 공통 스크립트 */
+(function () {
+  'use strict';
+  var body = document.body;
+  var NS = 'study:' + (body.dataset.course || 'course') + ':' + (body.dataset.week || 'w') + ':';
+  function load(k, f) { try { var v = localStorage.getItem(NS + k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } }
+  function save(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* 테마: 기본 라이트, 전 과목 공통 키 */
+  var THEME_KEY = 'study:theme';
+  function applyTheme(t) {
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+    var sun = $('.icon-sun'), moon = $('.icon-moon');
+    if (sun) sun.toggleAttribute('hidden', t === 'dark');
+    if (moon) moon.toggleAttribute('hidden', t !== 'dark');
+  }
+  var savedTheme = null; try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  applyTheme(savedTheme || 'light');
+  var tb = $('#btn-theme');
+  if (tb) tb.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  });
+  var pb = $('#btn-print');
+  if (pb) pb.addEventListener('click', function () { $$('details').forEach(function (d) { d.open = true; }); window.print(); });
+
+  /* 진행률 = 이해했어요 + 바로 확인 정답 + 퀴즈 정답 + 아는 카드 → index 가 읽는 pct */
+  var st = load('progress', { quiz: 0, quizTotal: 0, fc: 0, fcTotal: 0 });
+  var doneBoxes = $$('input[data-done]');
+  var checks = $$('.check[data-answer]');
+  var checkPicks = load('checks', {});
+  function updateProgress() {
+    var done = 0, total = 0;
+    total += doneBoxes.length; done += doneBoxes.filter(function (c) { return c.checked; }).length;
+    total += checks.length; done += checks.filter(function (b) { var p = checkPicks[b.dataset.id]; return p !== undefined && p === +b.dataset.answer; }).length;
+    total += st.quizTotal; done += st.quiz;
+    total += st.fcTotal; done += st.fc;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var bar = $('#pbar'), el = $('#ppct');
+    if (bar) bar.style.width = pct + '%';
+    if (el) el.textContent = pct + '%';
+    save('progress', st); save('pct', pct);
+  }
+
+  /* 이해했어요 체크 → 흐름 카드 표시 */
+  var doneState = load('scenes', {});
+  function markFlow() {
+    doneBoxes.forEach(function (c) {
+      var a = $('.flow a[href="#' + c.dataset.done + '"]');
+      if (a) a.classList.toggle('done', c.checked);
+    });
+  }
+  doneBoxes.forEach(function (c) {
+    c.checked = !!doneState[c.dataset.done];
+    c.addEventListener('change', function () { doneState[c.dataset.done] = c.checked; save('scenes', doneState); markFlow(); updateProgress(); });
+  });
+  markFlow();
+
+  /* 흐름(목차) 현재 위치 */
+  var secs = $$('main section[id]');
+  function onScroll() {
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= 140) cur = s.id; });
+    $$('.flow a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 바로 확인 */
+  checks.forEach(function (box) {
+    var ans = +box.dataset.answer, opts = $$('.o', box);
+    function show(i) {
+      box.classList.add('answered');
+      opts.forEach(function (o, j) { o.classList.toggle('right', j === ans); o.classList.toggle('wrong', j === i && i !== ans); o.setAttribute('aria-disabled', 'true'); });
+    }
+    opts.forEach(function (o, i) {
+      o.type = 'button';
+      o.addEventListener('click', function () {
+        if (box.classList.contains('answered')) return;
+        checkPicks[box.dataset.id] = i; save('checks', checkPicks); show(i); updateProgress();
+      });
+    });
+    var p = checkPicks[box.dataset.id];
+    if (p !== undefined) show(p);
+  });
+
+  /* 빈칸 */
+  $$('.cloze').forEach(function (c) {
+    c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0'); c.setAttribute('aria-label', '빈칸, 누르면 정답');
+    function t() { c.classList.toggle('open'); }
+    c.addEventListener('click', t);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+  $$('[data-cloze]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.dataset.cloze === 'open';
+      $$('.cloze', b.closest('.cloze-box') || document).forEach(function (c) { c.classList.toggle('open', open); });
+    });
+  });
+
+  /* 플래시카드 */
+  $$('[data-fc]').forEach(function (wrap) {
+    var items = $$('.fc-item', wrap).map(function (el, i) { return { i: i, q: $('.q', el).innerHTML, a: $('.a', el).innerHTML }; });
+    if (!items.length) return;
+    var stage = $('.fc-stage', wrap), count = $('.fc-count', wrap), knownEl = $('.fc-known', wrap);
+    var known = load('fc-known', {});
+    var order = items.map(function (x) { return x.i; }), pos = 0, flipped = false;
+    var print = $('.fc-print', wrap);
+    if (print) print.innerHTML = items.map(function (x) { return '<li><strong>Q.</strong> ' + x.q + '<br><strong>A.</strong> ' + x.a + '</li>'; }).join('');
+    function render() {
+      var k = Object.keys(known).filter(function (key) { return known[key]; }).length;
+      knownEl.textContent = '아는 카드 ' + k + ' / ' + items.length;
+      st.fc = k; st.fcTotal = items.length; updateProgress();
+      if (!order.length) { stage.innerHTML = '<div class="fc-face" style="position:static;min-height:190px"><div class="txt">모든 카드를 알고 있어요.</div></div>'; count.textContent = '완료'; return; }
+      var it = items[order[pos]];
+      stage.innerHTML = '<button type="button" class="fc-card' + (flipped ? ' flipped' : '') + '" aria-label="카드 뒤집기">' +
+        '<div class="fc-face front"><div class="lbl">질문</div><div class="txt">' + it.q + '</div></div>' +
+        '<div class="fc-face back"><div class="lbl">정답</div><div class="txt">' + it.a + '</div></div></button>';
+      $('.fc-card', stage).addEventListener('click', flip);
+      count.textContent = (pos + 1) + ' / ' + order.length;
+    }
+    function flip() { flipped = !flipped; var c = $('.fc-card', stage); if (c) c.classList.toggle('flipped', flipped); }
+    function next(mark) { if (!order.length) return; known[order[pos]] = mark; save('fc-known', known); flipped = false; pos = (pos + 1) % order.length; render(); }
+    $('[data-fc-flip]', wrap).addEventListener('click', flip);
+    $('[data-fc-know]', wrap).addEventListener('click', function () { next(true); });
+    $('[data-fc-dunno]', wrap).addEventListener('click', function () { next(false); });
+    $('[data-fc-reset]', wrap).addEventListener('click', function () {
+      var unknown = items.filter(function (x) { return !known[x.i]; }).map(function (x) { return x.i; });
+      order = unknown.length ? unknown : items.map(function (x) { return x.i; });
+      if (!unknown.length) { known = {}; save('fc-known', known); }
+      pos = 0; flipped = false; render();
+    });
+    wrap.setAttribute('tabindex', '0');
+    wrap.addEventListener('keydown', function (e) {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      if (e.key === ' ') { e.preventDefault(); flip(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); next(true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); next(false); }
+    });
+    render();
+  });
+
+  /* 퀴즈 */
+  $$('[data-quiz]').forEach(function (form) {
+    var qs = $$('.q', form), scoreEl = $('[data-quiz-score]', form);
+    st.quizTotal = qs.length;
+    function grade(silent) {
+      var correct = 0;
+      qs.forEach(function (q) {
+        var ans = +q.dataset.answer, picked = $('input:checked', q);
+        q.classList.add('graded');
+        $$('.opt', q).forEach(function (o, i) { o.classList.toggle('correct', i === ans); o.classList.toggle('wrong', !!picked && +picked.value === i && i !== ans); });
+        $$('input', q).forEach(function (r) { r.disabled = true; });
+        if (picked && +picked.value === ans) correct++;
+      });
+      scoreEl.textContent = correct + ' / ' + qs.length + (correct === qs.length ? ' 완벽해요' : '');
+      scoreEl.classList.toggle('perfect', correct === qs.length);
+      st.quiz = correct; updateProgress();
+      if (!silent) save('quiz-picks', qs.map(function (q) { var p = $('input:checked', q); return p ? +p.value : null; }));
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var missing = qs.filter(function (q) { return !$('input:checked', q); });
+      if (missing.length) { missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); scoreEl.textContent = '아직 ' + missing.length + '문항 남았어요'; return; }
+      grade(false);
+    });
+    $('[data-quiz-reset]', form).addEventListener('click', function () {
+      qs.forEach(function (q) { q.classList.remove('graded'); $$('.opt', q).forEach(function (o) { o.classList.remove('correct', 'wrong'); }); $$('input', q).forEach(function (r) { r.disabled = false; r.checked = false; }); });
+      scoreEl.textContent = ''; scoreEl.classList.remove('perfect'); st.quiz = 0; save('quiz-picks', null); updateProgress();
+    });
+    var picks = load('quiz-picks', null);
+    if (picks && picks.length === qs.length) {
+      qs.forEach(function (q, i) { if (picks[i] !== null) { var r = $$('input', q)[picks[i]]; if (r) r.checked = true; } });
+      grade(true);
+    }
+  });
+
+  /* 내 말로 설명 */
+  $$('textarea[data-save]').forEach(function (ta) {
+    var key = ta.dataset.save, msg = $('[data-saved-msg]', ta.closest('.explain-box'));
+    ta.value = load(key, '');
+    var t;
+    ta.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { save(key, ta.value); if (msg) { msg.textContent = '자동 저장됨'; setTimeout(function () { msg.textContent = ''; }, 1500); } }, 400);
+    });
+  });
+  $$('[data-toggle-model]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = $('.model-answer', b.closest('.explain-box'));
+      var open = m.classList.toggle('open');
+      b.textContent = open ? '모범 답안 닫기' : '모범 답안 보기';
+    });
+  });
+
+  /* 한 장 정리: 키워드 가리기 */
+  var sheet = $('#sheet');
+  if (sheet) {
+    $$('[data-note]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.note === 'hide') { sheet.classList.add('hide'); $$('.kw.open', sheet).forEach(function (k) { k.classList.remove('open'); }); }
+        else sheet.classList.remove('hide');
+      });
+    });
+    $$('.kw', sheet).forEach(function (k) {
+      k.setAttribute('tabindex', '0');
+      function t() { if (sheet.classList.contains('hide')) k.classList.toggle('open'); }
+      k.addEventListener('click', t);
+      k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+    });
+  }
+
+  /* 공책 정리 칸: 장면 질문(왼쪽) + "시험엔 이렇게"(오른쪽) + 그려 볼 그림 + 요약 */
+  var review = $('#review');
+  var scenes = $$('section.ch:not(.review)').filter(function (s) { return $('.key', s); });
+  if (review && scenes.length) {
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    var rows = scenes.map(function (s, i) {
+      var key = $('.key', s), h2 = $('.ch-head h2', s), sub = $('.ch-head .sub', s);
+      var txt = $$('p', key).map(function (p) { return '<p>' + p.innerHTML + '</p>'; }).join('');
+      var mn = $('.mn', key);
+      return '<div class="nb-row"><div class="nb-q"><span class="nb-n">' + (i + 1) + '</span><span>' + (h2 ? h2.innerHTML : '') + (sub ? '<small class="nb-sub">' + sub.innerHTML + '</small>' : '') + '</span></div>' +
+        '<div class="nb-a" tabindex="0"><div class="nb-txt">' + txt + (mn ? '<div class="nb-mn">' + mn.innerHTML + '</div>' : '') + '</div>' +
+        '<label class="nb-ok"><input type="checkbox" data-nb="' + i + '">공책에 적었어요</label></div></div>';
+    }).join('');
+    var figs = $$('section.ch:not(.review) .fig figcaption').map(function (c) {
+      var sec = c.closest('section'), n = sec ? $('.ch-num', sec) : null;
+      var svg = $('svg', c.closest('.fig')), what = svg && svg.getAttribute('aria-label');
+      return '<li>' + (n ? esc(n.textContent) + ' · ' : '') + (what ? esc(what) + '<br><small class="nb-sub">' + c.innerHTML + '</small>' : c.innerHTML) + '</li>';
+    });
+    var h1 = $('.hero h1');
+    var wrapEl = document.createElement('div');
+    wrapEl.className = 'nb-wrap';
+    wrapEl.innerHTML = '<h3 class="rv-h">공책 정리 칸 <small>왼쪽 질문 · 오른쪽 답 · 맨 아래 요약</small></h3>' +
+      '<p class="rv-d">공책에 세로줄을 하나 긋고 왼쪽 좁은 칸에 질문, 오른쪽 넓은 칸에 답을 옮겨 적어요. 그림은 보지 말고 직접 그려 보고, 맨 아래엔 내 말로 한두 줄 요약. 다음 날엔 "답 가리기"를 누르고 질문만 보며 소리 내어 답해 보세요.</p>' +
+      '<div class="box nb" id="nb"><div class="nb-head"><span>질문 (왼쪽 칸)</span><span>공책에 적을 답 (오른쪽 칸)</span></div>' + rows +
+      (figs.length ? '<div class="nb-draw"><b>직접 그려 볼 그림</b><ol>' + figs.join('') + '</ol></div>' : '') +
+      '<div class="nb-sum"><b>맨 아래 요약 칸</b><p>' + (h1 ? '"' + h1.innerHTML + '" — 이 질문에 내 말로 답해서 한두 줄로 적기' : '오늘 배운 것을 내 말로 한두 줄') + '</p></div>' +
+      '<div class="nb-foot"><div class="btns"><button class="btn" type="button" data-nb-hide>답 가리기</button><button class="btn" type="button" data-nb-show>모두 보기</button><button class="btn" type="button" data-nb-print>공책 칸만 인쇄</button></div><span class="nb-count"></span></div></div>';
+    var head = $('.ch-head', review);
+    review.insertBefore(wrapEl, head ? head.nextSibling : review.firstChild);
+    var nb = $('#nb'), nbState = load('notebook', {});
+    function nbCount() {
+      var boxes = $$('[data-nb]', nb), n = boxes.filter(function (b) { return b.checked; }).length;
+      $('.nb-count', nb).textContent = '공책에 적은 것 ' + n + ' / ' + boxes.length;
+    }
+    $$('[data-nb]', nb).forEach(function (b) {
+      b.checked = !!nbState[b.dataset.nb];
+      b.closest('.nb-row').classList.toggle('done', b.checked);
+      b.addEventListener('change', function () { nbState[b.dataset.nb] = b.checked; save('notebook', nbState); b.closest('.nb-row').classList.toggle('done', b.checked); nbCount(); });
+    });
+    $$('.nb-a', nb).forEach(function (a) {
+      function t(e) { if (e.target.closest('.nb-ok')) return; if (nb.classList.contains('hide')) a.classList.toggle('open'); }
+      a.addEventListener('click', t);
+      a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(e); } });
+    });
+    $('[data-nb-hide]', nb).addEventListener('click', function () { nb.classList.add('hide'); $$('.nb-a.open', nb).forEach(function (a) { a.classList.remove('open'); }); });
+    $('[data-nb-show]', nb).addEventListener('click', function () { nb.classList.remove('hide'); });
+    $('[data-nb-print]', nb).addEventListener('click', function () {
+      body.classList.add('print-nb');
+      window.print();
+      setTimeout(function () { body.classList.remove('print-nb'); }, 500);
+    });
+    nbCount();
+  }
+
+  /* 틀린 문제 체크: 답 칸(.cloze)이 바로 붙은 문제마다 "틀림" 버튼 → 틀린 것만 모아 보기 */
+  if ((body.dataset.week || '').indexOf('연습문제') === 0) {
+    var wrong = load('wrong', {});
+    var items = $$('.cloze-box li').filter(function (li) {
+      return Array.prototype.some.call(li.children, function (c) { return c.classList.contains('cloze'); });
+    });
+    if (items.length) {
+      var seq = {};
+      items.forEach(function (li) {
+        var sec = li.closest('section'), sid = (sec && sec.id) || 'p';
+        seq[sid] = (seq[sid] || 0) + 1;
+        li.dataset.wr = sid + '-' + seq[sid];
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'wr-btn';
+        var ans = Array.prototype.filter.call(li.children, function (c) { return c.classList.contains('cloze'); })[0];
+        li.insertBefore(b, ans.nextSibling);
+        li._wrb = b;
+        b.addEventListener('click', function () {
+          if (wrong[li.dataset.wr]) delete wrong[li.dataset.wr]; else wrong[li.dataset.wr] = 1;
+          save('wrong', wrong); wrPaint();
+        });
+      });
+      var bar = document.createElement('div');
+      bar.className = 'wr-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '틀린 문제');
+      bar.innerHTML = '<span>틀린 문제 <b class="wr-n">0</b>개</span>' +
+        '<button type="button" class="btn pri wr-only">틀린 것만 보기</button>' +
+        '<button type="button" class="btn wr-clear">표시 지우기</button>';
+      body.appendChild(bar); body.classList.add('wr-on');
+      var onlyBtn = $('.wr-only', bar), clearBtn = $('.wr-clear', bar);
+      onlyBtn.addEventListener('click', function () {
+        var on = !body.classList.contains('wr-only');
+        body.classList.toggle('wr-only', on);
+        if (on) $$('li.wrong .cloze').forEach(function (c) { c.classList.remove('open'); });
+        wrPaint(); window.scrollTo(0, 0);
+      });
+      clearBtn.addEventListener('click', function () {
+        if (!confirm('틀림 표시를 모두 지울까요?')) return;
+        wrong = {}; save('wrong', wrong); body.classList.remove('wr-only'); wrPaint();
+      });
+      function wrPaint() {
+        var n = 0;
+        $$('.wr-has').forEach(function (el) { el.classList.remove('wr-has'); });
+        items.forEach(function (li) {
+          var on = !!wrong[li.dataset.wr], b = li._wrb;
+          li.classList.toggle('wrong', on);
+          b.textContent = on ? '틀림 ✓' : '틀림';
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (!on) return;
+          n++;
+          for (var p = li.parentElement; p && p !== body; p = p.parentElement) {
+            if (p.tagName === 'LI' || p.tagName === 'SECTION') p.classList.add('wr-has');
+          }
+        });
+        if (!n) body.classList.remove('wr-only');
+        $('.wr-n', bar).textContent = n;
+        onlyBtn.disabled = !n && !body.classList.contains('wr-only');
+        onlyBtn.textContent = body.classList.contains('wr-only') ? '전체 보기' : '틀린 것만 보기';
+        clearBtn.disabled = !n;
+      }
+      wrPaint();
+    }
+  }
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
