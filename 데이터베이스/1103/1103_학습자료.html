@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터베이스 11월 3일 · 트랜잭션 · ACID · 로그 · 체크포인트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* study-html v3 · 교수님 설명을 다시 듣는 페이지 — 모든 수업 파일이 이 블록을 바이트 동일하게 공유한다 */
+:root{
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,"D2Coding",monospace;
+  --bg:#F5F7F6; --surface:#FFFFFF; --ink:#1A2523; --ink-2:#4A5754; --ink-3:#6E7B78; --line:#E3E8E6;
+  --teal:#0F766E; --teal-soft:#E6F4F1; --teal-ink:#0B5C55;
+  --exam:#B45309; --exam-soft:#FFF4DC; --exam-line:#F5C772;
+  --mark:#FDE68A; --mark-ink:#3B2F05;
+  --ok:#15803D; --ok-soft:#E8F6EC; --no:#B91C1C; --no-soft:#FDECEC;
+  --code-bg:#1E2A28; --code-ink:#E6EEEC; --code-hl:#FDE68A; --code-dim:#8FA39F;
+  --r:14px;
+}
+:root[data-theme="dark"]{
+  --bg:#111716; --surface:#18201F; --ink:#E8EEEC; --ink-2:#B4C0BD; --ink-3:#8D9A97; --line:#2A3533;
+  --teal:#2DD4BF; --teal-soft:#14302C; --teal-ink:#5EEAD4;
+  --exam:#FBBF24; --exam-soft:#2E2512; --exam-line:#6B5220;
+  --mark:#6B5A1E; --mark-ink:#FDE68A;
+  --ok:#4ADE80; --ok-soft:#14291B; --no:#F87171; --no-soft:#2E1616;
+  --code-bg:#0B1110;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:.9em;background:var(--teal-soft);color:var(--teal-ink);border-radius:5px;padding:1px 5px}
+a{color:var(--teal)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon[hidden]{display:none}
+button{font-family:inherit}
+
+/* 상단 바 */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:52px;font-size:14px}
+.topbar .home{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden;min-width:40px}
+.topbar .bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.topbar .pct{color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.tbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:8px;height:34px;width:34px;cursor:pointer;display:grid;place-items:center;flex:none}
+.tbtn:hover{color:var(--ink);border-color:var(--ink-3)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* 히어로 */
+.hero{padding:40px 0 8px}
+.eyebrow{font-size:14px;color:var(--teal);font-weight:600}
+.hero h1{font-size:clamp(26px,5vw,32px);line-height:1.3;margin:6px 0 12px;letter-spacing:-.02em}
+.hero .lead{font-size:18px;color:var(--ink-2);margin:0 0 24px}
+.goal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.goal h2{margin:0 0 8px;font-size:15px;color:var(--ink-3);font-weight:600}
+.goal ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.goal li{counter-increment:g;display:flex;gap:12px;padding:5px 0;font-weight:500}
+.goal li::before{content:counter(g);flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal-soft);color:var(--teal-ink);font-size:14px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.goal .time{margin-top:10px;font-size:14px;color:var(--ink-3)}
+.exam{background:var(--exam-soft);border:2px solid var(--exam-line);border-radius:var(--r);padding:14px 20px;margin-top:14px}
+.exam h2{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;font-weight:800;color:var(--exam);letter-spacing:.04em}
+.exam ul{margin:0;padding-left:18px;font-size:16px}
+.exam li{margin:2px 0}
+
+/* 오늘의 흐름 = 목차 */
+.flow{display:flex;gap:8px;margin:24px 0 8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.flow a{flex:1 0 118px;text-decoration:none;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;transition:border-color .15s,background .15s}
+.flow a b{display:block;color:var(--teal);font-size:12px}
+.flow a:hover{border-color:var(--teal)}
+.flow a.done{border-color:var(--teal);background:var(--teal-soft)}
+.flow a.done b::after{content:" ✓"}
+.flow a.active{box-shadow:inset 0 -3px 0 var(--teal)}
+
+/* 장면 */
+.ch{padding:48px 0 8px}
+.ch-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.ch-num{flex:none;font-size:14px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:10px;padding:6px 10px;margin-top:4px;white-space:nowrap}
+.ch-head h2{margin:0;font-size:clamp(21px,4vw,26px);line-height:1.35;letter-spacing:-.02em}
+.ch-head .sub{color:var(--ink-3);font-size:15px;margin-top:4px}
+.ch h3{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}
+.ch p{margin:0 0 16px}
+.ch ul.plain,.ch ol.plain{margin:0 0 16px;padding-left:22px}
+.ch ul.plain li,.ch ol.plain li{margin:4px 0}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 2px;font-weight:600}
+
+.hook{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 20px}
+.hook .q{font-size:19px;font-weight:700;margin:0 0 4px;line-height:1.5}
+.hook .h{color:var(--ink-3);font-size:15px;margin:0}
+
+.prof{display:flex;gap:12px;margin:20px 0}
+.prof .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+:root[data-theme="dark"] .prof .av{color:#062b27}
+.prof .bubble{background:var(--teal-soft);border-radius:4px 14px 14px 14px;padding:12px 16px;font-size:16px;color:var(--teal-ink);flex:1}
+.prof .bubble small{display:block;color:var(--ink-3);font-size:12px;margin-top:4px}
+
+.analogy{border-left:4px solid var(--teal);padding:4px 0 4px 16px;margin:20px 0;color:var(--ink-2)}
+.analogy b{color:var(--ink)}
+
+.code{background:var(--code-bg);color:var(--code-ink);border-radius:var(--r);padding:16px 18px;font-size:14.5px;line-height:1.7;overflow-x:auto;margin:16px 0 8px;white-space:pre}
+.code .c{color:var(--code-dim)}
+.code .hl{background:color-mix(in srgb,var(--code-hl) 22%,transparent);color:var(--code-hl);border-radius:4px;padding:0 3px}
+.code .file{display:block;color:var(--code-dim);font-size:12px;margin-bottom:6px;letter-spacing:.03em}
+.anno{list-style:none;margin:0 0 20px;padding:0}
+.anno li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.anno li:last-child{border:0}
+.anno .k{flex:none;font-family:var(--mono);font-size:14px;background:var(--mark);color:var(--mark-ink);border-radius:5px;padding:1px 7px;height:fit-content;margin-top:3px;max-width:45%;overflow-wrap:anywhere}
+
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:20px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig svg text{font-family:var(--font)}
+.fig figcaption{font-size:14px;color:var(--ink-3);text-align:center;margin-top:8px}
+
+.table-wrap{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-wrap table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+.table-wrap th,.table-wrap td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.table-wrap th{background:var(--teal-soft);color:var(--teal-ink);font-weight:700;white-space:nowrap}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap td.hl,.table-wrap th.hl{background:color-mix(in srgb,var(--mark) 45%,transparent)}
+.table-wrap caption{caption-side:bottom;font-size:13px;color:var(--ink-3);padding:8px;text-align:left}
+
+.key{background:var(--exam-soft);border:2px solid var(--exam-line);border-radius:var(--r);padding:16px 20px;margin:24px 0}
+.key .lbl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--exam);letter-spacing:.04em}
+.key .lbl svg,.exam h2 svg{width:16px;height:16px;fill:currentColor}
+.key p{margin:6px 0 0;font-size:18px;font-weight:700;line-height:1.55}
+.key .mn{margin-top:8px;font-size:15px;color:var(--ink-2);font-weight:500}
+.key .mn b{color:var(--exam)}
+
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 24px}
+.vs>div{border-radius:12px;padding:12px 14px;font-size:15px}
+.vs .x{background:var(--no-soft)} .vs .o{background:var(--ok-soft)}
+.vs>div>b:first-child{display:block;font-size:13px}
+.vs .x>b:first-child{color:var(--no)} .vs .o>b:first-child{color:var(--ok)}
+@media(max-width:560px){.vs{grid-template-columns:1fr}}
+
+.check{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:24px 0}
+.check .lbl{font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.04em}
+.check .q{font-weight:700;margin:4px 0 12px}
+.check .opts{display:grid;gap:8px}
+.check .o{text-align:left;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.5;transition:border-color .15s,background .15s}
+.check .o:hover{border-color:var(--teal)}
+.check .o.right{border-color:var(--ok);background:var(--ok-soft)}
+.check .o.wrong{border-color:var(--no);background:var(--no-soft)}
+.check .fb{display:none;margin-top:12px;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
+.check .fb b{color:var(--ink)}
+.check.answered .fb{display:block}
+.check.answered .o{cursor:default}
+
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 0;padding:12px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);font-size:15px}
+.next label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;min-height:32px}
+.next input{width:20px;height:20px;accent-color:var(--teal);cursor:pointer}
+.next a{color:var(--teal);text-decoration:none;font-weight:600}
+
+/* 시험 직전 복습 */
+.review{border-top:2px solid var(--line);margin-top:48px}
+.rv-h{display:flex;align-items:baseline;gap:8px;font-size:19px;margin:36px 0 6px}
+.rv-h small{font-size:14px;color:var(--ink-3);font-weight:500}
+.rv-d{color:var(--ink-3);font-size:15px;margin:0 0 12px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme="dark"] .btn.pri{color:#062b27}
+
+/* 공책 정리 칸 (코넬식, 스크립트가 장면의 "시험엔 이렇게"로 채움) */
+.nb{padding:0;overflow:hidden}
+.nb-head,.nb-row{display:grid;grid-template-columns:34% 1fr}
+.nb-head{background:var(--teal-soft);color:var(--teal-ink);font-weight:700;font-size:14px}
+.nb-head span{padding:10px 16px}
+.nb-head span+span{border-left:2px solid var(--teal)}
+.nb-row{border-top:1px solid var(--line)}
+.nb-q{padding:14px 16px;font-weight:700;font-size:15px;line-height:1.55;display:flex;gap:8px}
+.nb-n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;margin-top:1px}
+:root[data-theme="dark"] .nb-n{color:#062b27}
+.nb-a{position:relative;padding:14px 16px 40px;border-left:2px solid var(--teal);font-size:15.5px;line-height:1.75}
+.nb-a p{margin:0}
+.nb-sub{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--ink-3)}
+.nb-draw li{margin:4px 0}
+.nb-mn{margin-top:6px;font-size:13.5px;font-weight:700;color:var(--exam)}
+.nb-ok{position:absolute;right:12px;bottom:8px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);cursor:pointer}
+.nb-ok input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer}
+.nb-row.done .nb-q{color:var(--ink-3)}
+.nb.hide .nb-a:not(.open){background:var(--bg);cursor:pointer}
+.nb.hide .nb-a:not(.open) .nb-txt,.nb.hide .nb-a:not(.open) .nb-txt *{color:transparent!important;background:none!important;user-select:none}
+.nb.hide .nb-a:not(.open)::before{content:"눌러서 답 확인";position:absolute;left:16px;top:14px;font-size:13px;color:var(--ink-3)}
+.nb-draw,.nb-sum{border-top:1px solid var(--line);padding:14px 16px;font-size:15px}
+.nb-draw ol{margin:6px 0 0;padding-left:20px}
+.nb-sum p{margin:6px 0 0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:10px;color:var(--ink-2)}
+.nb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 16px 16px}
+.nb-foot .btns{margin-top:14px}
+.nb-count{margin-top:14px;font-size:14px;color:var(--teal-ink);font-weight:700}
+@media(max-width:640px){
+  .nb-head{display:none}
+  .nb-row{grid-template-columns:1fr}
+  .nb-a{border-left:0;border-top:1px dashed var(--line)}
+}
+
+.sheet .grp{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sheet .grp:last-of-type{border-bottom:0}
+.sheet h4{margin:0 0 6px;font-size:16px}
+.sheet ul{margin:0;padding-left:20px;font-size:15.5px}
+.sheet li{margin:3px 0}
+.sheet .kw{font-weight:700;background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 2px;border-radius:2px;transition:color .15s}
+.sheet .mn{display:inline-block;font-size:13px;font-weight:700;color:var(--exam);background:var(--exam-soft);border-radius:6px;padding:0 7px;margin-left:4px}
+.sheet .ex-t{color:var(--exam);font-weight:800;font-size:14px}
+.sheet .legend{font-size:13px;color:var(--ink-3);margin:0 0 6px}
+.sheet.hide .kw{color:transparent;background:var(--mark);cursor:pointer;user-select:none}
+.sheet.hide .kw.open{color:var(--mark-ink)}
+
+.cloze-box p{margin:0;line-height:2.1}
+.cloze{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--teal);color:transparent;background:var(--teal-soft);border-radius:4px 4px 0 0;padding:0 6px;cursor:pointer;line-height:1.5;transition:color .15s}
+.cloze.open{color:var(--teal-ink);font-weight:700}
+.cloze{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+
+.fc-top{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-3);margin-bottom:10px}
+.fc-stage{perspective:1200px}
+.fc-card{all:unset;display:block;width:100%;min-height:190px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .35s}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-card:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:var(--r)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;justify-content:center;border:1.5px solid var(--line);background:var(--bg)}
+.fc-face.back{transform:rotateY(180deg);background:var(--teal-soft);border-color:var(--teal)}
+.fc-face .lbl{font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.06em;margin-bottom:6px}
+.fc-face .txt{font-size:17px;font-weight:600;line-height:1.6}
+.fc-items,.fc-print{display:none}
+.fc-keys{font-size:13px;color:var(--ink-3);margin-top:8px}
+
+.quiz .q{padding:16px 0;border-bottom:1px solid var(--line)}
+.quiz .q:first-child{padding-top:0}
+.quiz .qt{font-weight:700;margin:0 0 10px}
+.quiz .qt b{color:var(--teal);margin-right:4px}
+.quiz .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:16px;line-height:1.5}
+.quiz .opt:hover{border-color:var(--teal)}
+.quiz .opt input{margin-top:5px;accent-color:var(--teal);flex:none}
+.quiz .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.quiz .opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.quiz .explain{display:none;margin-top:10px;font-size:15px;color:var(--ink-2);background:var(--bg);border-radius:10px;padding:10px 14px}
+.quiz .q.graded .explain{display:block}
+.quiz-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.quiz-foot [data-quiz-score]{font-weight:800;color:var(--teal)}
+.quiz-foot [data-quiz-score].perfect{color:var(--ok)}
+
+.explain-box .eq{font-weight:700;margin:0 0 10px}
+.explain-box textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.explain-box .eb-foot{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink-3)}
+.model-answer{display:none;margin-top:12px;background:var(--teal-soft);color:var(--ink);border-radius:10px;padding:12px 16px;font-size:15.5px}
+.model-answer.open{display:block}
+
+details.ref{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 20px;margin-top:36px}
+details.ref summary{cursor:pointer;padding:16px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref summary::after{content:"펼치기";font-size:13px;color:var(--ink-3);font-weight:500}
+details.ref[open] summary::after{content:"접기"}
+details.ref summary small{font-weight:500;color:var(--ink-3);font-size:14px}
+details.ref .ref-body{padding-bottom:16px;font-size:16px}
+details.ref h4{margin:16px 0 6px;font-size:16px}
+details.ref p{margin:0 0 10px}
+
+footer{color:var(--ink-3);font-size:13px;padding:48px 0 64px;text-align:center}
+
+@media(max-width:560px){
+  body{font-size:16.5px}
+  .hero{padding-top:28px}
+  .ch{padding-top:40px}
+  .ch-head{flex-direction:column;gap:8px}
+  .ch-num{margin-top:0}
+  .goal,.hook,.check,.key,.box{padding-left:16px;padding-right:16px}
+}
+/* 틀린 문제 체크 (연습문제 페이지만, data-week가 "연습문제"로 시작) */
+.wr-btn{margin-left:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-3);border-radius:8px;padding:0 9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:30px;vertical-align:middle;white-space:nowrap}
+.wr-btn:hover{border-color:var(--no);color:var(--no)}
+li.wrong{background:var(--no-soft);box-shadow:inset 3px 0 0 var(--no);border-radius:6px;padding-left:8px}
+li.wrong>.wr-btn{border-color:var(--no);background:var(--no);color:#fff}
+:root[data-theme="dark"] li.wrong>.wr-btn{color:#2e1616}
+body.wr-on{padding-bottom:84px}
+.wr-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 32px);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.wr-bar b{color:var(--no);font-variant-numeric:tabular-nums}
+.wr-bar .btn{min-height:36px;padding:5px 12px;font-size:14px}
+.wr-bar .btn[disabled]{opacity:.45;cursor:not-allowed}
+body.wr-only .cloze-box li:not(.wrong):not(.wr-has),body.wr-only main>section.ch:not(.wr-has),body.wr-only .flow{display:none}
+body.wr-only .cloze-box>p.rv-d{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  :root[data-theme="dark"]{--bg:#F5F7F6;--surface:#FFFFFF;--ink:#1A2523;--ink-2:#4A5754;--ink-3:#6E7B78;--line:#E3E8E6;--teal:#0F766E;--teal-soft:#E6F4F1;--teal-ink:#0B5C55;--exam:#B45309;--exam-soft:#FFF4DC;--exam-line:#F5C772;--mark:#FDE68A;--mark-ink:#3B2F05;--ok:#15803D;--ok-soft:#E8F6EC;--no:#B91C1C;--no-soft:#FDECEC;--code-bg:#1E2A28}
+  .wr-btn,.wr-bar{display:none!important}
+  .topbar,.flow,.next,.btns,.btn,.quiz-foot,.fc-stage,.fc-top,.fc-keys,.eb-foot,textarea{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .fc-print{display:block}
+  .check .fb,.quiz .explain,.model-answer{display:block}
+  .cloze{color:inherit}
+  .ch{break-inside:auto;padding-top:20px}
+  .key,.check,.fig,.table-wrap{break-inside:avoid}
+  .nb-ok,.nb-count,.nb-foot{display:none!important}
+  .nb .nb-a .nb-txt,.nb .nb-a .nb-txt *{color:inherit!important}
+  .nb .nb-a::before{content:none!important}
+  .nb-row{break-inside:avoid}
+  body.print-nb main>:not(#review),body.print-nb #review>:not(.nb-wrap),body.print-nb footer{display:none!important}
+  body.print-nb .review{border-top:0;margin-top:0}
+}
+</style>
+</head>
+<body data-course="데이터베이스" data-week="1103">
+<header class="topbar"><div class="wrap">
+  <a class="home" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>데이터베이스</a>
+  <span class="bar" aria-hidden="true"><i id="pbar"></i></span><span class="pct" id="ppct">0%</span>
+  <button class="tbtn" id="btn-print" type="button" aria-label="인쇄"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg></button>
+  <button class="tbtn" id="btn-theme" type="button" aria-label="다크 모드 전환"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">11월 3일 (화) · 10주차 ① · CH07 SQL 응용 p.22~34 (트랜잭션 · ACID · 트랜잭션 종류 · 로그 · 체크포인트)</div>
+    <h1>계좌이체 도중에 서버가 꺼지면 내 돈은 어떻게 될까?</h1>
+    <p class="lead">기말 범위의 첫 큰 주제, <b>트랜잭션</b>을 배운 날이에요. 여러 SQL 문을 "한 묶음"으로 처리하는 방법, 그 묶음이 지켜야 할 네 가지 성질(ACID), 그리고 사고가 났을 때 되살리려고 DBMS가 남겨 두는 <b>로그</b>와 <b>체크포인트</b>까지 나갔어요.</p>
+    <div class="goal">
+      <h2>이 페이지를 다 보면 할 수 있는 것</h2>
+      <ol>
+        <li>계좌이체 예로 트랜잭션 · 커밋 · 롤백을 설명하고, ACID 네 가지를 각각 한 문장으로 말할 수 있다</li>
+        <li>ACID를 지키는 두 모듈(동시성 제어 · 회복)과 기법(락킹 · 로깅)의 구조를 그릴 수 있다</li>
+        <li>명시적 · 자동완료 · 수동완료 트랜잭션 SQL을 보고 ROLLBACK 뒤 결과가 어떻게 되는지 말할 수 있다</li>
+      </ol>
+      <div class="time">약 35분 · 장면 6개 · 장면마다 확인 문제 1개</div>
+    </div>
+    <div class="exam">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>교수님이 시험 얘기한 것</h2>
+      <ul>
+        <li>"이 네 가지 특성(ACID)을 반드시 이해하고 있어야 된다" → 장면 2 · 3</li>
+        <li>수업 끝에: "기말도 중간처럼 낸다. 문제를 그대로 외워서 풀면 안 되고 <b>이해해야 하는 문제</b>다"</li>
+        <li>중간고사 메모의 "구조를 그려라" 유형 → 장면 3(ACID와 두 모듈), 장면 5(DBMS 트랜잭션 처리 과정) 그림</li>
+        <li>기말 공지(11/24): 중간과 비슷한 방식, 범위 CH07~CH12(CH12는 나간 데까지), CH11 데이터웨어하우스(보강 강의)는 제외</li>
+      </ul>
+    </div>
+    <nav class="flow" aria-label="오늘의 흐름">
+      <a href="#c1"><b>장면 1</b>트랜잭션 · 커밋 · 롤백</a>
+      <a href="#c2"><b>장면 2</b>ACID 네 가지</a>
+      <a href="#c3"><b>장면 3</b>두 모듈: 락킹 · 로깅</a>
+      <a href="#c4"><b>장면 4</b>트랜잭션 종류 3가지</a>
+      <a href="#c5"><b>장면 5</b>처리 과정과 로그</a>
+      <a href="#c6"><b>장면 6</b>체크포인트</a>
+      <a href="#review"><b>복습</b>시험 직전 정리</a>
+    </nav>
+  </div>
+
+  <!-- 장면 1 -->
+  <section class="ch" id="c1">
+    <div class="ch-head"><span class="ch-num">장면 1</span>
+      <div><h2>UPDATE 두 줄 중 하나만 실행되면 무슨 일이 생길까?</h2><div class="sub">트랜잭션 · 커밋(COMMIT) · 롤백(ROLLBACK)</div></div></div>
+
+    <div class="hook"><p class="q">홍길동 계좌에서 10만 원을 빼서 김하나 계좌에 넣는다</p>
+      <p class="h">SQL로는 UPDATE 두 줄이에요. 첫 줄(빼기)만 실행되고 둘째 줄(넣기) 직전에 서버가 꺼지면? 10만 원이 허공으로 사라져요.</p></div>
+
+    <p>그래서 이 두 줄은 <b>둘 다 되거나, 둘 다 안 되거나</b> 둘 중 하나여야 해요. 이렇게 "한 묶음으로 처리되어야 하는 SQL 문들의 집합"을 <mark>트랜잭션</mark>이라고 불러요. 묶음 안의 SQL이 전부 정상 처리돼야 함께 완료되고, 하나라도 오류가 나면 <b>전체를 취소</b>해요.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 250" role="img" aria-label="계좌이체 트랜잭션: START TRANSACTION과 COMMIT 사이에 홍길동 잔액 빼기 UPDATE와 김하나 잔액 더하기 UPDATE 두 문장을 묶는다">
+        <rect x="20" y="14" width="250" height="34" rx="8" fill="var(--teal)"/>
+        <text x="145" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)">START TRANSACTION ;</text>
+        <rect x="20" y="60" width="400" height="128" rx="14" fill="var(--teal-soft)"/>
+        <rect x="36" y="72" width="368" height="46" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="50" y="91" font-size="12.5" font-family="var(--mono)" fill="var(--ink)">UPDATE 고객 SET 잔액 = 잔액 - 10만 원</text>
+        <text x="50" y="109" font-size="12.5" font-family="var(--mono)" fill="var(--ink)">WHERE 이름 = '홍길동' ;</text>
+        <text x="220" y="135" text-anchor="middle" font-size="16" font-weight="800" fill="var(--teal-ink)">+</text>
+        <rect x="36" y="140" width="368" height="40" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="50" y="157" font-size="12.5" font-family="var(--mono)" fill="var(--ink)">UPDATE 고객 SET 잔액 = 잔액 + 10만 원</text>
+        <text x="50" y="174" font-size="12.5" font-family="var(--mono)" fill="var(--ink)">WHERE 이름 = '김하나' ;</text>
+        <rect x="20" y="200" width="110" height="34" rx="8" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="2"/>
+        <text x="75" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="var(--exam)">COMMIT ;</text>
+        <text x="148" y="222" font-size="13" fill="var(--ink-2)">또는</text>
+        <rect x="184" y="200" width="120" height="34" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="244" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">ROLLBACK ;</text>
+        <g font-size="12.5" fill="var(--ink-2)">
+          <text x="440" y="100">한 묶음 = 트랜잭션</text>
+          <text x="440" y="124">둘 다 성공 → COMMIT</text>
+          <text x="440" y="148">하나라도 실패 → ROLLBACK</text>
+          <text x="440" y="172">(처음 상태로 되돌림)</text></g>
+      </svg>
+      <figcaption>교재 p.23 계좌이체 예. START TRANSACTION과 COMMIT이 UPDATE 두 줄을 감싼다</figcaption>
+    </figure>
+
+    <p>트랜잭션의 끝은 딱 두 가지예요. 교수님도 "두 가지만 딱 있어요, 다른 건 없어요"라고 했죠.</p>
+    <ul class="plain">
+      <li><b>커밋(COMMIT)</b> : 정상 종료. 지금까지 실행한 결과를 데이터베이스에 <b>최종 반영</b>한다</li>
+      <li><b>롤백(ROLLBACK)</b> : 결과를 반영하지 않고 <b>취소</b>해서 트랜잭션 시작 전 원래 상태로 되돌린다</li>
+    </ul>
+    <p>여기서 중요한 사실 하나. 롤백이 가능하다는 건, <mark>커밋하기 전까지는 아직 진짜로 저장된 게 아니라는 뜻</mark>이에요. 교수님 말로는 커밋 전까지는 "그냥 메모리에 임시로 들어가 있는 상태"예요. 그래서 교재도 커밋 전 결과를 "임시 실행 결과일 뿐"이라고 해요.</p>
+
+    <div class="prof"><span class="av">교수</span><div class="bubble">은행 계좌이체는 계좌이체 트랜잭션, 수강신청은 수강신청 트랜잭션, 이렇게 기능별로 묶어 두면 돼요. 수강신청하다가 마음에 안 들어서 뒤로 가기를 누르면? 커밋 전이니까 다시 되돌리는 거죠.<small>11/3 강의 중 (말을 조금 다듬음)</small></div></div>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>트랜잭션 = 한 묶음으로 처리되어야 하는 SQL 문들의 집합. 모두 정상 처리되면 커밋(DB에 최종 반영), 하나라도 오류면 롤백(취소해서 원래 상태로).</p>
+      <div class="mn">외우는 법: <b>계좌이체 두 줄은 한 몸</b> · 끝은 COMMIT 아니면 ROLLBACK</div></div>
+
+    <div class="vs"><div class="x"><b>✗ 이렇게 생각하면 틀려요</b>"UPDATE를 실행한 순간 DB에 확정 저장된다"</div>
+      <div class="o"><b>○ 맞게 쓰기</b>트랜잭션 안에서는 <b>커밋해야</b> 확정. 커밋 전은 롤백될 수 있는 임시 결과.</div></div>
+
+    <div class="check" data-id="k1" data-answer="2"><div class="lbl">바로 확인</div>
+      <div class="q">계좌이체 트랜잭션에서 첫 번째 UPDATE(홍길동 −10만)만 실행되고 두 번째 UPDATE에서 오류가 났다. 어떻게 처리해야 할까?</div>
+      <div class="opts">
+        <button class="o">첫 번째 UPDATE만 커밋한다</button>
+        <button class="o">두 번째 UPDATE만 다시 실행하고 끝낸다</button>
+        <button class="o">트랜잭션 전체를 롤백해서 둘 다 취소한다</button></div>
+      <div class="fb">하나라도 오류가 나면 <b>전체를 취소</b>하는 게 원칙이에요. 그래야 홍길동 돈만 빠지고 김하나는 못 받는 일이 안 생겨요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c1">이해했어요</label><a href="#c2">다음 장면 →</a></div>
+  </section>
+
+  <!-- 장면 2 -->
+  <section class="ch" id="c2">
+    <div class="ch-head"><span class="ch-num">장면 2</span>
+      <div><h2>트랜잭션이 "제대로" 돌아간다는 건 뭘 지킨다는 뜻일까?</h2><div class="sub">ACID: 원자성 · 일관성 · 고립성 · 지속성</div></div></div>
+
+    <p>트랜잭션이 믿을 만하려면 네 가지 성질을 지켜야 해요. 영어 앞글자를 따서 <mark>ACID</mark>라고 불러요. 하나씩 교수님 예시와 같이 볼게요.</p>
+
+    <h3>A · 원자성(Atomicity)</h3>
+    <p>트랜잭션 안의 SQL은 <b>모두 성공해서 완료하거나, 모두 철회해서 무효로</b> 해야 해요. 교재 표현으로 <mark>전부 혹은 전무(all or nothing)</mark>. 장면 1의 계좌이체가 딱 이거예요. 원자(atom)처럼 더 쪼갤 수 없는 한 덩어리라는 뜻이죠.</p>
+    <p>장애가 나면? 장애 시점에 <b>이미 커밋된 트랜잭션은 빼고</b>, 완료되지 않은 트랜잭션은 모두 취소해요. 이걸 하려면 "누가 어디까지 했는지" 기록이 있어야겠죠. 그 기록이 바로 <b>로그</b>예요(장면 5).</p>
+
+    <h3>C · 일관성(Consistency)</h3>
+    <p>트랜잭션 실행 <b>전에도 일관된 상태, 실행 후에도 또 다른 일관된 상태</b>여야 해요. 교수님 설명으로는 기본키 · 외래키 · 도메인 같은 <b>제약조건이 깨지면 안 된다</b>는 뜻이에요. 트랜잭션이 끝났더니 학번이 중복돼 있다? 그럼 일관성이 깨진 거예요.</p>
+
+    <h3>I · 고립성(Isolation)</h3>
+    <p><b>커밋될 때까지</b>, 트랜잭션이 만든 임시 결과가 <b>다른 트랜잭션에게 보이면 안 돼요</b>.</p>
+    <div class="analogy"><b>교수님 예시</b> — 새해가 되면 2학년 전원을 3학년으로 한꺼번에 올리는 트랜잭션을 돌린다고 해 봐요. 반쯤 올라간 도중에 다른 누군가가 그 데이터를 같이 쓰면 꼬이겠죠. 그래서 내가 끝날 때까지 그 데이터를 <b>잠가(락킹)</b> 두는 거예요.</div>
+
+    <h3>D · 지속성(Durability)</h3>
+    <p>일단 <b>커밋되면</b>, 그 결과는 <b>장애가 나도 보존</b>돼야 해요. 교수님 예로 "커밋하고 1초 뒤에 하드가 펑 나도" 커밋한 내용은 살아 있어야 한다는 거죠. 이것도 로그가 있어야 가능해요.</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>성질</th><th>한마디로</th><th>예시</th></tr></thead>
+      <tbody>
+        <tr><td>원자성 A</td><td>전부 하거나 전혀 안 하거나</td><td>계좌이체 두 줄은 함께</td></tr>
+        <tr><td>일관성 C</td><td>전후 모두 제약조건을 지키는 상태</td><td>학번 중복 · 없는 학과 참조 금지</td></tr>
+        <tr><td>고립성 I</td><td>커밋 전 중간 결과는 남에게 안 보임</td><td>2→3학년 일괄 변경 중엔 잠금</td></tr>
+        <tr><td>지속성 D</td><td>커밋된 결과는 장애가 나도 남음</td><td>커밋 1초 뒤 하드 고장</td></tr>
+      </tbody></table></div>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>원자성 = 모두 실행하거나 모두 철회(all or nothing). 일관성 = 실행 전후 모두 일관된 상태. 고립성 = 커밋 전 임시 결과를 다른 트랜잭션에 공개하지 않음. 지속성 = 커밋된 결과는 장애가 나도 보존.</p>
+      <div class="mn">외우는 법: <b>원 · 일 · 고 · 지</b> — "전부 아니면 전무 / 규칙 유지 / 남한테 안 보여 / 커밋은 영원"</div></div>
+
+    <div class="check" data-id="k2" data-answer="0"><div class="lbl">바로 확인</div>
+      <div class="q">T1이 아직 커밋하지 않은 수정 값을 T2가 읽어 갈 수 없도록 하는 성질은?</div>
+      <div class="opts">
+        <button class="o">고립성</button>
+        <button class="o">지속성</button>
+        <button class="o">원자성</button></div>
+      <div class="fb">"커밋 전 임시 결과를 다른 트랜잭션에 공개하지 않는다" = <b>고립성</b>. 지속성은 커밋 <b>후</b> 결과가 장애에도 남는 것, 원자성은 전부 아니면 전무예요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c2">이해했어요</label><a href="#c3">다음 장면 →</a></div>
+  </section>
+
+  <!-- 장면 3 -->
+  <section class="ch" id="c3">
+    <div class="ch-head"><span class="ch-num">장면 3</span>
+      <div><h2>ACID 네 가지는 DBMS 안에서 누가 지켜 줄까?</h2><div class="sub">동시성 제어 모듈(락킹) · 회복 모듈(로깅)</div></div></div>
+
+    <p>ACID는 그냥 "이래야 한다"는 목표예요. 실제로 지켜 주는 프로그램 부품(모듈)이 DBMS 안에 있어요. 교수님 말로 "여러분이 설치한 MySQL 안에 동시성 제어 모듈이 있고 회복 모듈이 있는 거예요".</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 260" role="img" aria-label="트랜잭션 아래 동시성 제어와 회복 두 모듈. 동시성 제어는 일관성 C와 고립성 I를 지키고 기법은 락. 회복은 원자성 A와 지속성 D를 지키고 기법은 로그">
+        <rect x="120" y="10" width="400" height="38" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="320" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">트랜잭션 (ACID)</text>
+        <rect x="120" y="56" width="196" height="44" rx="8" fill="var(--teal)"/>
+        <text x="218" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)">동시성 제어 모듈</text>
+        <text x="218" y="93" text-anchor="middle" font-size="11.5" fill="var(--surface)">concurrency control</text>
+        <rect x="324" y="56" width="196" height="44" rx="8" fill="var(--teal)"/>
+        <text x="422" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)">회복 모듈</text>
+        <text x="422" y="93" text-anchor="middle" font-size="11.5" fill="var(--surface)">recovery</text>
+        <g font-size="14" font-weight="700" text-anchor="middle" fill="var(--teal-ink)">
+          <rect x="132" y="108" width="80" height="86" rx="8" fill="var(--teal-soft)"/>
+          <text x="172" y="140">C</text><text x="172" y="164" font-size="12.5">일관성</text>
+          <rect x="224" y="108" width="80" height="86" rx="8" fill="var(--teal-soft)"/>
+          <text x="264" y="140">I</text><text x="264" y="164" font-size="12.5">고립성</text>
+          <rect x="336" y="108" width="80" height="86" rx="8" fill="var(--teal-soft)"/>
+          <text x="376" y="140">A</text><text x="376" y="164" font-size="12.5">원자성</text>
+          <rect x="428" y="108" width="80" height="86" rx="8" fill="var(--teal-soft)"/>
+          <text x="468" y="140">D</text><text x="468" y="164" font-size="12.5">지속성</text></g>
+        <ellipse cx="218" cy="224" rx="96" ry="26" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="2"/>
+        <text x="218" y="230" text-anchor="middle" font-size="15" font-weight="800" fill="var(--exam)">락킹 (LOCK)</text>
+        <ellipse cx="422" cy="224" rx="96" ry="26" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="2"/>
+        <text x="422" y="230" text-anchor="middle" font-size="15" font-weight="800" fill="var(--exam)">로깅 (LOG)</text>
+      </svg>
+      <figcaption>교재 p.25 그림. 왼쪽 C · I → 동시성 제어 → 락, 오른쪽 A · D → 회복 → 로그</figcaption>
+    </figure>
+
+    <ul class="plain">
+      <li><b>동시성 제어 모듈</b> : 동시에 실행되는 트랜잭션끼리 서로 간섭하지 않게 막는 부품. 결과가 "하나씩 차례로 실행한 것"과 같게 만들어서 <b>고립성</b>을 보장하고, 실행 전후 <b>일관성</b>을 유지한다</li>
+      <li><b>회복 모듈</b> : 장애가 났을 때 트랜잭션 결과를 제대로 되살리는 부품. 끝나지 않은 건 취소해서 <b>원자성</b>을, 커밋된 건 반드시 반영해서 <b>지속성</b>을 지킨다</li>
+      <li><b>락킹(locking)</b> : 대표적인 동시성 제어 기법. 내가 쓰는 동안 그 데이터를 잠가서 나만 손대게 하는 것</li>
+      <li><b>로깅(logging)</b> : 대표적인 회복 기법. 데이터를 바꾸는 작업을 하나하나 순서대로 기록해 두는 것</li>
+    </ul>
+
+    <div class="prof"><span class="av">교수</span><div class="bubble">락킹은 뭐라고 했죠? 트랜잭션이 수행되는 동안 데이터를 못 손대게, 나만 손댈 수 있게 잠가 두는 거고요. 로그는? 잘못됐을 때 복구를 해야 하잖아요. 그 복구할 정보를 어디서 찾아요? 로그에서 찾는다, 이렇게 생각하세요.<small>11/3 강의 중 (말을 조금 다듬음)</small></div></div>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>동시성 제어 모듈은 일관성 · 고립성을 지키며 대표 기법은 락킹. 회복 모듈은 원자성 · 지속성을 지키며 대표 기법은 로깅.</p>
+      <div class="mn">외우는 법: <b>C · I는 자물쇠(락), A · D는 일기장(로그)</b></div></div>
+
+    <div class="check" data-id="k3" data-answer="1"><div class="lbl">바로 확인</div>
+      <div class="q">"커밋한 지 1초 뒤 하드가 고장 나도 커밋 결과는 살아 있어야 한다." 이걸 책임지는 모듈과 기법은?</div>
+      <div class="opts">
+        <button class="o">동시성 제어 모듈 · 락킹</button>
+        <button class="o">회복 모듈 · 로깅</button>
+        <button class="o">쿼리 처리기 · 인덱스</button></div>
+      <div class="fb">커밋 결과가 장애에도 남는 건 <b>지속성</b> → 회복 모듈 담당, 기법은 <b>로깅</b>이에요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c3">이해했어요</label><a href="#c4">다음 장면 →</a></div>
+  </section>
+
+  <!-- 장면 4 -->
+  <section class="ch" id="c4">
+    <div class="ch-head"><span class="ch-num">장면 4</span>
+      <div><h2>지금까지 START TRANSACTION 없이 INSERT했는데, 그것도 트랜잭션이었을까?</h2><div class="sub">명시적 · 자동완료 · 수동완료 트랜잭션 · AUTOCOMMIT</div></div></div>
+
+    <div class="hook"><p class="q">중간고사 전까지 우리는 INSERT · UPDATE를 그냥 치고 엔터를 눌렀어요</p>
+      <p class="h">그때마다 DBMS가 몰래 "한 문장짜리 트랜잭션"을 만들어서 바로 커밋해 주고 있었어요. 이게 자동완료 트랜잭션이에요.</p></div>
+
+    <p>트랜잭션은 설정 모드에 따라 <b>3가지</b>로 나뉘어요. 차이는 딱 하나, <mark>시작과 끝을 누가 쓰느냐</mark>예요.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 190" role="img" aria-label="세 가지 트랜잭션 구성. 명시적은 START TRANSACTION, SQL 여러 개, COMMIT 또는 ROLLBACK을 모두 직접 씀. 자동완료는 START와 COMMIT이 점선(자동), SQL 하나. 수동완료는 START가 점선(자동), SQL 여러 개, COMMIT 또는 ROLLBACK은 직접 씀">
+        <g font-size="12.5" font-weight="700" text-anchor="middle">
+          <rect x="6" y="14" width="120" height="40" rx="8" fill="var(--teal-soft)"/><text x="66" y="39" fill="var(--teal-ink)">명시적</text>
+          <rect x="6" y="74" width="120" height="40" rx="8" fill="var(--teal-soft)"/><text x="66" y="99" fill="var(--teal-ink)">자동완료</text>
+          <rect x="6" y="134" width="120" height="40" rx="8" fill="var(--teal-soft)"/><text x="66" y="159" fill="var(--teal-ink)">수동완료</text></g>
+        <g font-size="11.5" text-anchor="middle" fill="var(--ink)">
+          <rect x="140" y="14" width="150" height="40" rx="6" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.5"/><text x="215" y="39">START TRANSACTION</text>
+          <rect x="298" y="14" width="44" height="40" rx="6" fill="var(--surface)" stroke="var(--ink-2)"/><text x="320" y="39">SQL</text>
+          <text x="358" y="39">…</text>
+          <rect x="374" y="14" width="44" height="40" rx="6" fill="var(--surface)" stroke="var(--ink-2)"/><text x="396" y="39">SQL</text>
+          <rect x="426" y="14" width="88" height="40" rx="6" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="1.5"/><text x="470" y="39">COMMIT</text>
+          <rect x="522" y="14" width="96" height="40" rx="6" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="1.5"/><text x="570" y="39">ROLLBACK</text>
+
+          <rect x="140" y="74" width="150" height="40" rx="6" fill="var(--bg)" stroke="var(--ink-3)" stroke-dasharray="5 4"/><text x="215" y="99" fill="var(--ink-3)">START TRANSACTION</text>
+          <rect x="298" y="74" width="44" height="40" rx="6" fill="var(--surface)" stroke="var(--ink-2)"/><text x="320" y="99">SQL</text>
+          <rect x="350" y="74" width="88" height="40" rx="6" fill="var(--bg)" stroke="var(--ink-3)" stroke-dasharray="5 4"/><text x="394" y="99" fill="var(--ink-3)">COMMIT</text>
+
+          <rect x="140" y="134" width="150" height="40" rx="6" fill="var(--bg)" stroke="var(--ink-3)" stroke-dasharray="5 4"/><text x="215" y="159" fill="var(--ink-3)">START TRANSACTION</text>
+          <rect x="298" y="134" width="44" height="40" rx="6" fill="var(--surface)" stroke="var(--ink-2)"/><text x="320" y="159">SQL</text>
+          <text x="358" y="159">…</text>
+          <rect x="374" y="134" width="44" height="40" rx="6" fill="var(--surface)" stroke="var(--ink-2)"/><text x="396" y="159">SQL</text>
+          <rect x="426" y="134" width="88" height="40" rx="6" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="1.5"/><text x="470" y="159">COMMIT</text>
+          <rect x="522" y="134" width="96" height="40" rx="6" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="1.5"/><text x="570" y="159">ROLLBACK</text></g>
+        <text x="474" y="99" font-size="11.5" fill="var(--ink-2)">점선 = DBMS가 자동으로 붙임</text>
+      </svg>
+      <figcaption>교재 p.26 그림. 실선 = 사용자가 직접 쓰는 것, 점선 = 자동</figcaption>
+    </figure>
+
+    <ul class="plain">
+      <li><b>명시적 트랜잭션</b> : 시작(START TRANSACTION)과 끝(COMMIT/ROLLBACK)을 <b>사용자가 둘 다 직접</b> 쓰는 트랜잭션. '사용자 트랜잭션'이라고도 한다</li>
+      <li><b>자동완료 트랜잭션</b> : SQL 문 <b>하나를 독립된 트랜잭션</b>으로 보고, 실행 결과에 따라 DBMS가 <b>자동으로 커밋 또는 롤백</b>하는 트랜잭션. 기본 모드, '시스템 트랜잭션'</li>
+      <li><b>수동완료 트랜잭션</b> : <b>끝만</b> 사용자가 직접 쓰는 트랜잭션. 시작은 SQL을 실행하면 자동으로 된다. '암시적(implicit) 트랜잭션'</li>
+      <li><b>@@AUTOCOMMIT</b> : 지금 트랜잭션 모드를 저장하는 시스템 변수. 1이면 자동완료, <code>SET AUTOCOMMIT=0</code>이면 수동완료</li>
+    </ul>
+
+    <h3>ROLLBACK을 쳤을 때 결과가 어떻게 다를까? (교재 예)</h3>
+    <pre class="code"><span class="file">명시적 트랜잭션 (교재 p.28)</span><span class="hl">START TRANSACTION ;</span>
+  DELETE FROM 학생 WHERE 성별 = '남' ;
+  SELECT * FROM 학생 ;
+<span class="hl">ROLLBACK ;</span>
+SELECT * FROM 학생 ;</pre>
+    <ul class="anno">
+      <li><span class="k">DELETE 직후 SELECT</span><span>남학생이 빠져 보여요. 처음 univDB 데이터라면 7명 중 남학생 3명(홍길동 2명, 이승엽)이 빠지고 4명만 보여요. 하지만 아직 커밋 전, 임시 결과예요.</span></li>
+      <li><span class="k">ROLLBACK 뒤 SELECT</span><span>삭제가 취소돼서 7명이 <b>다시 다 보여요</b>.</span></li>
+    </ul>
+
+    <pre class="code"><span class="file">자동완료 트랜잭션 (교재 p.29, AUTOCOMMIT = 1)</span>INSERT INTO 과목 VALUES ('c007', '영어회화', '333', '교양학부', 3) ;
+SELECT * FROM 과목 ;
+<span class="hl">ROLLBACK ;</span>
+SELECT * FROM 과목 ;</pre>
+    <ul class="anno">
+      <li><span class="k">INSERT</span><span>문장 하나가 곧 트랜잭션이라 실행하자마자 <b>자동 커밋</b>돼요.</span></li>
+      <li><span class="k">ROLLBACK 뒤 SELECT</span><span>이미 커밋됐으니 되돌릴 게 없어요. c007 영어회화가 <b>그대로 남아 있어요</b>.</span></li>
+    </ul>
+
+    <pre class="code"><span class="file">수동완료 트랜잭션 (교재 p.30~31)</span><span class="hl">SET AUTOCOMMIT = 0 ;</span>          -- 수동완료 모드
+DELETE FROM 과목 WHERE 이름 = '연극학개론' ;
+SELECT * FROM 과목 ;
+INSERT INTO 과목 VALUES ('c008', '독서와토론', '111', '교양학부', 2) ;
+SELECT * FROM 과목 ;
+<span class="hl">ROLLBACK ;</span>
+SELECT * FROM 과목 ;
+SET AUTOCOMMIT = 1 ;          -- 자동완료 모드로 복귀</pre>
+    <ul class="anno">
+      <li><span class="k">SET AUTOCOMMIT = 0</span><span>START TRANSACTION을 안 써도 첫 SQL에서 트랜잭션이 자동 시작돼요. 대신 끝(COMMIT/ROLLBACK)은 <b>반드시</b> 직접 써야 해요.</span></li>
+      <li><span class="k">ROLLBACK 뒤 SELECT</span><span>DELETE와 INSERT가 <b>둘 다 취소</b>돼요. 연극학개론은 다시 살아나고, c008 독서와토론은 사라져요.</span></li>
+    </ul>
+
+    <p>교수님이 짚은 주의점 두 가지도 기억해 두세요. 하나, 수동완료 모드에서 <b>커밋을 안 하고 MySQL을 꺼 버리면</b> 그동안 한 작업은 DB에 반영되지 않고 날아가요. 둘, CREATE · ALTER 같은 <b>DDL</b>은 실행하면 커밋 같은 효과를 내서, 트랜잭션 안에 섞어 쓰지 말고 따로 쓰는 게 좋다고 했어요.</p>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>명시적 = 시작과 끝 모두 사용자가 지정. 자동완료 = SQL 한 문장마다 DBMS가 자동 커밋/롤백(기본 모드, AUTOCOMMIT=1). 수동완료 = 끝(COMMIT/ROLLBACK)만 사용자가 지정, 암시적 트랜잭션(AUTOCOMMIT=0).</p>
+      <div class="mn">외우는 법: <b>명시적 = 둘 다 내가 · 자동 = 둘 다 DBMS · 수동 = 끝만 내가</b></div></div>
+
+    <div class="check" data-id="k4" data-answer="2"><div class="lbl">바로 확인</div>
+      <div class="q">AUTOCOMMIT = 1 상태에서 <code>DELETE FROM 과목 WHERE 과목번호 = 'c005';</code> 를 실행하고 바로 <code>ROLLBACK;</code> 했다. c005는?</div>
+      <div class="opts">
+        <button class="o">롤백했으니 다시 살아난다</button>
+        <button class="o">오류가 나서 DELETE가 실행되지 않는다</button>
+        <button class="o">이미 자동 커밋됐으므로 삭제된 상태 그대로다</button></div>
+      <div class="fb">자동완료 모드에서는 DELETE 한 문장이 곧 트랜잭션이라 <b>실행 즉시 커밋</b>돼요. 그 뒤의 ROLLBACK은 되돌릴 게 없어요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c4">이해했어요</label><a href="#c5">다음 장면 →</a></div>
+  </section>
+
+  <!-- 장면 5 -->
+  <section class="ch" id="c5">
+    <div class="ch-head"><span class="ch-num">장면 5</span>
+      <div><h2>커밋 전 데이터는 어디 있다가, 사고가 나면 뭘 보고 되살릴까?</h2><div class="sub">DBMS 트랜잭션 처리 과정 · 버퍼 캐시 · 로그 DB · 로그 먼저 쓰기 · 트랜잭션 로그</div></div></div>
+
+    <p>사용자가 SQL을 보낸다고 바로 디스크(저장 DB)에 써지지 않아요. 교수님 설명대로 따라가 볼게요.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 400" role="img" aria-label="DBMS 트랜잭션 처리 과정. 사용자 SQL이 메모리 안 쿼리 처리기, 트랜잭션 관리기(동시성 제어 모듈, 회복 모듈), DB 버퍼 캐시, 버퍼 관리기를 거친다. 디스크에는 로그 DB(로그 먼저 쓰기 규약), 저장 DB(블록 단위로 읽고 씀), 백업 DB(백업과 복원)가 있다">
+        <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--teal)"/></marker></defs>
+        <ellipse cx="320" cy="22" rx="56" ry="17" fill="var(--bg)" stroke="var(--ink-2)"/>
+        <text x="320" y="27" text-anchor="middle" font-size="13" fill="var(--ink)">사용자</text>
+        <path d="M320 40V60" stroke="var(--teal)" stroke-width="2" marker-end="url(#a5)"/>
+        <text x="330" y="54" font-size="11.5" fill="var(--ink-2)">SQL</text>
+        <rect x="150" y="64" width="340" height="226" rx="10" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
+        <text x="500" y="80" font-size="12" font-weight="700" fill="var(--ink-2)">DBMS</text>
+        <text x="40" y="170" font-size="12" fill="var(--ink-2)">주기억장치</text>
+        <text x="40" y="186" font-size="12" fill="var(--ink-2)">(메모리)</text>
+        <rect x="170" y="76" width="300" height="30" rx="6" fill="var(--teal-soft)"/>
+        <text x="320" y="96" text-anchor="middle" font-size="13" fill="var(--teal-ink)">① 쿼리 처리기 (SQL 해석)</text>
+        <rect x="170" y="114" width="300" height="70" rx="6" fill="var(--teal-soft)"/>
+        <text x="320" y="132" text-anchor="middle" font-size="13" fill="var(--teal-ink)">② 트랜잭션 관리기</text>
+        <rect x="184" y="142" width="130" height="32" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="249" y="163" text-anchor="middle" font-size="12" fill="var(--ink)">동시성 제어 모듈</text>
+        <rect x="326" y="142" width="130" height="32" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="391" y="163" text-anchor="middle" font-size="12" fill="var(--ink)">회복 모듈</text>
+        <rect x="170" y="192" width="300" height="52" rx="8" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="1.5"/>
+        <text x="320" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="var(--exam)">③ DB 버퍼 캐시</text>
+        <text x="320" y="233" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">바뀐 데이터를 일단 모아 두는 메모리 공간</text>
+        <rect x="170" y="252" width="300" height="28" rx="6" fill="var(--teal-soft)"/>
+        <text x="320" y="271" text-anchor="middle" font-size="13" fill="var(--teal-ink)">④ 버퍼 관리기</text>
+        <text x="40" y="350" font-size="12" fill="var(--ink-2)">보조기억장치</text>
+        <text x="40" y="366" font-size="12" fill="var(--ink-2)">(디스크)</text>
+        <g stroke="var(--ink-2)" stroke-width="1.5" fill="var(--bg)">
+          <path d="M150 330v42a32 9 0 0 0 64 0v-42"/><ellipse cx="182" cy="330" rx="32" ry="9"/>
+          <path d="M300 330v42a40 9 0 0 0 80 0v-42"/><ellipse cx="340" cy="330" rx="40" ry="9"/>
+          <path d="M500 330v42a40 9 0 0 0 80 0v-42"/><ellipse cx="540" cy="330" rx="40" ry="9"/></g>
+        <text x="182" y="360" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">로그 DB</text>
+        <text x="340" y="360" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">저장 DB</text>
+        <text x="540" y="360" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">백업 DB</text>
+        <path d="M182 292V316" stroke="var(--exam)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a5)"/>
+        <text x="172" y="308" text-anchor="end" font-size="11.5" fill="var(--exam)">로그 먼저 쓰기</text>
+        <path d="M330 292V316" stroke="var(--teal)" stroke-width="2" marker-end="url(#a5)"/>
+        <path d="M352 318V294" stroke="var(--teal)" stroke-width="2" marker-end="url(#a5)"/>
+        <text x="362" y="310" font-size="11.5" fill="var(--ink-2)">블록 단위</text>
+        <path d="M384 346H494" stroke="var(--teal)" stroke-width="2" marker-end="url(#a5)"/>
+        <text x="440" y="340" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">백업</text>
+        <path d="M494 364H384" stroke="var(--teal)" stroke-width="2" marker-end="url(#a5)"/>
+        <text x="440" y="380" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">복원</text>
+      </svg>
+      <figcaption>교재 p.32 "DBMS의 트랜잭션 처리 과정". 위(메모리) 4칸 + 아래(디스크) DB 3개를 그릴 수 있으면 된다</figcaption>
+    </figure>
+
+    <ol class="plain">
+      <li><b>쿼리 처리기</b>가 SQL을 해석하고, 트랜잭션이면 <b>트랜잭션 관리기</b>에 넘겨요. 여기서 동시성 제어 모듈과 회복 모듈이 일해요.</li>
+      <li>바뀐 데이터는 바로 디스크로 가지 않고 메모리의 <mark>DB 버퍼 캐시</mark>에 모여요. 교수님 말로는 "쿼리가 하루에 만 개인데 만 번 매번 디스크에 쓰면 시간을 잃으니까, 어느 정도 모아 뒀다가 한 번에 처리"하는 거예요.</li>
+      <li>그런데 모아 두는 도중에 장애가 나면? 어디까지 처리했는지 알아야 하잖아요. 그래서 디스크에 쓰기 <b>전에</b> 로그부터 <b>로그 DB</b>에 남겨요. 이 규칙이 <mark>로그 먼저 쓰기 규약</mark>이에요.</li>
+      <li><b>백업 DB</b>는 저장 DB를 통째로 복사해 둔 것으로, 디스크가 물리적으로 망가졌을 때 복원하는 데 써요. 로그가 "무슨 작업을 했는지 이력"이라면, 백업은 "데이터 자체의 사본"이라는 차이가 있어요.</li>
+    </ol>
+
+    <h3>로그에는 뭐가 적힐까?</h3>
+    <pre class="code"><span class="file">트랜잭션 로그의 기본 구조 (교재 p.33)</span>[ 트랜잭션_식별자, 로그_유형, 데이터_항목, 변경전_값, 변경후_값 ]
+
+[ T1, START ]
+[ T1, UPDATE, 학생(김연아).중간성적, 88, 99 ]
+[ T2, START ]
+[ T2, UPDATE, 학생(이승엽).기말성적, 89, 93 ]
+[ CHECKPOINT ]
+[ T2, UPDATE, 학생(홍길동).기말성적, 77, 66 ]
+[ T1, UPDATE, 학생(이영애).중간성적, 91, 97 ]
+[ T1, COMMIT ]
+[ T2, COMMIT ]</pre>
+    <ul class="anno">
+      <li><span class="k">T1, T2</span><span>어느 트랜잭션의 기록인지 알려 주는 이름표(트랜잭션 식별자)예요.</span></li>
+      <li><span class="k">88, 99</span><span><b>바꾸기 전 값</b>과 <b>바꾼 후 값</b>을 둘 다 적어요. 전 값이 있어야 취소할 때 되돌리고, 후 값이 있어야 다시 실행할 때 채워 넣을 수 있죠.</span></li>
+      <li><span class="k">SELECT는?</span><span>값을 바꾸지 않으니 보통 로그를 남기지 않아요. 교수님: "보기만 했으면 나중에 다시 할 필요가 없잖아요." 로그는 INSERT · UPDATE · DELETE처럼 <b>바꾸는 작업</b>에 남겨요.</span></li>
+    </ul>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>SQL → 쿼리 처리기 → 트랜잭션 관리기(동시성 제어 · 회복 모듈) → DB 버퍼 캐시 → 버퍼 관리기 → 저장 DB. 디스크 반영 전에 로그 DB에 먼저 기록(로그 먼저 쓰기 규약). 로그 = [트랜잭션 식별자, 로그 유형, 데이터 항목, 변경 전 값, 변경 후 값].</p>
+      <div class="mn">외우는 법: <b>쿼 · 트 · 버 · 버</b> 위에서 아래로, 디스크엔 <b>로그 · 저장 · 백업</b></div></div>
+
+    <div class="check" data-id="k5" data-answer="1"><div class="lbl">바로 확인</div>
+      <div class="q">다음 중 트랜잭션 로그에 보통 기록하지 <b>않는</b> 것은?</div>
+      <div class="opts">
+        <button class="o">[ T3, UPDATE, 학생(이은진).나이, 23, 24 ]</button>
+        <button class="o">SELECT * FROM 학생 실행 내용</button>
+        <button class="o">[ T3, COMMIT ]</button></div>
+      <div class="fb">SELECT는 값을 바꾸지 않아서 나중에 다시 실행하거나 취소할 일이 없어요. 그래서 보통 로그를 안 남겨요. UPDATE와 COMMIT은 회복에 꼭 필요한 기록이에요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c5">이해했어요</label><a href="#c6">다음 장면 →</a></div>
+  </section>
+
+  <!-- 장면 6 -->
+  <section class="ch" id="c6">
+    <div class="ch-head"><span class="ch-num">장면 6</span>
+      <div><h2>로그가 하루 종일 쌓이면, 사고 났을 때 처음부터 다 봐야 할까?</h2><div class="sub">체크포인트(검사점) · 동기화 · 회복 대상 제한</div></div></div>
+
+    <p>로그는 계속 쌓여요. 장애가 났을 때 첫 줄부터 전부 다시 확인하면 너무 오래 걸리겠죠. 그래서 중간중간 "<b>여기까지는 디스크에 다 써 놨다</b>"는 표시를 찍어요. 이게 <mark>체크포인트(검사점)</mark>예요.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 640 170" role="img" aria-label="로그 시간선. 체크포인트 이전 구간은 버퍼 내용이 디스크에 저장되어 일치함. 체크포인트 이후 구간만 회복 대상">
+        <defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink-2)"/></marker></defs>
+        <rect x="20" y="50" width="300" height="40" rx="6" fill="var(--teal-soft)"/>
+        <text x="170" y="75" text-anchor="middle" font-size="13" fill="var(--teal-ink)">버퍼 내용 → 디스크에 저장 완료</text>
+        <rect x="330" y="50" width="250" height="40" rx="6" fill="var(--exam-soft)" stroke="var(--exam-line)" stroke-width="1.5"/>
+        <text x="455" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="var(--exam)">회복할 때 볼 구간</text>
+        <path d="M325 30V110" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="325" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">CHECKPOINT</text>
+        <path d="M585 40V100" stroke="var(--no)" stroke-width="2.5"/>
+        <text x="585" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--no)">장애 발생</text>
+        <path d="M20 140H620" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#a6)"/>
+        <text x="600" y="160" font-size="12" fill="var(--ink-2)">시간</text>
+        <text x="170" y="122" text-anchor="middle" font-size="12" fill="var(--ink-2)">버퍼 캐시 = 디스크 (100% 일치)</text>
+      </svg>
+      <figcaption>체크포인트 이전은 이미 디스크와 맞춰 놨으니, 회복은 마지막 체크포인트 이후만 보면 된다</figcaption>
+    </figure>
+
+    <ul class="plain">
+      <li><b>체크포인트</b> : 특정 시점까지 데이터 버퍼 안의 모든 변경 내용을 데이터베이스 파일(디스크)에 <b>물리적으로 저장</b>하는 시점</li>
+      <li><b>동기화</b> : 버퍼 캐시 안의 데이터와 디스크의 저장 DB를 100% 똑같이 맞추는 것. 체크포인트 때 이걸 한다</li>
+      <li><b>주기적으로</b> : 장애가 났을 때 복구할 양을 줄이려고 체크포인트를 정기적으로 찍는다</li>
+      <li><b>로그에도 기록</b> : 체크포인트도 로그에 [CHECKPOINT]로 남는다 (장면 5 로그 예의 가운데 줄)</li>
+      <li><b>회복 대상 제한</b> : 회복할 때는 <b>마지막 체크포인트 이후</b> 로그만 보면 된다</li>
+    </ul>
+
+    <p>그런데 교수님이 하나 더 강조했어요. 체크포인트로 디스크에 써 놨다고 끝난 게 아니라, <mark>그 트랜잭션이 커밋됐냐 안 됐냐가 중요</mark>하다고요. 장면 5 로그에서 T1의 첫 UPDATE(88→99)는 체크포인트 때 디스크에 써졌지만, 만약 T1이 커밋을 못 하고 장애가 났다면 그 값도 결국 취소해야 해요. "이 체크포인트 · 커밋 시점을 보고 다시 할지 취소할지 정하는 것"은 다음 시간(11/5)에 그림으로 자세히 다뤄요.</p>
+
+    <div class="prof"><span class="av">교수</span><div class="bubble">체크포인트에서 DB를 일치시켰다 하더라도, 커밋이 안 됐으면 안 되겠죠. 커밋이 됐냐 안 됐냐가 중요합니다. 회복은 다시 다룰게요.<small>11/3 강의 중 (말을 조금 다듬음)</small></div></div>
+
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
+      <p>체크포인트(검사점) = 특정 시점까지 데이터 버퍼의 모든 변경 내용을 데이터베이스 파일에 물리적으로 저장하는 시점. 장애 시 복구 작업량을 줄이려고 주기적으로 동기화하며, 회복 대상을 마지막 체크포인트 이후 로그로 제한한다.</p>
+      <div class="mn">외우는 법: <b>게임 세이브 포인트</b> — 죽으면 마지막 세이브부터 다시 본다</div></div>
+
+    <div class="check" data-id="k6" data-answer="0"><div class="lbl">바로 확인</div>
+      <div class="q">체크포인트를 주기적으로 찍는 가장 큰 이유는?</div>
+      <div class="opts">
+        <button class="o">장애가 났을 때 복구해야 할 로그 범위를 줄이려고</button>
+        <button class="o">SELECT 문의 결과를 빠르게 보여 주려고</button>
+        <button class="o">커밋을 자동으로 해 주려고</button></div>
+      <div class="fb">체크포인트 이전은 이미 디스크와 일치하니, 회복은 <b>마지막 체크포인트 이후</b>만 보면 돼요. 복구 작업량을 줄이는 게 목적이에요. 커밋을 대신해 주는 건 아니에요.</div></div>
+
+    <div class="next"><label><input type="checkbox" data-done="c6">이해했어요</label><a href="#review">복습하러 가기 →</a></div>
+  </section>
+
+  <!-- 복습 -->
+  <section class="ch review" id="review">
+    <div class="ch-head"><span class="ch-num">복습</span>
+      <div><h2>시험 직전 복습</h2><div class="sub">한 장 정리 → 빈칸 → 카드 → 퀴즈 → 내 말로</div></div></div>
+
+    <h3 class="rv-h">한 장 정리 <small>공책에 옮겨 적기</small></h3>
+    <p class="rv-d">"키워드 가리기"를 누르면 형광펜 부분이 가려져요. 눌러서 하나씩 확인하세요.</p>
+    <div class="box sheet" id="sheet">
+      <p class="legend">★ 출제 · 굵은 단어 : 뜻</p>
+      <div class="grp"><h4>① 트랜잭션 <span class="ex-t">★</span></h4><ul>
+        <li><b>트랜잭션</b> : <span class="kw">한 묶음으로 처리되어야 하는 SQL 문들의 집합</span></li>
+        <li><b>커밋</b> : 실행 결과를 데이터베이스에 <span class="kw">최종 반영</span>하는 정상 종료</li>
+        <li><b>롤백</b> : 결과를 반영하지 않고 취소해 <span class="kw">원래 상태로</span> 되돌리는 것</li>
+        <li><b>커밋 전 결과</b> : DB에 확정되지 않은 <span class="kw">임시 실행 결과</span></li></ul></div>
+      <div class="grp"><h4>② ACID <span class="ex-t">★</span><span class="mn">원 · 일 · 고 · 지</span></h4><ul>
+        <li><b>원자성</b> : 모두 실행하거나 모두 철회, <span class="kw">all or nothing</span></li>
+        <li><b>일관성</b> : 실행 전후 모두 <span class="kw">일관된 상태</span>(제약조건 유지)</li>
+        <li><b>고립성</b> : <span class="kw">커밋 전 임시 결과</span>를 다른 트랜잭션에 공개하지 않음</li>
+        <li><b>지속성</b> : 커밋된 결과는 <span class="kw">장애가 나도 보존</span></li></ul></div>
+      <div class="grp"><h4>③ 두 모듈 <span class="ex-t">★ 그리기</span></h4><ul>
+        <li><b>동시성 제어 모듈</b> : 동시 실행 트랜잭션 간섭 제어, <span class="kw">C · I</span> 담당, 기법은 <span class="kw">락킹</span></li>
+        <li><b>회복 모듈</b> : 장애 시 결과 복구, <span class="kw">A · D</span> 담당, 기법은 <span class="kw">로깅</span></li></ul></div>
+      <div class="grp"><h4>④ 트랜잭션 종류</h4><ul>
+        <li><b>명시적</b> : 시작과 끝을 <span class="kw">모두 사용자가</span> 지정</li>
+        <li><b>자동완료</b> : SQL 한 문장마다 <span class="kw">자동 커밋/롤백</span>, 기본 모드, AUTOCOMMIT=1</li>
+        <li><b>수동완료</b> : <span class="kw">끝만</span> 사용자가 지정, 암시적 트랜잭션, AUTOCOMMIT=0</li></ul></div>
+      <div class="grp"><h4>⑤ 처리 과정 · 로그 <span class="ex-t">★ 그리기</span></h4><ul>
+        <li><b>처리 순서</b> : 쿼리 처리기 → 트랜잭션 관리기 → <span class="kw">DB 버퍼 캐시</span> → 버퍼 관리기 → 저장 DB</li>
+        <li><b>로그 먼저 쓰기 규약</b> : 디스크 반영 전에 <span class="kw">로그 DB에 먼저</span> 기록</li>
+        <li><b>로그 구조</b> : [트랜잭션 식별자, 로그 유형, 데이터 항목, <span class="kw">변경 전 값, 변경 후 값</span>]</li></ul></div>
+      <div class="grp"><h4>⑥ 체크포인트</h4><ul>
+        <li><b>체크포인트</b> : 버퍼의 변경 내용을 <span class="kw">DB 파일에 물리적으로 저장</span>하는 시점</li>
+        <li><b>회복 대상</b> : <span class="kw">마지막 체크포인트 이후</span> 로그로 제한</li></ul></div>
+      <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
+    </div>
+
+    <h3 class="rv-h">빈칸 채우기 <small>눌러서 정답 확인</small></h3>
+    <div class="box cloze-box">
+      <p>한 묶음으로 처리되어야 하는 SQL 문들의 집합을 <span class="cloze">트랜잭션</span>이라 한다. 정상 종료해서 결과를 DB에 최종 반영하는 것은 <span class="cloze">커밋</span>, 취소해서 원래 상태로 되돌리는 것은 <span class="cloze">롤백</span>이다. 모두 실행하거나 모두 철회하는 성질은 <span class="cloze">원자성</span>, 커밋 전 임시 결과를 남에게 보이지 않는 성질은 <span class="cloze">고립성</span>이다. 고립성과 일관성은 <span class="cloze">동시성 제어</span> 모듈이 <span class="cloze">락킹</span>으로, 원자성과 지속성은 회복 모듈이 <span class="cloze">로깅</span>으로 지킨다. 끝만 사용자가 지정하는 트랜잭션은 <span class="cloze">수동완료</span> 트랜잭션이다. 버퍼의 변경 내용을 DB 파일에 물리적으로 저장하는 시점을 <span class="cloze">체크포인트</span>라 한다.</p>
+      <div class="btns"><button class="btn" type="button" data-cloze="open">모두 보기</button><button class="btn" type="button" data-cloze="close">모두 가리기</button></div>
+    </div>
+
+    <h3 class="rv-h">플래시카드 <small>알면 →, 모르면 ←</small></h3>
+    <div class="box fc-wrap" data-fc>
+      <div class="fc-top"><span class="fc-count"></span><span class="fc-known"></span></div>
+      <div class="fc-stage"></div>
+      <div class="btns"><button class="btn" type="button" data-fc-dunno>모르겠어요</button><button class="btn" type="button" data-fc-flip>뒤집기</button><button class="btn pri" type="button" data-fc-know>알아요</button><button class="btn" type="button" data-fc-reset>모르는 카드만 다시</button></div>
+      <div class="fc-keys">키보드: Space 뒤집기 · → 알아요 · ← 모르겠어요</div>
+      <div class="fc-items">
+        <div class="fc-item"><div class="q">트랜잭션이란?</div><div class="a">한 묶음으로 처리되어야 하는 SQL 문들의 집합. 모두 정상 처리돼야 완료, 하나라도 오류면 전체 취소.</div></div>
+        <div class="fc-item"><div class="q">커밋과 롤백의 차이는?</div><div class="a">커밋 = 결과를 DB에 최종 반영(정상 종료). 롤백 = 반영하지 않고 취소해 원래 상태로.</div></div>
+        <div class="fc-item"><div class="q">원자성(A)이란?</div><div class="a">트랜잭션 안의 SQL을 모두 실행하거나 모두 철회. 전부 혹은 전무(all or nothing).</div></div>
+        <div class="fc-item"><div class="q">일관성(C)이란?</div><div class="a">트랜잭션 실행 전 일관된 상태에서 실행 후에도 또 다른 일관된 상태로 전환(제약조건 유지).</div></div>
+        <div class="fc-item"><div class="q">고립성(I)이란?</div><div class="a">커밋될 때까지 트랜잭션의 임시 실행 결과를 다른 트랜잭션에 공개하지 않음.</div></div>
+        <div class="fc-item"><div class="q">지속성(D)이란?</div><div class="a">일단 커밋되면 그 결과는 장애가 발생해도 보존됨.</div></div>
+        <div class="fc-item"><div class="q">동시성 제어 모듈 · 회복 모듈의 대표 기법은?</div><div class="a">동시성 제어 = 락킹(C · I), 회복 = 로깅(A · D).</div></div>
+        <div class="fc-item"><div class="q">명시적 · 자동완료 · 수동완료 트랜잭션 차이는?</div><div class="a">명시적 = 시작 · 끝 모두 사용자. 자동완료 = 문장마다 자동 커밋(기본, AUTOCOMMIT=1). 수동완료 = 끝만 사용자(AUTOCOMMIT=0, 암시적).</div></div>
+        <div class="fc-item"><div class="q">로그 먼저 쓰기 규약이란?</div><div class="a">변경 내용을 디스크(저장 DB)에 반영하기 전에 로그부터 로그 DB에 기록하는 규칙.</div></div>
+        <div class="fc-item"><div class="q">트랜잭션 로그의 기본 구조는?</div><div class="a">[트랜잭션 식별자, 로그 유형, 데이터 항목, 변경 전 값, 변경 후 값]</div></div>
+        <div class="fc-item"><div class="q">체크포인트란?</div><div class="a">특정 시점까지 데이터 버퍼의 모든 변경 내용을 DB 파일에 물리적으로 저장하는 시점. 회복 대상을 마지막 체크포인트 이후로 제한.</div></div>
+      </div>
+      <ol class="fc-print"></ol>
+    </div>
+
+    <h3 class="rv-h">퀴즈 <small>다 풀고 채점하기</small></h3>
+    <form class="box quiz" data-quiz>
+      <div class="q" data-answer="3"><p class="qt"><b>Q1</b>트랜잭션에 대한 설명으로 옳지 <b>않은</b> 것은?</p>
+        <label class="opt"><input type="radio" name="q1" value="0">한 묶음으로 처리되어야 하는 SQL 문들의 집합이다</label>
+        <label class="opt"><input type="radio" name="q1" value="1">끝은 COMMIT 또는 ROLLBACK이다</label>
+        <label class="opt"><input type="radio" name="q1" value="2">커밋 전 결과는 롤백될 수 있는 임시 결과다</label>
+        <label class="opt"><input type="radio" name="q1" value="3">오류가 난 SQL 문만 골라서 취소하는 것이 원칙이다</label>
+        <div class="explain">답 : 4번. 하나라도 오류가 나면 <b>전체</b>를 취소하는 게 원칙이에요(원자성).</div></div>
+      <div class="q" data-answer="1"><p class="qt"><b>Q2</b>커밋을 마친 직후 정전이 났다. 재부팅 후에도 커밋한 결과가 남아 있어야 한다는 성질은?</p>
+        <label class="opt"><input type="radio" name="q2" value="0">원자성</label>
+        <label class="opt"><input type="radio" name="q2" value="1">지속성</label>
+        <label class="opt"><input type="radio" name="q2" value="2">고립성</label>
+        <label class="opt"><input type="radio" name="q2" value="3">일관성</label>
+        <div class="explain">답 : 지속성. 교수님 예 "커밋하고 1초 뒤 하드가 고장 나도"와 같은 상황이에요.</div></div>
+      <div class="q" data-answer="0"><p class="qt"><b>Q3</b>트랜잭션이 끝났더니 외래키가 없는 학과를 가리키는 학생이 생겼다. 어떤 성질이 깨졌을까?</p>
+        <label class="opt"><input type="radio" name="q3" value="0">일관성</label>
+        <label class="opt"><input type="radio" name="q3" value="1">지속성</label>
+        <label class="opt"><input type="radio" name="q3" value="2">원자성</label>
+        <label class="opt"><input type="radio" name="q3" value="3">고립성</label>
+        <div class="explain">답 : 일관성. 교수님 설명대로 기본키 · 외래키 · 도메인 같은 제약조건이 실행 후에도 지켜져야 해요.</div></div>
+      <div class="q" data-answer="2"><p class="qt"><b>Q4</b>원자성과 지속성을 보장하는 DBMS 모듈과 대표 기법이 바르게 짝지어진 것은?</p>
+        <label class="opt"><input type="radio" name="q4" value="0">동시성 제어 모듈 · 로깅</label>
+        <label class="opt"><input type="radio" name="q4" value="1">동시성 제어 모듈 · 락킹</label>
+        <label class="opt"><input type="radio" name="q4" value="2">회복 모듈 · 로깅</label>
+        <label class="opt"><input type="radio" name="q4" value="3">회복 모듈 · 락킹</label>
+        <div class="explain">답 : 회복 모듈 · 로깅. C · I는 동시성 제어 · 락킹, A · D는 회복 · 로깅이에요.</div></div>
+      <div class="q" data-answer="1"><p class="qt"><b>Q5</b><code>SET AUTOCOMMIT=0;</code> 후 <code>INSERT</code> 1건, <code>DELETE</code> 1건을 실행하고 <code>ROLLBACK;</code> 했다. 결과는?</p>
+        <label class="opt"><input type="radio" name="q5" value="0">INSERT · DELETE 모두 그대로 남는다</label>
+        <label class="opt"><input type="radio" name="q5" value="1">INSERT · DELETE 모두 취소된다</label>
+        <label class="opt"><input type="radio" name="q5" value="2">마지막 DELETE만 취소된다</label>
+        <label class="opt"><input type="radio" name="q5" value="3">START TRANSACTION이 없어서 오류가 난다</label>
+        <div class="explain">답 : 둘 다 취소. 수동완료 모드는 START 없이 자동으로 트랜잭션이 시작되고, 커밋 전이라 ROLLBACK이 둘 다 되돌려요(교재 p.31 연극학개론 · 독서와토론 예).</div></div>
+      <div class="q" data-answer="3"><p class="qt"><b>Q6</b>DBMS 트랜잭션 처리 과정에서, 바뀐 데이터를 디스크에 쓰기 전에 메모리에 모아 두는 곳은?</p>
+        <label class="opt"><input type="radio" name="q6" value="0">쿼리 처리기</label>
+        <label class="opt"><input type="radio" name="q6" value="1">백업 DB</label>
+        <label class="opt"><input type="radio" name="q6" value="2">로그 DB</label>
+        <label class="opt"><input type="radio" name="q6" value="3">DB 버퍼 캐시</label>
+        <div class="explain">답 : DB 버퍼 캐시. 매번 디스크에 쓰면 느리니 모았다가 한 번에 써요. 로그 DB와 백업 DB는 디스크에 있어요.</div></div>
+      <div class="q" data-answer="0"><p class="qt"><b>Q7</b>로그에 [ T1, UPDATE, 학생(김연아).중간성적, 88, 99 ]가 있다. 88과 99를 둘 다 적는 이유는?</p>
+        <label class="opt"><input type="radio" name="q7" value="0">88은 취소할 때 되돌릴 값, 99는 다시 실행할 때 채울 값이라서</label>
+        <label class="opt"><input type="radio" name="q7" value="1">평균을 계산하려고</label>
+        <label class="opt"><input type="radio" name="q7" value="2">SELECT 결과를 저장하려고</label>
+        <label class="opt"><input type="radio" name="q7" value="3">체크포인트 시점을 표시하려고</label>
+        <div class="explain">답 : 변경 전 값(88)이 있어야 취소하고, 변경 후 값(99)이 있어야 다시 실행할 수 있어요. 다음 시간 REDO/UNDO의 재료예요.</div></div>
+      <div class="q" data-answer="2"><p class="qt"><b>Q8</b>체크포인트에 대한 설명으로 옳은 것은?</p>
+        <label class="opt"><input type="radio" name="q8" value="0">체크포인트를 찍으면 진행 중인 트랜잭션이 자동으로 커밋된다</label>
+        <label class="opt"><input type="radio" name="q8" value="1">체크포인트는 로그에 기록되지 않는다</label>
+        <label class="opt"><input type="radio" name="q8" value="2">회복 대상을 마지막 체크포인트 이후의 로그로 제한한다</label>
+        <label class="opt"><input type="radio" name="q8" value="3">장애가 날 때 한 번만 찍는다</label>
+        <div class="explain">답 : 3번. 체크포인트는 주기적으로 찍고 로그에도 남아요. 디스크에 써 둘 뿐 커밋은 아니라서, 커밋 여부는 따로 따져야 해요.</div></div>
+      <div class="quiz-foot"><button class="btn pri" type="submit">채점하기</button><button class="btn" type="button" data-quiz-reset>다시 풀기</button><span data-quiz-score aria-live="polite"></span></div>
+    </form>
+
+    <h3 class="rv-h">내 말로 설명하기 <small>친구한테 말하듯이</small></h3>
+    <div class="box explain-box">
+      <p class="eq">계좌이체 예로 트랜잭션이 왜 필요한지 설명하고, ACID 중 원자성과 지속성이 이 예에서 각각 무엇을 지켜 주는지 말해 보세요.</p>
+      <textarea data-save="explain1" placeholder="여기에 적으면 이 브라우저에 자동 저장돼요"></textarea>
+      <div class="eb-foot"><button class="btn" type="button" data-toggle-model>모범 답안 보기</button><span data-saved-msg></span></div>
+      <div class="model-answer">계좌이체는 "홍길동 잔액 빼기"와 "김하나 잔액 더하기" UPDATE 두 줄인데, 하나만 실행되면 돈이 사라지거나 생겨요. 그래서 START TRANSACTION과 COMMIT으로 묶어 한 덩어리로 처리해요. 원자성은 둘 다 되거나 둘 다 취소되게 해서 중간에 장애가 나도 반쪽짜리 이체가 안 남게 하고, 지속성은 일단 COMMIT하면 바로 뒤에 서버가 고장 나도 이체 결과가 남아 있게 해 줘요. 둘 다 회복 모듈이 로그를 이용해서 지켜요.</div>
+    </div>
+
+    <details class="ref"><summary>더 알아두면 좋은 것 <small>시험 비중 낮음</small></summary><div class="ref-body">
+      <h4>백업과 이중화</h4>
+      <p>교수님은 로그와 백업의 차이를 설명하면서 <b>이중화</b>도 소개했어요. 서버를 한 대 더 두고, 원래 DB가 하드웨어 고장으로 멈추면 다른 서버가 이어받게 하는 방식이에요. 로그는 "무슨 작업을 했는지 이력", 백업은 "DB 자체의 사본"이라는 점만 구분하면 돼요.</p>
+      <h4>DBMS마다 기법은 조금씩 달라요</h4>
+      <p>수업 첫머리에 "DBMS마다 쓰는 기법은 조금씩 다르지만 큰 개념은 같다"고 했어요. 비싼 DBMS일수록 메모리 · 디스크를 다루는 기능이 좋다는 얘기도 있었어요. 개념(ACID, 락킹, 로깅) 위주로 이해하면 돼요.</p>
+      <h4>트랜잭션은 짧게</h4>
+      <p>교수님은 트랜잭션을 "최대한 짧게, 필요한 역할만" 하도록 기능별로 만들라고 했어요(계좌이체 트랜잭션, 수강신청 트랜잭션처럼).</p>
+    </div></details>
+  </section>
+</main>
+
+<footer>데이터베이스 · 11월 3일 (화) · CH07 SQL 응용 p.22~34 · 진행률은 이 브라우저에만 저장됩니다.</footer>
+<script>
+/* study-html v3 공통 스크립트 */
+(function () {
+  'use strict';
+  var body = document.body;
+  var NS = 'study:' + (body.dataset.course || 'course') + ':' + (body.dataset.week || 'w') + ':';
+  function load(k, f) { try { var v = localStorage.getItem(NS + k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } }
+  function save(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* 테마: 기본 라이트, 전 과목 공통 키 */
+  var THEME_KEY = 'study:theme';
+  function applyTheme(t) {
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+    var sun = $('.icon-sun'), moon = $('.icon-moon');
+    if (sun) sun.toggleAttribute('hidden', t === 'dark');
+    if (moon) moon.toggleAttribute('hidden', t !== 'dark');
+  }
+  var savedTheme = null; try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  applyTheme(savedTheme || 'light');
+  var tb = $('#btn-theme');
+  if (tb) tb.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  });
+  var pb = $('#btn-print');
+  window.addEventListener('beforeprint', function () { $$('details').forEach(function (d) { d.open = true; }); });
+  if (pb) pb.addEventListener('click', function () { $$('details').forEach(function (d) { d.open = true; }); window.print(); });
+
+  /* 진행률 = 이해했어요 + 바로 확인 정답 + 퀴즈 정답 + 아는 카드 → index 가 읽는 pct */
+  var st = load('progress', { quiz: 0, quizTotal: 0, fc: 0, fcTotal: 0 });
+  if (!$$('[data-quiz]').length) { st.quiz = 0; st.quizTotal = 0; }
+  if (!$$('.fc-item').length) { st.fc = 0; st.fcTotal = 0; }
+  var doneBoxes = $$('input[data-done]');
+  var checks = $$('.check[data-answer]');
+  var checkPicks = load('checks', {});
+  function updateProgress() {
+    var done = 0, total = 0;
+    total += doneBoxes.length; done += doneBoxes.filter(function (c) { return c.checked; }).length;
+    total += checks.length; done += checks.filter(function (b) { var p = checkPicks[b.dataset.id]; return p !== undefined && p === +b.dataset.answer; }).length;
+    total += st.quizTotal; done += st.quiz;
+    total += st.fcTotal; done += st.fc;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var bar = $('#pbar'), el = $('#ppct');
+    if (bar) bar.style.width = pct + '%';
+    if (el) el.textContent = pct + '%';
+    save('progress', st); save('pct', pct);
+  }
+
+  /* 이해했어요 체크 → 흐름 카드 표시 */
+  var doneState = load('scenes', {});
+  function markFlow() {
+    doneBoxes.forEach(function (c) {
+      var a = $('.flow a[href="#' + c.dataset.done + '"]');
+      if (a) a.classList.toggle('done', c.checked);
+    });
+  }
+  doneBoxes.forEach(function (c) {
+    c.checked = !!doneState[c.dataset.done];
+    c.addEventListener('change', function () { doneState[c.dataset.done] = c.checked; save('scenes', doneState); markFlow(); updateProgress(); });
+  });
+  markFlow();
+
+  /* 흐름(목차) 현재 위치 */
+  var secs = $$('main section[id]');
+  function onScroll() {
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= 140) cur = s.id; });
+    $$('.flow a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 바로 확인 */
+  checks.forEach(function (box) {
+    var ans = +box.dataset.answer, opts = $$('.o', box);
+    function show(i) {
+      box.classList.add('answered');
+      opts.forEach(function (o, j) { o.classList.toggle('right', j === ans); o.classList.toggle('wrong', j === i && i !== ans); o.setAttribute('aria-disabled', 'true'); });
+    }
+    opts.forEach(function (o, i) {
+      o.type = 'button';
+      o.addEventListener('click', function () {
+        if (box.classList.contains('answered')) return;
+        checkPicks[box.dataset.id] = i; save('checks', checkPicks); show(i); updateProgress();
+      });
+    });
+    var p = checkPicks[box.dataset.id];
+    if (p !== undefined) show(p);
+  });
+
+  /* 빈칸 */
+  $$('.cloze').forEach(function (c) {
+    c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0'); c.setAttribute('aria-label', '빈칸, 누르면 정답');
+    function t() { c.classList.toggle('open'); }
+    c.addEventListener('click', t);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+  $$('[data-cloze]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.dataset.cloze === 'open';
+      $$('.cloze', b.closest('.cloze-box') || document).forEach(function (c) { c.classList.toggle('open', open); });
+    });
+  });
+
+  /* 플래시카드 */
+  $$('[data-fc]').forEach(function (wrap) {
+    var items = $$('.fc-item', wrap).map(function (el, i) { return { i: i, q: $('.q', el).innerHTML, a: $('.a', el).innerHTML }; });
+    if (!items.length) return;
+    var stage = $('.fc-stage', wrap), count = $('.fc-count', wrap), knownEl = $('.fc-known', wrap);
+    var known = load('fc-known', {});
+    var order = items.map(function (x) { return x.i; }), pos = 0, flipped = false;
+    var print = $('.fc-print', wrap);
+    if (print) print.innerHTML = items.map(function (x) { return '<li><strong>Q.</strong> ' + x.q + '<br><strong>A.</strong> ' + x.a + '</li>'; }).join('');
+    function render() {
+      var k = Object.keys(known).filter(function (key) { return known[key]; }).length;
+      knownEl.textContent = '아는 카드 ' + k + ' / ' + items.length;
+      st.fc = k; st.fcTotal = items.length; updateProgress();
+      if (!order.length) { stage.innerHTML = '<div class="fc-face" style="position:static;min-height:190px"><div class="txt">모든 카드를 알고 있어요.</div></div>'; count.textContent = '완료'; return; }
+      var it = items[order[pos]];
+      stage.innerHTML = '<button type="button" class="fc-card' + (flipped ? ' flipped' : '') + '" aria-label="카드 뒤집기">' +
+        '<div class="fc-face front"><div class="lbl">질문</div><div class="txt">' + it.q + '</div></div>' +
+        '<div class="fc-face back"><div class="lbl">정답</div><div class="txt">' + it.a + '</div></div></button>';
+      $('.fc-card', stage).addEventListener('click', flip);
+      count.textContent = (pos + 1) + ' / ' + order.length;
+    }
+    function flip() { flipped = !flipped; var c = $('.fc-card', stage); if (c) c.classList.toggle('flipped', flipped); }
+    function next(mark) { if (!order.length) return; known[order[pos]] = mark; save('fc-known', known); flipped = false; pos = (pos + 1) % order.length; render(); }
+    $('[data-fc-flip]', wrap).addEventListener('click', flip);
+    $('[data-fc-know]', wrap).addEventListener('click', function () { next(true); });
+    $('[data-fc-dunno]', wrap).addEventListener('click', function () { next(false); });
+    $('[data-fc-reset]', wrap).addEventListener('click', function () {
+      var unknown = items.filter(function (x) { return !known[x.i]; }).map(function (x) { return x.i; });
+      order = unknown.length ? unknown : items.map(function (x) { return x.i; });
+      if (!unknown.length) { known = {}; save('fc-known', known); }
+      pos = 0; flipped = false; render();
+    });
+    wrap.setAttribute('tabindex', '0');
+    wrap.addEventListener('keydown', function (e) {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      if (e.key === ' ') { e.preventDefault(); flip(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); next(true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); next(false); }
+    });
+    render();
+  });
+
+  /* 퀴즈 */
+  $$('[data-quiz]').forEach(function (form) {
+    var qs = $$('.q', form), scoreEl = $('[data-quiz-score]', form);
+    st.quizTotal = qs.length;
+    function grade(silent) {
+      var correct = 0;
+      qs.forEach(function (q) {
+        var ans = +q.dataset.answer, picked = $('input:checked', q);
+        q.classList.add('graded');
+        $$('.opt', q).forEach(function (o, i) { o.classList.toggle('correct', i === ans); o.classList.toggle('wrong', !!picked && +picked.value === i && i !== ans); });
+        $$('input', q).forEach(function (r) { r.disabled = true; });
+        if (picked && +picked.value === ans) correct++;
+      });
+      scoreEl.textContent = correct + ' / ' + qs.length + (correct === qs.length ? ' 완벽해요' : '');
+      scoreEl.classList.toggle('perfect', correct === qs.length);
+      st.quiz = correct; updateProgress();
+      if (!silent) save('quiz-picks', qs.map(function (q) { var p = $('input:checked', q); return p ? +p.value : null; }));
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var missing = qs.filter(function (q) { return !$('input:checked', q); });
+      if (missing.length) { missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); scoreEl.textContent = '아직 ' + missing.length + '문항 남았어요'; return; }
+      grade(false);
+    });
+    $('[data-quiz-reset]', form).addEventListener('click', function () {
+      qs.forEach(function (q) { q.classList.remove('graded'); $$('.opt', q).forEach(function (o) { o.classList.remove('correct', 'wrong'); }); $$('input', q).forEach(function (r) { r.disabled = false; r.checked = false; }); });
+      scoreEl.textContent = ''; scoreEl.classList.remove('perfect'); st.quiz = 0; save('quiz-picks', null); updateProgress();
+    });
+    var picks = load('quiz-picks', null);
+    if (picks && picks.length === qs.length) {
+      qs.forEach(function (q, i) { if (picks[i] !== null) { var r = $$('input', q)[picks[i]]; if (r) r.checked = true; } });
+      grade(true);
+    }
+  });
+
+  /* 내 말로 설명 */
+  $$('textarea[data-save]').forEach(function (ta) {
+    var key = ta.dataset.save, msg = $('[data-saved-msg]', ta.closest('.explain-box'));
+    ta.value = load(key, '');
+    var t;
+    ta.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { save(key, ta.value); if (msg) { msg.textContent = '자동 저장됨'; setTimeout(function () { msg.textContent = ''; }, 1500); } }, 400);
+    });
+  });
+  $$('[data-toggle-model]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = $('.model-answer', b.closest('.explain-box'));
+      var open = m.classList.toggle('open');
+      b.textContent = open ? '모범 답안 닫기' : '모범 답안 보기';
+    });
+  });
+
+  /* 한 장 정리: 키워드 가리기 */
+  /* 한 장 정리: 페이지에 .sheet가 여러 개여도(기말 장별 정리) 각자 가리기 버튼으로 동작 */
+  $$('.box.sheet').forEach(function (sheet) {
+    $$('[data-note]', sheet).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.note === 'hide') { sheet.classList.add('hide'); $$('.kw.open', sheet).forEach(function (k) { k.classList.remove('open'); }); }
+        else sheet.classList.remove('hide');
+      });
+    });
+    $$('.kw', sheet).forEach(function (k) {
+      k.setAttribute('tabindex', '0');
+      function t() { if (sheet.classList.contains('hide')) k.classList.toggle('open'); }
+      k.addEventListener('click', t);
+      k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+    });
+  });
+
+  /* 공책 정리 칸: 장면 질문(왼쪽) + "시험엔 이렇게"(오른쪽) + 그려 볼 그림 + 요약 */
+  var review = $('#review');
+  var scenes = $$('section.ch:not(.review)').filter(function (s) { return $('.key', s); });
+  if (review && scenes.length) {
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    var rows = scenes.map(function (s, i) {
+      var key = $('.key', s), h2 = $('.ch-head h2', s), sub = $('.ch-head .sub', s);
+      var txt = $$('p', key).map(function (p) { return '<p>' + p.innerHTML + '</p>'; }).join('');
+      var mn = $('.mn', key);
+      return '<div class="nb-row"><div class="nb-q"><span class="nb-n">' + (i + 1) + '</span><span>' + (h2 ? h2.innerHTML : '') + (sub ? '<small class="nb-sub">' + sub.innerHTML + '</small>' : '') + '</span></div>' +
+        '<div class="nb-a" tabindex="0"><div class="nb-txt">' + txt + (mn ? '<div class="nb-mn">' + mn.innerHTML + '</div>' : '') + '</div>' +
+        '<label class="nb-ok"><input type="checkbox" data-nb="' + i + '">공책에 적었어요</label></div></div>';
+    }).join('');
+    var figs = $$('section.ch:not(.review) .fig figcaption').map(function (c) {
+      var sec = c.closest('section'), n = sec ? $('.ch-num', sec) : null;
+      var svg = $('svg', c.closest('.fig')), what = svg && svg.getAttribute('aria-label');
+      return '<li>' + (n ? esc(n.textContent) + ' · ' : '') + (what ? esc(what) + '<br><small class="nb-sub">' + c.innerHTML + '</small>' : c.innerHTML) + '</li>';
+    });
+    var h1 = $('.hero h1');
+    var wrapEl = document.createElement('div');
+    wrapEl.className = 'nb-wrap';
+    wrapEl.innerHTML = '<h3 class="rv-h">공책 정리 칸 <small>왼쪽 질문 · 오른쪽 답 · 맨 아래 요약</small></h3>' +
+      '<p class="rv-d">공책에 세로줄을 하나 긋고 왼쪽 좁은 칸에 질문, 오른쪽 넓은 칸에 답을 옮겨 적어요. 그림은 보지 말고 직접 그려 보고, 맨 아래엔 내 말로 한두 줄 요약. 다음 날엔 "답 가리기"를 누르고 질문만 보며 소리 내어 답해 보세요.</p>' +
+      '<div class="box nb" id="nb"><div class="nb-head"><span>질문 (왼쪽 칸)</span><span>공책에 적을 답 (오른쪽 칸)</span></div>' + rows +
+      (figs.length ? '<div class="nb-draw"><b>직접 그려 볼 그림</b><ol>' + figs.join('') + '</ol></div>' : '') +
+      '<div class="nb-sum"><b>맨 아래 요약 칸</b><p>' + (h1 ? '"' + h1.innerHTML + '" — 이 질문에 내 말로 답해서 한두 줄로 적기' : '오늘 배운 것을 내 말로 한두 줄') + '</p></div>' +
+      '<div class="nb-foot"><div class="btns"><button class="btn" type="button" data-nb-hide>답 가리기</button><button class="btn" type="button" data-nb-show>모두 보기</button><button class="btn" type="button" data-nb-print>공책 칸만 인쇄</button></div><span class="nb-count"></span></div></div>';
+    var head = $('.ch-head', review);
+    review.insertBefore(wrapEl, head ? head.nextSibling : review.firstChild);
+    var nb = $('#nb'), nbState = load('notebook', {});
+    function nbCount() {
+      var boxes = $$('[data-nb]', nb), n = boxes.filter(function (b) { return b.checked; }).length;
+      $('.nb-count', nb).textContent = '공책에 적은 것 ' + n + ' / ' + boxes.length;
+    }
+    $$('[data-nb]', nb).forEach(function (b) {
+      b.checked = !!nbState[b.dataset.nb];
+      b.closest('.nb-row').classList.toggle('done', b.checked);
+      b.addEventListener('change', function () { nbState[b.dataset.nb] = b.checked; save('notebook', nbState); b.closest('.nb-row').classList.toggle('done', b.checked); nbCount(); });
+    });
+    $$('.nb-a', nb).forEach(function (a) {
+      function t(e) { if (e.target.closest('.nb-ok')) return; if (nb.classList.contains('hide')) a.classList.toggle('open'); }
+      a.addEventListener('click', t);
+      a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(e); } });
+    });
+    $('[data-nb-hide]', nb).addEventListener('click', function () { nb.classList.add('hide'); $$('.nb-a.open', nb).forEach(function (a) { a.classList.remove('open'); }); });
+    $('[data-nb-show]', nb).addEventListener('click', function () { nb.classList.remove('hide'); });
+    $('[data-nb-print]', nb).addEventListener('click', function () {
+      body.classList.add('print-nb');
+      window.print();
+      setTimeout(function () { body.classList.remove('print-nb'); }, 500);
+    });
+    nbCount();
+  }
+
+  /* 틀린 문제 체크: 답 칸(.cloze)이 바로 붙은 문제마다 "틀림" 버튼 → 틀린 것만 모아 보기 */
+  if ((body.dataset.week || '').indexOf('연습문제') === 0) {
+    var wrong = load('wrong', {});
+    var items = $$('.cloze-box li').filter(function (li) {
+      return Array.prototype.some.call(li.children, function (c) { return c.classList.contains('cloze'); });
+    });
+    if (items.length) {
+      var seq = {};
+      items.forEach(function (li) {
+        var sec = li.closest('section'), sid = (sec && sec.id) || 'p';
+        seq[sid] = (seq[sid] || 0) + 1;
+        li.dataset.wr = sid + '-' + seq[sid];
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'wr-btn';
+        var ans = Array.prototype.filter.call(li.children, function (c) { return c.classList.contains('cloze'); })[0];
+        li.insertBefore(b, ans.nextSibling);
+        li._wrb = b;
+        b.addEventListener('click', function () {
+          if (wrong[li.dataset.wr]) delete wrong[li.dataset.wr]; else wrong[li.dataset.wr] = 1;
+          save('wrong', wrong); wrPaint();
+        });
+      });
+      var bar = document.createElement('div');
+      bar.className = 'wr-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '틀린 문제');
+      bar.innerHTML = '<span>틀린 문제 <b class="wr-n">0</b>개</span>' +
+        '<button type="button" class="btn pri wr-only">틀린 것만 보기</button>' +
+        '<button type="button" class="btn wr-clear">표시 지우기</button>';
+      body.appendChild(bar); body.classList.add('wr-on');
+      var onlyBtn = $('.wr-only', bar), clearBtn = $('.wr-clear', bar);
+      onlyBtn.addEventListener('click', function () {
+        var on = !body.classList.contains('wr-only');
+        body.classList.toggle('wr-only', on);
+        if (on) $$('li.wrong .cloze').forEach(function (c) { c.classList.remove('open'); });
+        wrPaint(); window.scrollTo(0, 0);
+      });
+      clearBtn.addEventListener('click', function () {
+        if (!confirm('틀림 표시를 모두 지울까요?')) return;
+        wrong = {}; save('wrong', wrong); body.classList.remove('wr-only'); wrPaint();
+      });
+      function wrPaint() {
+        var n = 0;
+        $$('.wr-has').forEach(function (el) { el.classList.remove('wr-has'); });
+        items.forEach(function (li) {
+          var on = !!wrong[li.dataset.wr], b = li._wrb;
+          li.classList.toggle('wrong', on);
+          b.textContent = on ? '틀림 ✓' : '틀림';
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (!on) return;
+          n++;
+          for (var p = li.parentElement; p && p !== body; p = p.parentElement) {
+            if (p.tagName === 'LI' || p.tagName === 'SECTION') p.classList.add('wr-has');
+          }
+        });
+        if (!n) body.classList.remove('wr-only');
+        $('.wr-n', bar).textContent = n;
+        onlyBtn.disabled = !n && !body.classList.contains('wr-only');
+        onlyBtn.textContent = body.classList.contains('wr-only') ? '전체 보기' : '틀린 것만 보기';
+        clearBtn.disabled = !n;
+      }
+      wrPaint();
+    }
+  }
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>

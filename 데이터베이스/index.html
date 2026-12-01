@@ -74,13 +74,33 @@ footer { margin-top: 32px; color: var(--muted); font-size: .82rem; }
   <div class="info">
     <h2>수업 정보</h2>
     <ul>
-      <li><strong>교재</strong> CH01~CH06 (수업pdf/) · 실습 파일 실습/ch5_univDB_table_gen.sql · MySQL 워크벤치</li>
+      <li><strong>교재</strong> CH01~CH12 (수업pdf/) · 실습 파일 실습/ch5_univDB_table_gen.sql · MySQL 워크벤치</li>
       <li><strong>수업</strong> 화·목 · 강의 녹음은 수업txt/데이터베이스 MMDD.txt</li>
-      <li><strong>시험 대비</strong> 메모/시험출제가능성문제.txt: "구조를 그려라" 유형 잘 나옴, TCL은 안 나옴, <b>MySQL 문장 해석</b>(예: select 이름, 주소 from 학생; 의 결과를 말하시오) · 키 포함 관계, 무결성 4가지, 질의 트리 효율 비교</li>
-      <li><strong>진도</strong> 10/15 CH06 SQL 활용 앞부분(CREATE TABLE 제약조건 · ALTER · DROP · CREATE USER · GRANT · REVOKE · 뷰 개념)까지 = 중간고사 범위 마지막 수업</li>
-      <li><strong>다음</strong> CH06 뷰 만들기(CREATE VIEW) 실습 · 인덱스</li>
+      <li><strong>기말 범위</strong> 11/24 공지: <b>CH07~CH12</b>(CH12는 나간 데까지) · CH11 데이터웨어하우스(보강 강의)는 제외 · 방식은 중간과 비슷, 문제풀이 암기 말고 이해형(11/3)</li>
+      <li><strong>시험 대비</strong> 메모/시험출제가능성문제.txt: "구조를 그려라" 유형 잘 나옴, <b>MySQL 문장 해석</b>(결과 말하기)</li>
+      <li><strong>진도</strong> 11/24 CH10 논리적 설계 · IE 표기법까지 · 다음은 CH12 빅데이터와 NoSQL</li>
     </ul>
   </div>
+
+  <div class="section-title">기말고사 대비 · 장별 외우기 정리 (CH07~CH10 · 검토용)</div>
+  <ul class="weeks">
+    <li><a class="week" href="기말/7장_외우기.html" data-week="7장-외우기">
+      <div class="n">CH07 SQL 응용 · 10/29 + 11/3 + 11/5 · 검토용</div><h2>CH07 SQL 응용, 한 장에 외우고 풀자</h2><p>내장 함수 · 저장 프로시저 · 트리거 · 사용자 정의 함수(트리거 · 함수는 녹음 없음, 교재 기준) / 트랜잭션 · ACID · 세 종류 / 로그 · 체크포인트 · REDO · UNDO / 로크 · 2단계 로킹 · 고립 수준</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+    <li><a class="week" href="기말/8장_외우기.html" data-week="8장-외우기">
+      <div class="n">CH08 정규화 · 11/5 끝 + 11/12 + 11/17 · 검토용</div><h2>CH08 정규화, 한 장에 외우고 풀자</h2><p>이상현상 3가지 · 함수 종속 다이어그램 · 완전 · 부분 · 이행 종속 · 1 · 2 · 3정규형 · BCNF · 무손실 분해 · 반정규화</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+    <li><a class="week" href="기말/9장_외우기.html" data-week="9장-외우기">
+      <div class="n">CH09 E-R 모델 · 11/17 · 검토용</div><h2>CH09 E-R 모델, 한 장에 외우고 풀자</h2><p>E-R 기호 · 속성 4쌍 · 1:1 · 1:N · M:N · 참여 · 관계 차수 · 약 개체 · 일반화 · 수강신청 E-R 읽기</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+    <li><a class="week" href="기말/10장_외우기.html" data-week="10장-외우기">
+      <div class="n">CH10 데이터베이스 설계 · 11/19 + 11/24 · 검토용</div><h2>CH10 데이터베이스 설계, 한 장에 외우고 풀자</h2><p>설계 5단계 · 요구사항 명세 · 개체 · 관계 · 속성 고르기 · 1:n · 1:1 · m:n 변환 · 병원 DB 11개 테이블 · IE 표기법</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+  </ul>
 
   <div class="section-title">중간고사 대비</div>
   <ul class="weeks">
@@ -158,6 +178,58 @@ footer { margin-top: 32px; color: var(--muted); font-size: .82rem; }
     </a></li>
     <li><a class="week" href="1015/1015_학습자료.html" data-week="1015">
       <div class="n">10월 15일 (목) · 7주차 ②</div><h2>이 INSERT 문은 성공할까, 에러가 날까?</h2><p>CREATE TABLE 제약조건(NOT NULL · DEFAULT · PK · UNIQUE · FK), NULL vs DEFAULT, INSERT 에러 판별 10개, ALTER · DROP 순서, CREATE USER · GRANT · REVOKE · WITH GRANT OPTION, 뷰 개념</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+  </ul>
+
+  <div class="section-title">9주차 · CH06 뷰 · 인덱스 · CH07 SQL 응용</div>
+  <ul class="weeks">
+    <li><a class="week" href="1027/1027_학습자료.html" data-week="1027">
+      <div class="n">10월 27일 (화) · 9주차 ①</div><h2>데이터가 하나도 없는 뷰는 어디서 값을 가져올까?</h2><p>뷰 = 가상 테이블, 뷰의 장점, CREATE VIEW · 뷰 위의 뷰 · 변경 제한 · DROP VIEW, 인덱스 · B-트리 · CREATE INDEX, 인덱스 장단점 (기말 범위 밖)</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+    <li><a class="week" href="1029/1029_학습자료.html" data-week="1029">
+      <div class="n">10월 29일 (목) · 9주차 ②</div><h2>자주 쓰는 SQL, DB 안에 저장해 두고 이름만 불러 쓸 수 없을까?</h2><p>내장 함수(ROUND · CONCAT · SUBSTRING · LAST_DAY · DATEDIFF), 저장 프로시저 · DELIMITER · IN/OUT · CALL, 커서, 프로시저 · 트리거 · 사용자 정의 함수 비교</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+  </ul>
+
+  <div class="section-title">10주차 · CH07 트랜잭션 · 회복 · 로크</div>
+  <ul class="weeks">
+    <li><a class="week" href="1103/1103_학습자료.html" data-week="1103">
+      <div class="n">11월 3일 (화) · 10주차 ①</div><h2>계좌이체 도중에 서버가 꺼지면 내 돈은 어떻게 될까?</h2><p>트랜잭션 · 커밋 · 롤백, ACID, 동시성 제어 · 회복 모듈, 명시적 · 자동완료 · 수동완료 트랜잭션, 로그, 체크포인트</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+    <li><a class="week" href="1105/1105_학습자료.html" data-week="1105">
+      <div class="n">11월 5일 (목) · 10주차 ②</div><h2>장애가 나면 어떤 트랜잭션은 다시 하고, 어떤 건 취소할까?</h2><p>로그 기반 회복(REDO · UNDO), 공유 · 독점 로크, 로크 단위 · 2단계 로킹, 고립 수준 · 오손 · 반복 불가능 · 유령 데이터 읽기, 정규화 도입(이상현상)</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+  </ul>
+
+  <div class="section-title">11주차 · CH08 정규화</div>
+  <ul class="weeks">
+    <li><a class="week" href="1112/1112_학습자료.html" data-week="1112">
+      <div class="n">11월 12일 (목) · 11주차 ②</div><h2>학번만 알면 나머지가 다 정해진다고?</h2><p>함수 종속(결정자 · 종속자), 완전 · 부분 함수 종속, 제1 · 제2 · 제3정규형, 무손실 분해, 이행적 함수 종속</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+  </ul>
+
+  <div class="section-title">12주차 · CH08 마무리 · CH09 E-R 모델 · CH10 설계</div>
+  <ul class="weeks">
+    <li><a class="week" href="1117/1117_학습자료.html" data-week="1117">
+      <div class="n">11월 17일 (화) · 12주차 ①</div><h2>배우와 영화는 왜 M:N 관계일까?</h2><p>보이스코드 정규형, 반정규화, E-R 모델(개체 · 속성 · 관계), 속성 종류, 1:1 · 1:N · M:N, 참여 · 약개체 · 일반화</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+    <li><a class="week" href="1119/1119_학습자료.html" data-week="1119">
+      <div class="n">11월 19일 (목) · 12주차 ②</div><h2>병원 DB를 만들려면 무엇부터 해야 할까?</h2><p>데이터 모델링, 설계 5단계와 결과물, 요구사항 명세서, 개체 · 관계 · 속성 고르기, 병원 E-R 다이어그램</p>
+      <div class="bar"><span></span></div><div class="pct">0%</div>
+    </a></li>
+  </ul>
+
+  <div class="section-title">13주차 · CH10 데이터베이스 설계</div>
+  <ul class="weeks">
+    <li><a class="week" href="1124/1124_학습자료.html" data-week="1124">
+      <div class="n">11월 24일 (화) · 13주차 ①</div><h2>E-R 다이어그램의 마름모는 테이블에서 어디로 갈까?</h2><p>개체 변환, 1:n · 1:1 · m:n 관계 변환(외래키 · 관계 릴레이션), 병원 DB 논리 스키마, IE 표기법(식별/비식별 · 새발 기호), 기말 범위 공지</p>
       <div class="bar"><span></span></div><div class="pct">0%</div>
     </a></li>
   </ul>

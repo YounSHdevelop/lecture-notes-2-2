@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터베이스 CH08 정규화 · 외우기 정리 (검토용)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* study-html v3 · 교수님 설명을 다시 듣는 페이지 — 모든 수업 파일이 이 블록을 바이트 동일하게 공유한다 */
+:root{
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,"D2Coding",monospace;
+  --bg:#F5F7F6; --surface:#FFFFFF; --ink:#1A2523; --ink-2:#4A5754; --ink-3:#6E7B78; --line:#E3E8E6;
+  --teal:#0F766E; --teal-soft:#E6F4F1; --teal-ink:#0B5C55;
+  --exam:#B45309; --exam-soft:#FFF4DC; --exam-line:#F5C772;
+  --mark:#FDE68A; --mark-ink:#3B2F05;
+  --ok:#15803D; --ok-soft:#E8F6EC; --no:#B91C1C; --no-soft:#FDECEC;
+  --code-bg:#1E2A28; --code-ink:#E6EEEC; --code-hl:#FDE68A; --code-dim:#8FA39F;
+  --r:14px;
+}
+:root[data-theme="dark"]{
+  --bg:#111716; --surface:#18201F; --ink:#E8EEEC; --ink-2:#B4C0BD; --ink-3:#8D9A97; --line:#2A3533;
+  --teal:#2DD4BF; --teal-soft:#14302C; --teal-ink:#5EEAD4;
+  --exam:#FBBF24; --exam-soft:#2E2512; --exam-line:#6B5220;
+  --mark:#6B5A1E; --mark-ink:#FDE68A;
+  --ok:#4ADE80; --ok-soft:#14291B; --no:#F87171; --no-soft:#2E1616;
+  --code-bg:#0B1110;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:.9em;background:var(--teal-soft);color:var(--teal-ink);border-radius:5px;padding:1px 5px}
+a{color:var(--teal)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon[hidden]{display:none}
+button{font-family:inherit}
+
+/* 상단 바 */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:52px;font-size:14px}
+.topbar .home{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden;min-width:40px}
+.topbar .bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.topbar .pct{color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.tbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:8px;height:34px;width:34px;cursor:pointer;display:grid;place-items:center;flex:none}
+.tbtn:hover{color:var(--ink);border-color:var(--ink-3)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* 히어로 */
+.hero{padding:40px 0 8px}
+.eyebrow{font-size:14px;color:var(--teal);font-weight:600}
+.hero h1{font-size:clamp(26px,5vw,32px);line-height:1.3;margin:6px 0 12px;letter-spacing:-.02em}
+.hero .lead{font-size:18px;color:var(--ink-2);margin:0 0 24px}
+.goal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.goal h2{margin:0 0 8px;font-size:15px;color:var(--ink-3);font-weight:600}
+.goal ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.goal li{counter-increment:g;display:flex;gap:12px;padding:5px 0;font-weight:500}
+.goal li::before{content:counter(g);flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal-soft);color:var(--teal-ink);font-size:14px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.goal .time{margin-top:10px;font-size:14px;color:var(--ink-3)}
+.exam{background:var(--exam-soft);border:2px solid var(--exam-line);border-radius:var(--r);padding:14px 20px;margin-top:14px}
+.exam h2{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;font-weight:800;color:var(--exam);letter-spacing:.04em}
+.exam ul{margin:0;padding-left:18px;font-size:16px}
+.exam li{margin:2px 0}
+
+/* 오늘의 흐름 = 목차 */
+.flow{display:flex;gap:8px;margin:24px 0 8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.flow a{flex:1 0 118px;text-decoration:none;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;transition:border-color .15s,background .15s}
+.flow a b{display:block;color:var(--teal);font-size:12px}
+.flow a:hover{border-color:var(--teal)}
+.flow a.done{border-color:var(--teal);background:var(--teal-soft)}
+.flow a.done b::after{content:" ✓"}
+.flow a.active{box-shadow:inset 0 -3px 0 var(--teal)}
+
+/* 장면 */
+.ch{padding:48px 0 8px}
+.ch-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.ch-num{flex:none;font-size:14px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:10px;padding:6px 10px;margin-top:4px;white-space:nowrap}
+.ch-head h2{margin:0;font-size:clamp(21px,4vw,26px);line-height:1.35;letter-spacing:-.02em}
+.ch-head .sub{color:var(--ink-3);font-size:15px;margin-top:4px}
+.ch h3{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}
+.ch p{margin:0 0 16px}
+.ch ul.plain,.ch ol.plain{margin:0 0 16px;padding-left:22px}
+.ch ul.plain li,.ch ol.plain li{margin:4px 0}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 2px;font-weight:600}
+
+.hook{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 20px}
+.hook .q{font-size:19px;font-weight:700;margin:0 0 4px;line-height:1.5}
+.hook .h{color:var(--ink-3);font-size:15px;margin:0}
+
+.prof{display:flex;gap:12px;margin:20px 0}
+.prof .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+:root[data-theme="dark"] .prof .av{color:#062b27}
+.prof .bubble{background:var(--teal-soft);border-radius:4px 14px 14px 14px;padding:12px 16px;font-size:16px;color:var(--teal-ink);flex:1}
+.prof .bubble small{display:block;color:var(--ink-3);font-size:12px;margin-top:4px}
+
+.analogy{border-left:4px solid var(--teal);padding:4px 0 4px 16px;margin:20px 0;color:var(--ink-2)}
+.analogy b{color:var(--ink)}
+
+.code{background:var(--code-bg);color:var(--code-ink);border-radius:var(--r);padding:16px 18px;font-size:14.5px;line-height:1.7;overflow-x:auto;margin:16px 0 8px;white-space:pre}
+.code .c{color:var(--code-dim)}
+.code .hl{background:color-mix(in srgb,var(--code-hl) 22%,transparent);color:var(--code-hl);border-radius:4px;padding:0 3px}
+.code .file{display:block;color:var(--code-dim);font-size:12px;margin-bottom:6px;letter-spacing:.03em}
+.anno{list-style:none;margin:0 0 20px;padding:0}
+.anno li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.anno li:last-child{border:0}
+.anno .k{flex:none;font-family:var(--mono);font-size:14px;background:var(--mark);color:var(--mark-ink);border-radius:5px;padding:1px 7px;height:fit-content;margin-top:3px;max-width:45%;overflow-wrap:anywhere}
+
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:20px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig svg text{font-family:var(--font)}
+.fig figcaption{font-size:14px;color:var(--ink-3);text-align:center;margin-top:8px}
+
+.table-wrap{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-wrap table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+.table-wrap th,.table-wrap td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.table-wrap th{background:var(--teal-soft);color:var(--teal-ink);font-weight:700;white-space:nowrap}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap td.hl,.table-wrap th.hl{background:color-mix(in srgb,var(--mark) 45%,transparent)}
+.table-wrap caption{caption-side:bottom;font-size:13px;color:var(--ink-3);padding:8px;text-align:left}
+
+.key{background:var(--exam-soft);border:2px solid var(--exam-line);border-radius:var(--r);padding:16px 20px;margin:24px 0}
+.key .lbl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--exam);letter-spacing:.04em}
+.key .lbl svg,.exam h2 svg{width:16px;height:16px;fill:currentColor}
+.key p{margin:6px 0 0;font-size:18px;font-weight:700;line-height:1.55}
+.key .mn{margin-top:8px;font-size:15px;color:var(--ink-2);font-weight:500}
+.key .mn b{color:var(--exam)}
+
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 24px}
+.vs>div{border-radius:12px;padding:12px 14px;font-size:15px}
+.vs .x{background:var(--no-soft)} .vs .o{background:var(--ok-soft)}
+.vs>div>b:first-child{display:block;font-size:13px}
+.vs .x>b:first-child{color:var(--no)} .vs .o>b:first-child{color:var(--ok)}
+@media(max-width:560px){.vs{grid-template-columns:1fr}}
+
+.check{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:24px 0}
+.check .lbl{font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.04em}
+.check .q{font-weight:700;margin:4px 0 12px}
+.check .opts{display:grid;gap:8px}
+.check .o{text-align:left;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.5;transition:border-color .15s,background .15s}
+.check .o:hover{border-color:var(--teal)}
+.check .o.right{border-color:var(--ok);background:var(--ok-soft)}
+.check .o.wrong{border-color:var(--no);background:var(--no-soft)}
+.check .fb{display:none;margin-top:12px;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
+.check .fb b{color:var(--ink)}
+.check.answered .fb{display:block}
+.check.answered .o{cursor:default}
+
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 0;padding:12px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);font-size:15px}
+.next label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;min-height:32px}
+.next input{width:20px;height:20px;accent-color:var(--teal);cursor:pointer}
+.next a{color:var(--teal);text-decoration:none;font-weight:600}
+
+/* 시험 직전 복습 */
+.review{border-top:2px solid var(--line);margin-top:48px}
+.rv-h{display:flex;align-items:baseline;gap:8px;font-size:19px;margin:36px 0 6px}
+.rv-h small{font-size:14px;color:var(--ink-3);font-weight:500}
+.rv-d{color:var(--ink-3);font-size:15px;margin:0 0 12px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme="dark"] .btn.pri{color:#062b27}
+
+/* 공책 정리 칸 (코넬식, 스크립트가 장면의 "시험엔 이렇게"로 채움) */
+.nb{padding:0;overflow:hidden}
+.nb-head,.nb-row{display:grid;grid-template-columns:34% 1fr}
+.nb-head{background:var(--teal-soft);color:var(--teal-ink);font-weight:700;font-size:14px}
+.nb-head span{padding:10px 16px}
+.nb-head span+span{border-left:2px solid var(--teal)}
+.nb-row{border-top:1px solid var(--line)}
+.nb-q{padding:14px 16px;font-weight:700;font-size:15px;line-height:1.55;display:flex;gap:8px}
+.nb-n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;margin-top:1px}
+:root[data-theme="dark"] .nb-n{color:#062b27}
+.nb-a{position:relative;padding:14px 16px 40px;border-left:2px solid var(--teal);font-size:15.5px;line-height:1.75}
+.nb-a p{margin:0}
+.nb-sub{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--ink-3)}
+.nb-draw li{margin:4px 0}
+.nb-mn{margin-top:6px;font-size:13.5px;font-weight:700;color:var(--exam)}
+.nb-ok{position:absolute;right:12px;bottom:8px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);cursor:pointer}
+.nb-ok input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer}
+.nb-row.done .nb-q{color:var(--ink-3)}
+.nb.hide .nb-a:not(.open){background:var(--bg);cursor:pointer}
+.nb.hide .nb-a:not(.open) .nb-txt,.nb.hide .nb-a:not(.open) .nb-txt *{color:transparent!important;background:none!important;user-select:none}
+.nb.hide .nb-a:not(.open)::before{content:"눌러서 답 확인";position:absolute;left:16px;top:14px;font-size:13px;color:var(--ink-3)}
+.nb-draw,.nb-sum{border-top:1px solid var(--line);padding:14px 16px;font-size:15px}
+.nb-draw ol{margin:6px 0 0;padding-left:20px}
+.nb-sum p{margin:6px 0 0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:10px;color:var(--ink-2)}
+.nb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 16px 16px}
+.nb-foot .btns{margin-top:14px}
+.nb-count{margin-top:14px;font-size:14px;color:var(--teal-ink);font-weight:700}
+@media(max-width:640px){
+  .nb-head{display:none}
+  .nb-row{grid-template-columns:1fr}
+  .nb-a{border-left:0;border-top:1px dashed var(--line)}
+}
+
+.sheet .grp{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sheet .grp:last-of-type{border-bottom:0}
+.sheet h4{margin:0 0 6px;font-size:16px}
+.sheet ul{margin:0;padding-left:20px;font-size:15.5px}
+.sheet li{margin:3px 0}
+.sheet .kw{font-weight:700;background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 2px;border-radius:2px;transition:color .15s}
+.sheet .mn{display:inline-block;font-size:13px;font-weight:700;color:var(--exam);background:var(--exam-soft);border-radius:6px;padding:0 7px;margin-left:4px}
+.sheet .ex-t{color:var(--exam);font-weight:800;font-size:14px}
+.sheet .legend{font-size:13px;color:var(--ink-3);margin:0 0 6px}
+.sheet.hide .kw{color:transparent;background:var(--mark);cursor:pointer;user-select:none}
+.sheet.hide .kw.open{color:var(--mark-ink)}
+
+.cloze-box p{margin:0;line-height:2.1}
+.cloze{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--teal);color:transparent;background:var(--teal-soft);border-radius:4px 4px 0 0;padding:0 6px;cursor:pointer;line-height:1.5;transition:color .15s}
+.cloze.open{color:var(--teal-ink);font-weight:700}
+.cloze{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+
+.fc-top{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-3);margin-bottom:10px}
+.fc-stage{perspective:1200px}
+.fc-card{all:unset;display:block;width:100%;min-height:190px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .35s}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-card:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:var(--r)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;justify-content:center;border:1.5px solid var(--line);background:var(--bg)}
+.fc-face.back{transform:rotateY(180deg);background:var(--teal-soft);border-color:var(--teal)}
+.fc-face .lbl{font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.06em;margin-bottom:6px}
+.fc-face .txt{font-size:17px;font-weight:600;line-height:1.6}
+.fc-items,.fc-print{display:none}
+.fc-keys{font-size:13px;color:var(--ink-3);margin-top:8px}
+
+.quiz .q{padding:16px 0;border-bottom:1px solid var(--line)}
+.quiz .q:first-child{padding-top:0}
+.quiz .qt{font-weight:700;margin:0 0 10px}
+.quiz .qt b{color:var(--teal);margin-right:4px}
+.quiz .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:16px;line-height:1.5}
+.quiz .opt:hover{border-color:var(--teal)}
+.quiz .opt input{margin-top:5px;accent-color:var(--teal);flex:none}
+.quiz .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.quiz .opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.quiz .explain{display:none;margin-top:10px;font-size:15px;color:var(--ink-2);background:var(--bg);border-radius:10px;padding:10px 14px}
+.quiz .q.graded .explain{display:block}
+.quiz-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.quiz-foot [data-quiz-score]{font-weight:800;color:var(--teal)}
+.quiz-foot [data-quiz-score].perfect{color:var(--ok)}
+
+.explain-box .eq{font-weight:700;margin:0 0 10px}
+.explain-box textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.explain-box .eb-foot{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink-3)}
+.model-answer{display:none;margin-top:12px;background:var(--teal-soft);color:var(--ink);border-radius:10px;padding:12px 16px;font-size:15.5px}
+.model-answer.open{display:block}
+
+details.ref{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 20px;margin-top:36px}
+details.ref summary{cursor:pointer;padding:16px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref summary::after{content:"펼치기";font-size:13px;color:var(--ink-3);font-weight:500}
+details.ref[open] summary::after{content:"접기"}
+details.ref summary small{font-weight:500;color:var(--ink-3);font-size:14px}
+details.ref .ref-body{padding-bottom:16px;font-size:16px}
+details.ref h4{margin:16px 0 6px;font-size:16px}
+details.ref p{margin:0 0 10px}
+
+footer{color:var(--ink-3);font-size:13px;padding:48px 0 64px;text-align:center}
+
+@media(max-width:560px){
+  body{font-size:16.5px}
+  .hero{padding-top:28px}
+  .ch{padding-top:40px}
+  .ch-head{flex-direction:column;gap:8px}
+  .ch-num{margin-top:0}
+  .goal,.hook,.check,.key,.box{padding-left:16px;padding-right:16px}
+}
+/* 틀린 문제 체크 (연습문제 페이지만, data-week가 "연습문제"로 시작) */
+.wr-btn{margin-left:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-3);border-radius:8px;padding:0 9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:30px;vertical-align:middle;white-space:nowrap}
+.wr-btn:hover{border-color:var(--no);color:var(--no)}
+li.wrong{background:var(--no-soft);box-shadow:inset 3px 0 0 var(--no);border-radius:6px;padding-left:8px}
+li.wrong>.wr-btn{border-color:var(--no);background:var(--no);color:#fff}
+:root[data-theme="dark"] li.wrong>.wr-btn{color:#2e1616}
+body.wr-on{padding-bottom:84px}
+.wr-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 32px);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.wr-bar b{color:var(--no);font-variant-numeric:tabular-nums}
+.wr-bar .btn{min-height:36px;padding:5px 12px;font-size:14px}
+.wr-bar .btn[disabled]{opacity:.45;cursor:not-allowed}
+body.wr-only .cloze-box li:not(.wrong):not(.wr-has),body.wr-only main>section.ch:not(.wr-has),body.wr-only .flow{display:none}
+body.wr-only .cloze-box>p.rv-d{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  :root[data-theme="dark"]{--bg:#F5F7F6;--surface:#FFFFFF;--ink:#1A2523;--ink-2:#4A5754;--ink-3:#6E7B78;--line:#E3E8E6;--teal:#0F766E;--teal-soft:#E6F4F1;--teal-ink:#0B5C55;--exam:#B45309;--exam-soft:#FFF4DC;--exam-line:#F5C772;--mark:#FDE68A;--mark-ink:#3B2F05;--ok:#15803D;--ok-soft:#E8F6EC;--no:#B91C1C;--no-soft:#FDECEC;--code-bg:#1E2A28}
+  .wr-btn,.wr-bar{display:none!important}
+  .topbar,.flow,.next,.btns,.btn,.quiz-foot,.fc-stage,.fc-top,.fc-keys,.eb-foot,textarea{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .fc-print{display:block}
+  .check .fb,.quiz .explain,.model-answer{display:block}
+  .cloze{color:inherit}
+  .ch{break-inside:auto;padding-top:20px}
+  .key,.check,.fig,.table-wrap{break-inside:avoid}
+  .nb-ok,.nb-count,.nb-foot{display:none!important}
+  .nb .nb-a .nb-txt,.nb .nb-a .nb-txt *{color:inherit!important}
+  .nb .nb-a::before{content:none!important}
+  .nb-row{break-inside:avoid}
+  body.print-nb main>:not(#review),body.print-nb #review>:not(.nb-wrap),body.print-nb footer{display:none!important}
+  body.print-nb .review{border-top:0;margin-top:0}
+}
+</style>
+</head>
+<body data-course="데이터베이스" data-week="8장-외우기">
+<header class="topbar"><div class="wrap">
+  <a class="home" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>데이터베이스</a>
+  <span class="bar" aria-hidden="true"><i id="pbar"></i></span><span class="pct" id="ppct">0%</span>
+  <button class="tbtn" id="btn-print" type="button" aria-label="인쇄"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg></button>
+  <button class="tbtn" id="btn-theme" type="button" aria-label="다크 모드 전환"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">기말 대비 · CH08 정규화 (11/5 끝 + 11/12 + 11/17) · 외우기 정리 · 검토용</div>
+    <h1>CH08 정규화, 한 장에 외우고 풀자</h1>
+    <p class="lead">괜찮으면 <a href="기말고사_대비.html">기말고사 대비</a> 페이지에 합쳐요. 위쪽 "외울 단어"는 <b>키워드 가리기</b>로 가린 채 떠올리고, "이해할 것"은 순서대로 따라 풀어 보세요.</p>
+    <div class="goal">
+      <h2>이 페이지를 다 보면 할 수 있는 것</h2>
+      <ol><li>8장 · 표를 보고 삽입 · 갱신 · 삭제 이상을 예로 들고, 함수 종속 다이어그램으로 결정자 · 종속자와 완전 · 부분 · 이행 종속을 읽는다</li><li>8장 · 표가 몇 정규형인지 판단하고, 문제 되는 종속을 떼어 2NF · 3NF · BCNF로 무손실 분해한 결과 표를 쓴다</li></ol>
+      <div class="time">장마다 · 외울 단어(키워드 가리기) → 이해할 것 → 답안 문장 → 마지막 5분 공책 쓰기</div>
+    </div>
+    <div class="exam">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>교수님이 시험 얘기한 것</h2>
+      <ul>
+        <li><b>기말 범위</b> — CH07~CH12, CH12는 나간 데까지 · CH11 데이터웨어하우스(보강 강의)는 제외 · 방식은 중간과 비슷 (11/24 공지)</li>
+        <li><b>CH08 정규화</b> — <b>이상 현상 3가지</b>(삽입 · 갱신 · 삭제) — "insert, update, delete, 이 세 가지가 굉장히 중요합니다" · 면접에서도 "정규화가 뭐냐"가 많이 나온다 (11/5 1:01:20~1:01:31, 1:08:24, 2~3쪽)</li><li><b>CH08 정규화</b> — <b>함수 종속 다이어그램</b> — "이런 형태가 계속 나와요", 그림을 보면 결정자 · 종속자를 바로 읽을 줄 알아야 (11/12 23:22~23:48, 8 · 10쪽)</li><li><b>CH08 정규화</b> — <b>무손실 분해</b> — "제일 중요한 거는 쪼개더라도 이 키들을 하나씩은 다 가지고 있어야" · 결정자를 양쪽 표에 남겨라 (11/12 51:49, 57:44, 15쪽)</li><li><b>CH08 정규화</b> — 정규형 비중 — "제3정규형까지만 이해하고 있으시면 편합니다" · BCNF는 3NF보다 강한 것 · 4NF · 5NF는 "여기 밑에는 의미가 없다" (11/12 40:35~41:19, 11/17 13:25)</li><li><b>CH08 정규화</b> — <b>반정규화</b> — 설계 가장 마지막 단계에서 아주 신중하게 (11/17 16:48, 24쪽)</li>
+      </ul>
+    </div>
+    <nav class="flow" aria-label="장 목록"><a href="#c8-words"><b>CH08</b>정규화</a></nav>
+  </div>
+<!-- 8장 외울 단어 -->
+  <section class="ch" id="c8-words">
+    <div class="ch-head"><span class="ch-num">8장</span>
+      <div><h2>CH08 정규화 · 외울 단어</h2><div class="sub">11/5 끝 + 11/12 + 11/17 앞 · 키워드 가리기 → 노란 칸을 하나씩 눌러 확인</div></div></div>
+    <nav class="flow" aria-label="8장 순서">
+      <a href="#c8-u1"><b>1</b>이상 현상</a>
+      <a href="#c8-u2"><b>2</b>함수 종속</a>
+      <a href="#c8-u3"><b>3</b>완전 · 부분</a>
+      <a href="#c8-u4"><b>4</b>1NF → 2NF</a>
+      <a href="#c8-u5"><b>5</b>2NF → 3NF</a>
+      <a href="#c8-u6"><b>6</b>3NF → BCNF</a>
+      <a href="#c8-u7"><b>7</b>몇 정규형?</a>
+      <a href="#c8-u8"><b>8</b>반정규화</a>
+      <a href="#c8-ans"><b>답</b>답안 문장</a>
+    </nav>
+    <div class="box sheet" id="sheet-8">
+      <p class="legend">한 줄에 "단어 : 뜻" 하나 · 굵은 글씨 = 단어 · 노란 칸 = 꼭 외울 것 · ★ 출제</p>
+      <div class="grp"><h4>① 이상 현상 (11/5, 2~4쪽) <span class="ex-t">★ 세 가지가 굉장히 중요</span></h4><ul>
+        <li><b>스키마</b> : 데이터베이스에 어떤 표를 어떤 속성으로 만들지 정해 둔 구조</li>
+        <li><b>데이터베이스 설계</b> : 많은 데이터를 어떤 표로 나눠 담을지, 즉 스키마를 정하는 일</li>
+        <li><b>이상 현상</b> (anomaly) : 스키마를 잘못 짜서 데이터를 바꿀 때 생기는 <span class="kw">원하지 않는 문제</span></li>
+        <li><b>생기는 때</b> : <span class="kw">INSERT · UPDATE · DELETE</span>로 데이터를 바꿀 때, SELECT로 검색만 할 땐 안 생긴다</li>
+        <li><b>삽입 이상</b> (insertion anomaly) : 불필요한 데이터를 함께 넣지 않으면 <span class="kw">원하는 데이터만 넣을 수 없는</span> 상황</li>
+        <li><b>갱신 이상</b> (update anomaly) : 중복된 값 중 <span class="kw">일부만 고치면</span> 데이터가 서로 안 맞게 되는 상황</li>
+        <li><b>삭제 이상</b> (deletion anomaly) : 지울 때 원하지 않는 <span class="kw">유용한 데이터까지</span> 같이 지워지는 상황</li>
+        <li><b>예 (삽입)</b> : 예약 표에 "m006은 4관"만 넣고 싶은데 고객번호가 없어서 못 넣는다</li>
+        <li><b>예 (갱신)</b> : m002를 3관에서 4관으로 바꾸려면 m002 줄 <span class="kw">4개를 다</span> 고쳐야 한다</li>
+        <li><b>예 (삭제)</b> : y001의 m004 예약을 지우면 "m004는 5관"이라는 사실도 사라진다</li>
+        <li><b>원인</b> : 서로 관련이 적은 속성들을 <span class="kw">무리하게 한 표</span>에 넣어서</li>
+        <li><b>정규화</b> (normalization) : 이상 현상을 막으려고 중복이 줄어드는 쪽으로 규칙에 따라 표를 <span class="kw">단계적으로 나누는</span> 과정</li></ul></div>
+      <div class="grp"><h4>② 함수 종속 (11/12, 5~10쪽) <span class="ex-t">★ 다이어그램 읽기</span></h4><ul>
+        <li><b>함수 종속</b> (FD, Functional Dependency) : 한 표 안에서 어떤 속성 값이 정해지면 다른 속성 값이 <span class="kw">하나로 정해지는</span> 관계</li>
+        <li><b>쓰임</b> : 속성끼리 얼마나 관련 있는지 재는 척도, 표를 어떻게 나눌지 정하는 기준</li>
+        <li><b>표기</b> : 속성1 → 속성2</li>
+        <li><b>결정자</b> (determinant) : 화살표 <span class="kw">왼쪽</span>, 다른 값을 정해 주는 속성</li>
+        <li><b>종속자</b> (dependent) : 화살표 <span class="kw">오른쪽</span>, 결정자에 따라 정해지는 속성</li>
+        <li><b>예</b> : 학번 → (이름, 주소, 학년, 성별)</li>
+        <li><b>반례</b> : 이름 → 학번은 아니다, 학생_1에 홍길동이 s002와 s006 두 명</li>
+        <li><b>판단법</b> : X 값이 같은 줄끼리 Y 값이 늘 같은지, 다른 Y가 나오는 줄이 하나라도 있는지 본다</li>
+        <li><b>함수 종속 다이어그램</b> (FD diagram) : 속성은 <span class="kw">사각형</span>, 함수 종속은 <span class="kw">화살표</span>로 그린 그림</li>
+        <li><b>복합키</b> : 속성 두 개 이상을 묶어 만든 기본키, 예 {학번, 과목번호}</li>
+        <li><b>완전 함수 종속</b> (full) : 복합키 <span class="kw">전체</span>에는 종속이지만, 그 일부에는 종속이 아닌 것</li>
+        <li><b>부분 함수 종속</b> (partial) : 복합키의 <span class="kw">일부</span>만으로도 정해지는 것</li>
+        <li><b>결정자가 속성 하나면</b> : 일부가 없으니 당연히 완전 함수 종속</li>
+        <li><b>보통 "함수 종속"</b> : 완전 함수 종속을 뜻한다</li>
+        <li><b>예 (수강_1)</b> : {학번, 과목번호} → 학점은 완전, 학번 → 성별과 과목번호 → 강의교수는 부분</li></ul></div>
+      <div class="grp"><h4>③ 제1 · 제2정규형 · 무손실 분해 (11/12, 11~16쪽) <span class="ex-t">★ 키를 하나씩 남겨라</span></h4><ul>
+        <li><b>정규형</b> (NF, Normal Form) : 정규화 과정에서 표가 만족해야 하는 함수 종속 조건의 단계</li>
+        <li><b>충분한 정규화</b> : <span class="kw">제3정규형</span> 이상이면 충분, 보통 3NF나 BCNF까지만 한다</li>
+        <li><b>도메인</b> : 한 속성이 가질 수 있는 값들의 모임</li>
+        <li><b>원자 값</b> (atomic value) : 칸 하나에 들어 있는 <span class="kw">더 쪼갤 수 없는 값 하나</span></li>
+        <li><b>제1정규형</b> (1NF) : 모든 속성의 도메인이 <span class="kw">원자 값만</span> 갖는 표</li>
+        <li><b>1NF 예</b> : {전화번호} 칸에 번호 여러 개면 X, 집전화번호 · 휴대폰번호로 나누면 O</li>
+        <li><b>1NF의 문제</b> : 수강_2는 1NF인데도 삽입 · 수정 · 삭제 이상이 생긴다</li>
+        <li><b>제2정규형</b> (2NF) : 1NF이고, 기본키가 아닌 모든 속성이 기본키에 <span class="kw">완전 함수 종속</span>인 표</li>
+        <li><b>2NF 검사</b> : 기본키가 복합키일 때, 키의 <span class="kw">일부가 결정자</span>인지 본다</li>
+        <li><b>기본키가 속성 하나면</b> : 검사할 필요 없이 2NF</li>
+        <li><b>2NF 만들기</b> : <span class="kw">부분 함수 종속</span>을 떼어 표를 나눈다</li>
+        <li><b>예</b> : 수강_2를 수강_3(학번, 과목번호, 학점) · 학생_4(학번, 학년) · 과목_1(과목번호, 과목개설학과, 학과장) 세 개로</li>
+        <li><b>프로젝트 연산</b> : 표에서 원하는 속성(열)만 뽑고 중복 줄을 없애는 연산 (4장)</li>
+        <li><b>자연 조인</b> : 두 표의 공통 속성 값이 같은 줄끼리 이어 붙이는 연산 (4장)</li>
+        <li><b>무손실 분해</b> (nonloss decomposition) : 정보를 <span class="kw">하나도 잃지 않게</span> 동등한 표들로 나누는 것</li>
+        <li><b>확인법</b> : 나눈 표를 <span class="kw">자연 조인</span>하면 원래 표로 그대로 돌아와야 한다, 못 돌아오면 잘못된 정규화</li>
+        <li><b>나눌 때 규칙</b> : 떼어 낸 <span class="kw">결정자를 원래 표에도</span> 남긴다, 나중에 외래키로 두 표를 이어 준다</li></ul></div>
+      <div class="grp"><h4>④ 제3정규형 (11/12, 17~19쪽)</h4><ul>
+        <li><b>일반 속성</b> : 기본키에 속하지 않는 속성</li>
+        <li><b>2NF의 문제</b> : 과목_1은 2NF인데도 삽입 · 수정 · 삭제 이상이 생긴다</li>
+        <li><b>이행적 함수 종속</b> (transitive) : <span class="kw">일반 속성이 또 다른 일반 속성</span>을 결정하는 것</li>
+        <li><b>이행의 뜻</b> : X → Y이고 Y → Z라서 X → Z도 성립한다</li>
+        <li><b>예</b> : 과목번호 → 과목개설학과, 과목개설학과 → 학과장이라 과목번호 → 학과장</li>
+        <li><b>제3정규형</b> (3NF) : 2NF이고, 일반 속성이 모두 기본키에 <span class="kw">이행적 함수 종속이 아닌</span> 표</li>
+        <li><b>3NF 검사</b> : 기본키가 아닌 일반 속성이 결정자인지 본다</li>
+        <li><b>3NF 만들기</b> : 이행적 종속을 끊어 <span class="kw">표 두 개</span>로 나눈다</li>
+        <li><b>예</b> : 과목_1을 과목_2(과목번호, 과목개설학과) · 과목_3(과목개설학과, 학과장)으로</li></ul></div>
+      <div class="grp"><h4>⑤ 보이스코드 정규형 (11/12 + 11/17, 20~22쪽)</h4><ul>
+        <li><b>후보키</b> (candidate key) : 줄 하나를 구별할 수 있는 최소한의 속성 묶음, 기본키가 될 수 있는 후보</li>
+        <li><b>3NF의 문제</b> : 수강_4는 3NF인데도 삽입 · 수정 · 삭제 이상이 생긴다</li>
+        <li><b>원인</b> : 기본키가 아닌 속성(강의담당교수)이 <span class="kw">기본키 일부(과목번호)를 결정</span>해서</li>
+        <li><b>생기는 때</b> : 후보키가 둘 이상이고 기본키가 속성 둘 이상의 묶음일 때</li>
+        <li><b>보이스코드 정규형</b> (BCNF, Boyce Codd Normal Form) : <span class="kw">모든 결정자가 후보키</span>인 표</li>
+        <li><b>다른 이름</b> : <span class="kw">강한 제3정규형</span> (strong 3NF)</li>
+        <li><b>BCNF 만들기</b> : 후보키가 아닌 결정자와 그 종속자를 떼어 새 표로, 결정자는 원래 표에도 남겨 외래키로</li>
+        <li><b>예</b> : 수강_4를 수강_5(학번, 강의담당교수, 학점) · 과목_4(강의담당교수, 과목번호)로</li>
+        <li><b>교수님 비중</b> : 제3정규형까지만 이해하면 편하다, BCNF는 3NF보다 강한 것 정도</li></ul></div>
+      <div class="grp"><h4>⑥ 정규화 순서 · 반정규화 (11/12 + 11/17, 11 · 23~24쪽)</h4><ul>
+        <li><b>비정규에서 1NF로</b> : 반복되는 속성 · 그룹 속성 제거</li>
+        <li><b>1NF에서 2NF로</b> : <span class="kw">부분</span> 함수 종속 제거</li>
+        <li><b>2NF에서 3NF로</b> : <span class="kw">이행</span> 함수 종속 제거</li>
+        <li><b>3NF에서 BCNF로</b> : 결정자가 <span class="kw">후보키가 아닌</span> 함수 종속 제거</li>
+        <li><b>정규형이 높을수록</b> : 데이터 중복은 줄고 <span class="kw">조인 연산 비용</span>은 늘어난다</li>
+        <li><b>정합성</b> : 여러 곳의 데이터가 서로 어긋나지 않고 맞는 것</li>
+        <li><b>정규화의 장점</b> : 데이터 정합성과 무결성이 강해진다</li>
+        <li><b>정규화의 단점</b> : 표가 너무 많아져 SQL이 복잡해지고 조인 때문에 느려질 수 있다</li>
+        <li><b>반정규화</b> (de-normalization) : 성능이 떨어질 때 나눴던 표를 <span class="kw">다시 합쳐</span> 낮은 정규형으로 되돌리는 설계 방법</li>
+        <li><b>다른 이름</b> : <span class="kw">역정규화</span></li>
+        <li><b>하는 곳</b> : 자주, 많이 조회되는 데이터는 일부러 중복을 허용한다</li>
+        <li><b>파생 속성</b> : 저장하지 않아도 다른 값으로 계산해 낼 수 있는 속성, 예 총계 · 평균</li>
+        <li><b>반정규화 4가지</b> : 표 병합, 통계 · 이력 표 추가, 같은 속성을 여러 표에 중복 추가, 총계 · 평균 같은 파생 속성 추가</li>
+        <li><b>하는 시기</b> : 데이터베이스 설계 <span class="kw">최종 단계</span>에서 신중하게</li></ul></div>
+      <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
+    </div>
+    <div class="next"><label><input type="checkbox" data-done="c8-words">다 떠올렸어요</label><a href="#c8-u1">이해할 것으로 →</a></div>
+  </section>
+
+  <!-- 8장 이해 1 -->
+  <section class="ch" id="c8-u1">
+    <div class="ch-head"><span class="ch-num">8장 · 이해 1</span>
+      <div><h2>영화 예약을 표 하나에 다 넣으면 뭐가 문제일까?</h2><div class="sub">★ 이상 현상 3가지 · 삽입 · 갱신 · 삭제 · SELECT는 괜찮다 (11/5, 2~4쪽)</div></div></div>
+    <p>지금까지는 이미 만들어진 univDB 표로 SQL만 연습했죠. 8장은 한 단계 앞, <b>"표를 왜 그렇게 나눴을까"</b>를 배우는 장이에요. 교수님 말로 ER 다이어그램(9장)을 그리는 건 쉬운데, 왜 그렇게 그려지는지 이해하려면 정규화를 알아야 한대요.</p>
+    <p>표를 잘못 짜도 <b>SELECT로 검색할 때</b>는 아무 문제가 없어요. 문제는 데이터를 <b>바꿀 때</b>, 즉 INSERT · UPDATE · DELETE를 할 때 터져요. 이때 생기는 문제를 <mark>이상 현상</mark>이라고 하고, 명령어 세 개에 맞춰 딱 세 가지예요.</p>
+    <h3>교재 3쪽 예약 표 (기본키 : 고객번호 + 영화번호)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th><u>고객번호</u></th><th><u>영화번호</u></th><th>티켓수</th><th>상영관</th></tr></thead>
+      <tbody>
+        <tr><td>c001</td><td class="hl">m002</td><td>3</td><td class="hl">3관</td></tr>
+        <tr><td>c004</td><td>m005</td><td>2</td><td>2관</td></tr>
+        <tr><td>c003</td><td class="hl">m002</td><td>5</td><td class="hl">3관</td></tr>
+        <tr><td>c002</td><td>m001</td><td>1</td><td>1관</td></tr>
+        <tr><td>y001</td><td>m004</td><td>2</td><td>5관</td></tr>
+        <tr><td>c004</td><td>m003</td><td>1</td><td>2관</td></tr>
+        <tr><td>y001</td><td class="hl">m002</td><td>4</td><td class="hl">3관</td></tr>
+        <tr><td>c003</td><td>m001</td><td>1</td><td>1관</td></tr>
+        <tr><td>c004</td><td class="hl">m002</td><td>2</td><td class="hl">3관</td></tr>
+      </tbody></table></div>
+    <p>"m002는 3관"이라는 같은 사실이 네 번이나 적혀 있죠. 이 중복이 문제의 씨앗이에요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>이상 현상</th><th>해 보려는 것</th><th>무슨 일이 생기나</th></tr></thead>
+      <tbody>
+        <tr><td><b>삽입 이상</b><br>INSERT</td><td>새 영화 m006이 4관에서 상영된다는 사실만 넣기</td><td>기본키에 고객번호가 들어 있어서, 아직 예약한 고객이 없으면 <mark>고객번호 칸을 비울 수 없어</mark> 못 넣는다</td></tr>
+        <tr><td><b>갱신 이상</b><br>UPDATE</td><td>m002의 상영관을 3관에서 4관으로 바꾸기</td><td>m002 줄이 <mark>4개</mark>라 다 고쳐야 한다. 하나라도 빠뜨리면 "m002는 3관이기도 하고 4관이기도 한" 엉터리가 된다</td></tr>
+        <tr><td><b>삭제 이상</b><br>DELETE</td><td>y001 고객이 m004 예약을 취소</td><td>m004가 나오는 줄은 그것 하나뿐이라, 지우면 <mark>"m004는 5관"</mark>이라는 정보까지 사라진다</td></tr>
+      </tbody></table></div>
+    <div class="prof"><span class="av">교수</span><div class="bubble">m002가 3관에서 4관으로 바뀌어. 근데 m002가 한 개만 있는 게 아니야. 업데이트할 때 이것만 바꾸면 안 돼요, 다 바꿔야 되잖아요. 그럼 이런 것들은 문제 생길 걸 고려해서 다시 테이블을 쪼갠다. 그러면 문제가 생기지 않죠.<small>11/5 강의 중 (말을 조금 다듬음)</small></div></div>
+    <h3>왜 생겼을까? 화살표로 보면 보여요</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 520 150" role="img" aria-label="예약 표의 함수 종속: 고객번호와 영화번호를 합친 기본키가 티켓수를 정하고, 영화번호 혼자 상영관을 정한다">
+        <defs><marker id="c8-ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="150" y="12" width="140" height="110" rx="6"/>
+          <rect x="165" y="25" width="110" height="34" rx="4"/><rect x="165" y="75" width="110" height="34" rx="4"/>
+          <rect x="10" y="50" width="90" height="34" rx="4"/>
+          <rect x="370" y="75" width="90" height="34" rx="4"/>
+          <path d="M150 67 L102 67" marker-end="url(#c8-ar1)"/>
+          <path d="M275 92 L368 92" marker-end="url(#c8-ar1)"/>
+        </g>
+        <g fill="currentColor" font-size="15" text-anchor="middle">
+          <text x="220" y="47">고객번호</text><text x="220" y="97">영화번호</text>
+          <text x="55" y="72">티켓수</text><text x="415" y="97">상영관</text>
+        </g>
+        <g fill="currentColor" font-size="13" text-anchor="middle" opacity=".75">
+          <text x="125" y="58">키 전체</text><text x="322" y="84">키 일부</text>
+          <text x="220" y="142">기본키 (두 속성 묶음)</text>
+        </g>
+      </svg>
+      <figcaption>상영관은 고객과 상관없이 영화번호만 알면 정해지는데, 고객 예약 표에 같이 들어가 있다 (교재엔 이 그림이 없어 표 데이터로 그림)</figcaption>
+    </figure>
+    <p>상영관은 "누가 예약했나"와 상관없이 <b>영화번호만 알면</b> 정해지죠. 그런데 고객 예약 표 안에 같이 들어가 있으니 예약 수만큼 중복되고, 고객 없이 혼자 들어갈 수도 없는 거예요. 교재 4쪽 말로 원인은 "속성 사이의 많은 연관 관계를 <b>무리하게 하나의 표</b>로 표현"해서예요. 교수님 해결책도 간단해요. 영화번호와 상영관을 따로 떼어 <b>상영관 표</b>를 만들면 돼요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>나눈 뒤 (교수님 말대로 떼어 본 것)</th><th>세 이상 현상은?</th></tr></thead>
+      <tbody>
+        <tr><td>예약(<u>고객번호</u>, <u>영화번호</u>, 티켓수)<br>상영(<u>영화번호</u>, 상영관)</td><td>m006 · 4관은 상영 표에 바로 넣고, 3관을 4관으로 바꿀 땐 상영 표 한 줄만, y001 예약을 지워도 상영 표의 m004 · 5관은 남는다</td></tr>
+      </tbody></table></div>
+    <p>이렇게 이상 현상이 생기지 않도록 표를 단계적으로 나누는 과정이 <mark>정규화</mark>예요. 교수님 말로 정규화는 프로그램이 아니라 "<b>정의, 개념</b>"이에요. 어떤 값을 바꿀 때 그 값과 관련된 것만 바뀌어야지, 다른 값에 영향을 주면 안 된다는 거죠.</p>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"SELECT로 검색할 때도 이상 현상이 생긴다" · 이상 현상은 삽입 · 수정 두 가지</div><div class="o"><b>○ 맞는 답</b><br>INSERT · UPDATE · DELETE로 바꿀 때만, 삽입 · 갱신(수정) · 삭제 이상 세 가지</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c8-u1">이해했어요</label><a href="#c8-u2">다음 →</a></div>
+  </section>
+
+  <!-- 8장 이해 2 -->
+  <section class="ch" id="c8-u2">
+    <div class="ch-head"><span class="ch-num">8장 · 이해 2</span>
+      <div><h2>학번 하나만 알면 뭘 알 수 있고, 뭘 모를까?</h2><div class="sub">함수 종속 · 결정자 → 종속자 · ★ 함수 종속 다이어그램 · 학생_1 (11/12, 5~8쪽)</div></div></div>
+    <p>이해 1에서 "영화번호만 알면 상영관이 정해진다"는 게 문제의 열쇠였죠. 이렇게 <b>어떤 값을 알면 다른 값이 하나로 정해지는</b> 관계를 <mark>함수 종속</mark>이라고 해요. 표를 어떻게 나눌지 정하는 잣대가 바로 이거예요.</p>
+    <div class="hook"><p class="q">내 학번을 알면 내 이름은 알 수 있죠. 내가 듣는 과목의 교수님 이름은요?</p>
+      <p class="h">교수님 예시예요. 학번을 알면 이름 · 주소 · 학년은 알 수 있어요. 그런데 교수님 이름은 학번만으론 몰라요. 어떤 과목을 듣는지를 알아야 그 과목의 교수를 찾을 수 있죠.</p></div>
+    <p>표기는 <b>X → Y</b>예요. X가 정해지면 Y가 정해진다는 뜻이고, 정해 주는 쪽 X가 <mark>결정자</mark>, 정해지는 쪽 Y가 <mark>종속자</mark>예요(7쪽). 교재 6쪽 그림처럼 결정자 s001을 넣으면 종속자 김연아 · 4학년 · 여성 · 서울 서초가 딱 하나씩 나와요.</p>
+    <h3>교재 7쪽 학생_1 표</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th><u>학번</u></th><th>이름</th><th>주소</th><th>학년</th><th>성별</th></tr></thead>
+      <tbody>
+        <tr><td>s001</td><td>김연아</td><td>서울 서초</td><td>4</td><td>여</td></tr>
+        <tr><td>s002</td><td class="hl">홍길동</td><td>미정</td><td>1</td><td>남</td></tr>
+        <tr><td>s003</td><td>이승엽</td><td>미정</td><td>3</td><td>남</td></tr>
+        <tr><td>s004</td><td>이영애</td><td>경기 분당</td><td>2</td><td>여</td></tr>
+        <tr><td>s005</td><td>송윤아</td><td>경기 분당</td><td>4</td><td>여</td></tr>
+        <tr><td>s006</td><td class="hl">홍길동</td><td>서울 종로</td><td>2</td><td>남</td></tr>
+        <tr><td>s007</td><td>이은진</td><td>경기 과천</td><td>1</td><td>여</td></tr>
+      </tbody></table></div>
+    <h3>함수 종속인지 판단하는 법 (교수님 3단계)</h3>
+    <ol class="plain">
+      <li><b>X가 같으면 Y가 하나로 정해지나?</b> 학번이 같은 줄이라면 이름 · 주소 · 학년 · 성별도 같아야 해요. 학번이 바뀌지 않는 한 나중에도 안 바뀌죠</li>
+      <li><b>반례 찾기</b> : 같은 X인데 다른 Y가 나오는 줄이 있으면 함수 종속이 아니에요. 이름이 홍길동인 줄이 둘인데 학번은 s002, s006으로 달라요. 그래서 <mark>이름 → 학번은 아니에요</mark>(동명이인)</li>
+      <li><b>키의 역할 확인</b> : 결정자는 보통 기본키처럼 유일한 키가 돼요. 다만 꼭 기본키만 결정자가 되는 건 아니에요</li>
+    </ol>
+    <p>그래서 학생_1의 함수 종속은 학번 → 이름, 학번 → 주소, 학번 → 학년, 학번 → 성별이고, 한 번에 <b>학번 → (이름, 주소, 학년, 성별)</b>로 써요. 이걸 그림으로 그린 게 <mark>함수 종속 다이어그램</mark>이에요. 속성은 사각형, 함수 종속은 화살표예요(8쪽).</p>
+    <figure class="fig">
+      <svg viewBox="0 0 420 210" role="img" aria-label="학생_1 함수 종속 다이어그램: 학번에서 이름, 주소, 학년, 성별로 화살표가 나간다">
+        <defs><marker id="c8-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="20" y="12" width="90" height="34" rx="4"/>
+          <rect x="250" y="12" width="90" height="34" rx="4"/><rect x="250" y="62" width="90" height="34" rx="4"/>
+          <rect x="250" y="112" width="90" height="34" rx="4"/><rect x="250" y="162" width="90" height="34" rx="4"/>
+          <path d="M110 29 L248 29" marker-end="url(#c8-ar2)"/>
+          <path d="M170 29 L170 179"/>
+          <path d="M170 79 L248 79" marker-end="url(#c8-ar2)"/><path d="M170 129 L248 129" marker-end="url(#c8-ar2)"/><path d="M170 179 L248 179" marker-end="url(#c8-ar2)"/>
+        </g>
+        <g fill="currentColor" font-size="15" text-anchor="middle">
+          <text x="65" y="34">학번</text>
+          <text x="295" y="34">이름</text><text x="295" y="84">주소</text><text x="295" y="134">학년</text><text x="295" y="184">성별</text>
+        </g>
+        <g fill="currentColor" font-size="13" text-anchor="middle" opacity=".75">
+          <text x="65" y="70">결정자</text><text x="385" y="108">종속자</text>
+        </g>
+      </svg>
+      <figcaption>화살표가 출발하는 쪽이 결정자, 화살표를 받는 쪽이 종속자</figcaption>
+    </figure>
+    <div class="prof"><span class="av">교수</span><div class="bubble">결정자와 종속자는 사각형으로 하되, 화살표가 출발하는 쪽이 결정자, 화살표를 받는 쪽이 종속자입니다. 이런 형태가 계속 나와요. 책에 이런 게 나왔다고 하면, 아 얘는 결정자, 얘는 종속자다.<small>11/12 강의 중 (말을 조금 다듬음)</small></div></div>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"이름 → 학번" · 화살표를 받는 쪽이 결정자</div><div class="o"><b>○ 맞는 답</b><br>학번 → 이름 (이름은 동명이인이 있어 학번을 못 정함) · 화살표가 출발하는 쪽이 결정자</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c8-u2">이해했어요</label><a href="#c8-u3">다음 →</a></div>
+  </section>
+
+  <!-- 8장 이해 3 -->
+  <section class="ch" id="c8-u3">
+    <div class="ch-head"><span class="ch-num">8장 · 이해 3</span>
+      <div><h2>키가 두 개짜리 표에서, 학번만으로 정해지는 값이 있다면?</h2><div class="sub">복합키 · 완전 함수 종속 · 부분 함수 종속 · 수강_1 다이어그램 (11/12, 9~10쪽)</div></div></div>
+    <p>학생_1은 기본키가 학번 하나라 간단했어요. 그런데 수강 표는 한 학생이 여러 과목을 듣고, 한 과목을 여러 학생이 들으니까 <b>{학번, 과목번호}</b> 두 개를 묶어야 줄 하나가 구별돼요. 이렇게 속성 둘 이상으로 된 기본키를 복합키라고 하죠. 키가 두 개짜리면 새로운 질문이 생겨요. "이 값은 키 <b>둘 다</b> 있어야 정해지나, <b>하나만</b> 있어도 정해지나?"</p>
+    <h3>교재 10쪽 수강_1 표</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th><u>학번</u></th><th><u>과목번호</u></th><th>학점</th><th>성별</th><th>강의교수</th></tr></thead>
+      <tbody>
+        <tr><td>s001</td><td>c002</td><td>A</td><td>여</td><td>강창욱</td></tr>
+        <tr><td>s004</td><td>c005</td><td>C</td><td>여</td><td>이기찬</td></tr>
+        <tr><td>s003</td><td>c002</td><td>B</td><td>남</td><td>강창욱</td></tr>
+        <tr><td>s002</td><td>c001</td><td>F</td><td>남</td><td>홍리라</td></tr>
+        <tr><td>s001</td><td>c004</td><td>B</td><td>여</td><td>김우영</td></tr>
+        <tr><td>s004</td><td>c003</td><td>A</td><td>여</td><td>박미라</td></tr>
+        <tr><td>s001</td><td>c005</td><td>C</td><td>여</td><td>이기찬</td></tr>
+        <tr><td>s003</td><td>c001</td><td>B</td><td>남</td><td>홍리라</td></tr>
+        <tr><td>s004</td><td>c002</td><td>A</td><td>여</td><td>강창욱</td></tr>
+      </tbody></table></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>속성</th><th>무엇으로 정해지나</th><th>표에서 확인</th><th>종류</th></tr></thead>
+      <tbody>
+        <tr><td>학점</td><td>학번 <b>과</b> 과목번호 둘 다</td><td>s001도 A · B · C로 여러 개, c002도 A · B · A로 여러 개. 둘을 합쳐야 하나로 정해짐</td><td class="hl">완전 함수 종속</td></tr>
+        <tr><td>성별</td><td>학번만</td><td>s001은 과목이 달라도 늘 여</td><td class="hl">부분 함수 종속</td></tr>
+        <tr><td>강의교수</td><td>과목번호만</td><td>c002는 학생이 달라도 늘 강창욱</td><td class="hl">부분 함수 종속</td></tr>
+      </tbody></table></div>
+    <p>그래서 수강_1의 함수 종속은 {학번, 과목번호} → (학점, 성별, 강의교수), 학번 → 성별, 과목번호 → 강의교수예요. 키 <b>전체</b>가 있어야만 정해지면 <mark>완전 함수 종속</mark>, 키 <b>일부</b>만으로도 정해지면 <mark>부분 함수 종속</mark>이에요(9쪽). 결정자가 속성 하나면 "일부"라는 게 없으니 당연히 완전 함수 종속이고, 그냥 "함수 종속"이라고 하면 보통 완전 함수 종속을 말해요.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 520 150" role="img" aria-label="수강_1 함수 종속 다이어그램: 학번과 과목번호를 묶은 상자에서 학점으로, 학번에서 성별로, 과목번호에서 강의교수로 화살표">
+        <defs><marker id="c8-ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="150" y="12" width="140" height="110" rx="6"/>
+          <rect x="165" y="25" width="110" height="34" rx="4"/><rect x="165" y="75" width="110" height="34" rx="4"/>
+          <rect x="10" y="50" width="90" height="34" rx="4"/>
+          <rect x="370" y="25" width="90" height="34" rx="4"/><rect x="370" y="75" width="110" height="34" rx="4"/>
+          <path d="M150 67 L102 67" marker-end="url(#c8-ar3)"/>
+          <path d="M275 42 L368 42" marker-end="url(#c8-ar3)"/>
+          <path d="M275 92 L368 92" marker-end="url(#c8-ar3)"/>
+        </g>
+        <g fill="currentColor" font-size="15" text-anchor="middle">
+          <text x="220" y="47">학번</text><text x="220" y="97">과목번호</text>
+          <text x="55" y="72">학점</text><text x="415" y="47">성별</text><text x="425" y="97">강의교수</text>
+        </g>
+        <g fill="currentColor" font-size="13" text-anchor="middle" opacity=".75">
+          <text x="125" y="58">완전</text><text x="322" y="34">부분</text><text x="322" y="84">부분</text>
+          <text x="220" y="142">기본키 {학번, 과목번호}</text>
+        </g>
+      </svg>
+      <figcaption>큰 상자(키 전체)에서 나가면 완전, 상자 안의 작은 칸(키 일부)에서 나가면 부분</figcaption>
+    </figure>
+    <div class="prof"><span class="av">교수</span><div class="bubble">학번이 바뀐다고 강의교수가 바뀌어야 한대요? 의미가 없죠. 강의교수는 과목번호에 종속되어 있죠. 이런 경우가 부분 함수 종속이에요. 그래서 얘만 떼서 다시 테이블을 만드는 거예요. 완전 함수 종속으로 만드는 거예요.<small>11/12 강의 중 (말을 조금 다듬음)</small></div></div>
+    <p>교수님이 덧붙인 실무 얘기도 있어요. 로그나 센서 데이터처럼 <b>고칠 일 없이 계속 쌓기만</b> 하는 데이터는 부분 함수 종속을 굳이 따지지 않아도 되지만, 학년이 매년 바뀌는 학생 데이터처럼 수정이 자주 일어나는 데이터는 최대한 완전 함수 종속으로 만드는 게 좋대요. 이건 교재엔 없는 얘기예요.</p>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"기본키가 학번 하나인 표에도 부분 함수 종속이 있을 수 있다"</div><div class="o"><b>○ 맞는 답</b><br>부분 함수 종속은 복합키일 때만 생긴다. 결정자가 속성 하나면 당연히 완전 함수 종속</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c8-u3">이해했어요</label><a href="#c8-u4">다음 →</a></div>
+  </section>
+
+  <!-- 8장 이해 4 -->
+  <section class="ch" id="c8-u4">
+    <div class="ch-head"><span class="ch-num">8장 · 이해 4</span>
+      <div><h2>수강_2는 제1정규형인데 왜 또 나눠야 할까?</h2><div class="sub">1NF = 원자 값 · 수강_2의 이상 현상 · 부분 함수 종속 제거 → 2NF · ★ 무손실 분해 (11/12, 12~16쪽)</div></div></div>
+    <p>이제 정규형 계단을 하나씩 올라가요. 정규형마다 푸는 순서는 똑같아요. <b>① 이상 현상 찾기 → ② 함수 종속 다이어그램 → ③ 몇 정규형인지 → ④ 나누기</b>.</p>
+    <h3>먼저 제1정규형: 칸 하나에 값 하나</h3>
+    <p>교수님 말로 "제1정규형은 <b>한 셀에 하나의 원자 값</b>이 있는 것"이에요. 원자 값은 더 쪼갤 수 없는 값 하나예요. 지금까지 만든 표는 행과 열이 있고 칸마다 값이 하나씩이니 관계형 데이터 모델의 기본 원칙만 지키면 당연히 1NF예요(12쪽).</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>표</th><th>1NF?</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>학생_2(학번, 학생이름, 주소, {전화번호}, 성별)</td><td class="hl">X</td><td>{ }는 전화번호 칸 하나에 번호가 여러 개 들어간다는 뜻</td></tr>
+        <tr><td>학생_3(학번, 학생이름, 주소, 집전화번호, 휴대폰번호, 성별)</td><td class="hl">O</td><td>속성을 늘려서 칸마다 번호 하나</td></tr>
+      </tbody></table></div>
+    <p>11/5 수업에서도 같은 얘기를 했어요. 한 사람이 영화를 여러 편 예약했다고 영화번호 칸에 "m002, m004"를 같이 넣으면 안 되고, 영화번호1 · 영화번호2처럼 나누는 게 제1정규화래요.</p>
+    <h3>① 이상 현상 찾기: 교재 13쪽 수강_2 (1NF)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th><u>학번</u></th><th><u>과목번호</u></th><th>학점</th><th>학년</th><th>과목개설학과</th><th>학과장</th></tr></thead>
+      <tbody>
+        <tr><td>s001</td><td>c001</td><td>A</td><td>1</td><td>컴퓨터</td><td>박유찬</td></tr>
+        <tr><td>s002</td><td>c001</td><td>B</td><td>3</td><td>컴퓨터</td><td>박유찬</td></tr>
+        <tr><td>s002</td><td>c002</td><td>C</td><td>3</td><td>경영</td><td>김철수</td></tr>
+        <tr><td>s003</td><td>c004</td><td>A</td><td>4</td><td>컴퓨터</td><td>박유찬</td></tr>
+        <tr><td>s004</td><td>c003</td><td>B</td><td>2</td><td>정보통신</td><td>강민애</td></tr>
+        <tr><td>s004</td><td>c003</td><td>C</td><td>2</td><td>정보통신</td><td>강민애</td></tr>
+        <tr><td>s002</td><td>c005</td><td>F</td><td>3</td><td>컴퓨터</td><td>박유찬</td></tr>
+      </tbody></table></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>이상 현상</th><th>교재 예 (13쪽)</th></tr></thead>
+      <tbody>
+        <tr><td><b>(1-1) 삽입</b></td><td>"c006 과목은 통계학과가 개설"만 넣고 싶은데, 기본키에 학번이 있어서 수강한 학생 없이는 못 넣는다</td></tr>
+        <tr><td><b>(1-2) 수정</b></td><td>컴퓨터학과 학과장이 박유찬에서 홍길동으로 바뀌면 과목개설학과가 컴퓨터인 <mark>4줄</mark>을 한꺼번에 다 고쳐야 한다</td></tr>
+        <tr><td><b>(1-3) 삭제</b></td><td>s002가 c002 수강을 취소해 그 줄을 지우면 "c002는 경영학과 개설, 학과장 김철수"라는 정보까지 같이 사라진다</td></tr>
+      </tbody></table></div>
+    <h3>② 함수 종속 다이어그램</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 540 190" role="img" aria-label="수강_2 함수 종속 다이어그램: 학번과 과목번호 묶음에서 학점, 학번에서 학년, 과목번호에서 과목개설학과와 학과장, 과목개설학과에서 학과장">
+        <defs><marker id="c8-ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="150" y="12" width="140" height="110" rx="6"/>
+          <rect x="165" y="25" width="110" height="34" rx="4"/><rect x="165" y="75" width="110" height="34" rx="4"/>
+          <rect x="10" y="50" width="90" height="34" rx="4"/>
+          <rect x="370" y="25" width="90" height="34" rx="4"/>
+          <rect x="370" y="75" width="140" height="34" rx="4"/>
+          <rect x="370" y="140" width="100" height="34" rx="4"/>
+          <path d="M150 67 L102 67" marker-end="url(#c8-ar4)"/>
+          <path d="M275 42 L368 42" marker-end="url(#c8-ar4)"/>
+          <path d="M275 92 L368 92" marker-end="url(#c8-ar4)"/>
+          <path d="M320 92 L320 157 L368 157" marker-end="url(#c8-ar4)"/>
+          <path d="M430 109 L430 138" marker-end="url(#c8-ar4)"/>
+        </g>
+        <g fill="currentColor" font-size="15" text-anchor="middle">
+          <text x="220" y="47">학번</text><text x="220" y="97">과목번호</text>
+          <text x="55" y="72">학점</text><text x="415" y="47">학년</text>
+          <text x="440" y="97">과목개설학과</text><text x="420" y="162">학과장</text>
+        </g>
+        <g fill="currentColor" font-size="13" text-anchor="middle" opacity=".75">
+          <text x="125" y="58">완전</text><text x="322" y="34">부분</text><text x="345" y="84">부분</text>
+          <text x="220" y="142">기본키 {학번, 과목번호}</text>
+        </g>
+      </svg>
+      <figcaption>학년은 학번만, 과목개설학과 · 학과장은 과목번호만으로 정해진다 (교재 13쪽 그림)</figcaption>
+    </figure>
+    <h3>③ 몇 정규형? 1NF O, 2NF X</h3>
+    <p><mark>제2정규형</mark>은 "1NF이고, 기본키가 아닌 모든 속성이 기본키에 <b>완전 함수 종속</b>"인 표예요(16쪽). 검사법은 간단해요. 기본키가 복합키일 때 <b>키의 일부가 결정자인지</b> 보면 돼요. 수강_2는 학번 → 학년, 과목번호 → 과목개설학과 · 학과장이라는 부분 함수 종속이 있으니 2NF가 아니에요. 반대로 기본키가 속성 하나뿐인 표는 검사할 필요도 없이 2NF예요.</p>
+    <h3>④ 나누기: 부분 함수 종속을 떼어 낸다 (14쪽)</h3>
+    <p>키 일부(학번, 과목번호)와 거기에 딸린 속성을 각각 떼어 새 표를 만들고, 키 전체에 종속된 학점만 원래 자리에 남겨요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th colspan="3">수강_3</th></tr><tr><th><u>학번</u></th><th><u>과목번호</u></th><th>학점</th></tr></thead>
+      <tbody>
+        <tr><td>s001</td><td>c001</td><td>A</td></tr><tr><td>s002</td><td>c001</td><td>B</td></tr><tr><td>s002</td><td>c002</td><td>C</td></tr>
+        <tr><td>s003</td><td>c004</td><td>A</td></tr><tr><td>s004</td><td>c003</td><td>B</td></tr><tr><td>s004</td><td>c003</td><td>C</td></tr><tr><td>s002</td><td>c005</td><td>F</td></tr>
+      </tbody></table></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th colspan="2">학생_4</th></tr><tr><th><u>학번</u></th><th>학년</th></tr></thead>
+      <tbody>
+        <tr><td>s001</td><td>1</td></tr><tr><td>s002</td><td>3</td></tr><tr><td>s003</td><td>4</td></tr><tr><td>s004</td><td>2</td></tr>
+      </tbody></table></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th colspan="3">과목_1</th></tr><tr><th><u>과목번호</u></th><th>과목개설학과</th><th>학과장</th></tr></thead>
+      <tbody>
+        <tr><td>c001</td><td>컴퓨터</td><td>박유찬</td></tr><tr><td>c002</td><td>경영</td><td>김철수</td></tr><tr><td>c003</td><td>정보통신</td><td>강민애</td></tr>
+        <tr><td>c004</td><td>컴퓨터</td><td>박유찬</td></tr><tr><td>c005</td><td>컴퓨터</td><td>박유찬</td></tr>
+      </tbody></table></div>
+    <p>s002의 학년 3이 세 번 적혀 있던 게 학생_4에선 한 번이 됐죠. 세 표 모두 키가 하나면 그 키에, 둘이면 둘 다에 완전 함수 종속이라 전부 <b>2NF</b>예요(16쪽: 학생_3 · 수강_3 · 학생_4 · 과목_1 O, 수강_2만 X).</p>
+    <h3>나눌 때 꼭 지킬 것: 무손실 분해</h3>
+    <p>표를 나눴더니 정보가 사라지면 안 되겠죠. 정보를 하나도 잃지 않게 나누는 걸 <mark>무손실 분해</mark>라고 해요(15쪽). 확인법은 나눈 표를 <b>자연 조인</b>했을 때 원래 표로 그대로 돌아오는지 보는 거예요. 돌아오면 무손실, 못 돌아오면 잘못된 분해라 올바른 정규화가 아니에요.</p>
+    <p>그러려면 떼어 낸 <b>결정자를 원래 표에도 남겨</b> 둬야 해요. 위에서 학번과 과목번호가 수강_3에도 남아 있죠. 이게 나중에 외래키가 되어 세 표를 다시 이어 줘요. 실제로 수강_3에 학생_4를 학번으로, 과목_1을 과목번호로 자연 조인하면 수강_2의 7줄이 그대로 나와요.</p>
+    <div class="prof"><span class="av">교수</span><div class="bubble">테이블을 쪼갤 때 여기서 제일 중요한 거는, 쪼개더라도 이 키들을 하나씩은 다 가지고 있어요. 테이블을 나눌 때 두 테이블을 다시 연결할 수 있도록 결정자를 양쪽에 남겨 줘야 합니다.<small>11/12 강의 중 (말을 조금 다듬음)</small></div></div>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>학생_4(학번, 학년)를 떼면서 수강_3에서 학번을 빼 버린다</div><div class="o"><b>○ 맞는 답</b><br>결정자 학번은 수강_3에도 남긴다. 그래야 조인으로 원래 표가 복원된다 (무손실 분해)</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c8-u4">이해했어요</label><a href="#c8-u5">다음 →</a></div>
+  </section>
+
+  <!-- 8장 이해 5 -->
+  <section class="ch" id="c8-u5">
+    <div class="ch-head"><span class="ch-num">8장 · 이해 5</span>
+      <div><h2>과목_1은 제2정규형인데 아직 뭐가 남았을까?</h2><div class="sub">과목_1의 이상 현상 · 이행적 함수 종속(X → Y → Z) 제거 → 3NF (11/12, 17~19쪽)</div></div></div>
+    <p>이해 4에서 만든 과목_1은 기본키가 과목번호 하나라 2NF예요. 그런데 표를 다시 보면 "컴퓨터 · 박유찬"이 세 번이나 적혀 있어요. 중복이 남았으니 이상 현상도 남았겠죠.</p>
+    <h3>① 이상 현상 찾기: 과목_1 (2NF, 17쪽)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>이상 현상</th><th>교재 예 (17쪽)</th></tr></thead>
+      <tbody>
+        <tr><td><b>(2-1) 삽입</b></td><td>"통계학과 학과장은 홍장미"만 넣고 싶은데, 기본키 과목번호가 없으면 못 넣는다(통계학과 과목이 아직 없음)</td></tr>
+        <tr><td><b>(2-2) 수정</b></td><td>컴퓨터학과 학과장이 홍길동으로 바뀌면 여전히 컴퓨터인 <mark>3줄</mark>(c001 · c004 · c005)을 다 고쳐야 한다</td></tr>
+        <tr><td><b>(2-3) 삭제</b></td><td>c002 과목 등록을 취소해 지우면 "경영학과 학과장은 김철수"까지 사라진다</td></tr>
+      </tbody></table></div>
+    <h3>② 함수 종속 다이어그램: 화살표가 이어진다</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 520 140" role="img" aria-label="과목_1 함수 종속 다이어그램: 과목번호에서 과목개설학과로, 과목개설학과에서 학과장으로 이어지고, 그래서 과목번호에서 학과장으로 이행적 종속">
+        <defs><marker id="c8-ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="10" y="20" width="100" height="34" rx="4"/>
+          <rect x="185" y="20" width="140" height="34" rx="4"/>
+          <rect x="400" y="20" width="100" height="34" rx="4"/>
+          <path d="M110 37 L183 37" marker-end="url(#c8-ar5)"/>
+          <path d="M325 37 L398 37" marker-end="url(#c8-ar5)"/>
+          <path d="M60 54 L60 95 L450 95 L450 56" stroke-dasharray="6 5" marker-end="url(#c8-ar5)"/>
+        </g>
+        <g fill="currentColor" font-size="15" text-anchor="middle">
+          <text x="60" y="42">과목번호</text><text x="255" y="42">과목개설학과</text><text x="450" y="42">학과장</text>
+        </g>
+        <g fill="currentColor" font-size="13" text-anchor="middle" opacity=".75">
+          <text x="147" y="14">X → Y</text><text x="362" y="14">Y → Z</text>
+          <text x="255" y="122">그래서 X → Z (이행적 함수 종속)</text>
+        </g>
+      </svg>
+      <figcaption>일반 속성(과목개설학과)이 또 다른 일반 속성(학과장)을 결정한다 (교재 17쪽 그림)</figcaption>
+    </figure>
+    <p>과목번호를 알면 개설학과를 알고, 개설학과를 알면 학과장을 알아요. 그러니 과목번호만 알아도 학과장이 <b>건너서</b> 정해지죠. 이렇게 <b>기본키가 아닌 일반 속성이 또 다른 일반 속성을 결정</b>하는 게 <mark>이행적 함수 종속</mark>이에요(18쪽). 교수님 말로는 이것만 기억하면 돼요.</p>
+    <div class="prof"><span class="av">교수</span><div class="bubble">X가 Y이고 Y가 Z일 때 X가 Z인 거예요. 이해되죠? X가 Y이고 Y가 Z면 X가 Z인 거예요. 이것만 생각하시면 제3정규형입니다.<small>11/12 강의 중 (말을 조금 다듬음)</small></div></div>
+    <h3>③ 몇 정규형? 2NF O, 3NF X</h3>
+    <p><mark>제3정규형</mark>은 "2NF이고, 기본키에 속하지 않는 모든 속성이 기본키에 <b>이행적 함수 종속이 아닌</b>" 표예요(19쪽). 검사법은 <b>기본키가 아닌 일반 속성이 결정자인지</b> 보는 거예요. 과목_1에선 일반 속성 과목개설학과가 학과장을 결정하니 3NF 위반이에요. 교재 말로 "아직도 둘 이상의 의미적 연관성을 하나의 표로 함께 표현"했기 때문이죠.</p>
+    <h3>④ 나누기: 이행 고리를 끊는다 (18쪽)</h3>
+    <p>X → Y와 Y → Z를 각각 다른 표에 담아 표 두 개로 나눠요. 가운데 Y(과목개설학과)는 양쪽 표에 다 들어가서 두 표를 이어 줘요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th colspan="2">과목_2</th></tr><tr><th><u>과목번호</u></th><th>과목개설학과</th></tr></thead>
+      <tbody>
+        <tr><td>c001</td><td>컴퓨터</td></tr><tr><td>c002</td><td>경영</td></tr><tr><td>c003</td><td>정보통신</td></tr><tr><td>c004</td><td>컴퓨터</td></tr><tr><td>c005</td><td>컴퓨터</td></tr>
+      </tbody></table></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th colspan="2">과목_3</th></tr><tr><th><u>과목개설학과</u></th><th>학과장</th></tr></thead>
+      <tbody>
+        <tr><td>컴퓨터</td><td>박유찬</td></tr><tr><td>경영</td><td>김철수</td></tr><tr><td>정보통신</td><td>강민애</td></tr>
+      </tbody></table></div>
+    <p>이제 학과장을 바꿀 땐 과목_3의 한 줄만, 통계학과 학과장은 과목_3에 바로 넣고, c002를 지워도 과목_3의 "경영 · 김철수"는 남아요. 19쪽 판정은 수강_3 · 학생_4 · 과목_2 · 과목_3이 3NF O, <b>과목_1만 X</b>예요.</p>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"과목_1은 기본키가 하나라 2NF이니까 문제없다"</div><div class="o"><b>○ 맞는 답</b><br>2NF여도 과목번호 → 과목개설학과 → 학과장이라는 이행적 함수 종속이 있어 3NF가 아니다. 과목_2 · 과목_3으로 나눈다</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c8-u5">이해했어요</label><a href="#c8-u6">다음 →</a></div>
+  </section>
+
+  <!-- 8장 이해 6 -->
+  <section class="ch" id="c8-u6">
+    <div class="ch-head"><span class="ch-num">8장 · 이해 6</span>
+      <div><h2>3정규형인데도 교수가 과목을 결정해 버리면?</h2><div class="sub">수강_4의 이상 현상 · 후보키가 아닌 결정자 제거 → BCNF(강한 3NF) (11/12 + 11/17, 20~22쪽)</div></div></div>
+    <p>교수님은 "<b>제3정규형까지만 이해하고 있으면 편하다</b>"고 했어요. BCNF는 "3NF보다 강한 것" 정도로 짧게 넘어갔죠. 그래도 교재 예제가 이해 4 · 5와 똑같은 순서라 한 번 따라가 두면 돼요.</p>
+    <h3>① 이상 현상 찾기: 교재 20쪽 수강_4 (3NF)</h3>
+    <p>이 표에는 규칙이 하나 있어요. 교수 한 명은 <b>한 과목만</b> 가르쳐요(p001은 늘 c001). 한 과목은 여러 교수가 나눠 가르칠 수 있고요(c001은 p001, p004).</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th><u>학번</u></th><th><u>과목번호</u></th><th>학점</th><th>강의담당교수</th></tr></thead>
+      <tbody>
+        <tr><td>s001</td><td>c001</td><td>A</td><td class="hl">p001</td></tr>
+        <tr><td>s002</td><td>c001</td><td>B</td><td class="hl">p001</td></tr>
+        <tr><td>s002</td><td>c002</td><td>C</td><td>p002</td></tr>
+        <tr><td>s003</td><td>c001</td><td>A</td><td>p004</td></tr>
+        <tr><td>s004</td><td>c003</td><td>B</td><td>p003</td></tr>
+        <tr><td>s005</td><td>c003</td><td>C</td><td>p003</td></tr>
+        <tr><td>s004</td><td>c001</td><td>F</td><td class="hl">p001</td></tr>
+      </tbody></table></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>이상 현상</th><th>교재 예 (20쪽)</th></tr></thead>
+      <tbody>
+        <tr><td><b>(3-1) 삽입</b></td><td>"c004의 강의담당교수는 p005"만 넣고 싶은데, 수강하는 학생(학번)이 없으면 못 넣는다</td></tr>
+        <tr><td><b>(3-2) 수정</b></td><td>p001의 담당 과목이 c005로 바뀌면 p001이 나오는 <mark>3줄</mark>의 과목번호를 다 고쳐야 한다</td></tr>
+        <tr><td><b>(3-3) 삭제</b></td><td>s002가 c002 수강을 취소해 지우면 "p002가 c002를 가르친다"는 정보까지 사라진다</td></tr>
+      </tbody></table></div>
+    <h3>② 함수 종속 다이어그램: 화살표가 키 안으로 들어온다</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 470 175" role="img" aria-label="수강_4 함수 종속 다이어그램: 학번과 과목번호 묶음에서 학점과 강의담당교수로, 강의담당교수에서 거꾸로 과목번호로 화살표">
+        <defs><marker id="c8-ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="10" y="12" width="140" height="110" rx="6"/>
+          <rect x="25" y="25" width="110" height="34" rx="4"/><rect x="25" y="75" width="110" height="34" rx="4"/>
+          <rect x="300" y="8" width="80" height="34" rx="4"/>
+          <rect x="300" y="55" width="140" height="34" rx="4"/>
+          <path d="M150 50 L230 50 L230 25 L298 25" marker-end="url(#c8-ar6)"/>
+          <path d="M230 50 L230 72 L298 72" marker-end="url(#c8-ar6)"/>
+          <path d="M370 89 L370 140 L180 140 L180 92 L137 92" marker-end="url(#c8-ar6)"/>
+        </g>
+        <g fill="currentColor" font-size="15" text-anchor="middle">
+          <text x="80" y="47">학번</text><text x="80" y="97">과목번호</text>
+          <text x="340" y="30">학점</text><text x="370" y="77">강의담당교수</text>
+        </g>
+        <g fill="currentColor" font-size="13" text-anchor="middle" opacity=".75">
+          <text x="290" y="165">강의담당교수 → 과목번호 (키 밖에서 키 일부를 결정)</text>
+          <text x="80" y="142">기본키 {학번, 과목번호}</text>
+        </g>
+      </svg>
+      <figcaption>강의담당교수는 결정자인데 후보키가 아니다 (교재 20쪽 그림)</figcaption>
+    </figure>
+    <h3>③ 몇 정규형? 3NF O, BCNF X</h3>
+    <ul class="plain">
+      <li><b>2NF O</b> : 일반 속성 학점 · 강의담당교수가 키 일부(학번 혼자, 과목번호 혼자)로는 안 정해진다</li>
+      <li><b>3NF O</b> : 일반 속성끼리 결정하는 이행 종속이 없다. 강의담당교수 → 과목번호에서 과목번호는 <b>키에 속한 속성</b>이라 3NF 조건에 안 걸린다</li>
+      <li><b>BCNF X</b> : 교재 21쪽 말로 원인은 "<b>기본키가 아닌 속성이 기본키 일부 속성의 결정자</b>가 되기 때문"이에요. 후보키가 둘 이상({학번, 과목번호}와 {학번, 강의담당교수})이고 기본키가 속성 둘 이상의 묶음일 때 생겨요</li>
+    </ul>
+    <p><mark>보이스코드 정규형</mark>(BCNF)은 "표의 <b>모든 결정자가 후보키</b>"인 표예요(22쪽). 수강_4에서 강의담당교수는 과목번호를 결정하는 결정자인데, 혼자서는 줄 하나를 구별 못 하니 후보키가 아니죠. 3NF를 보완한 거라 <mark>강한 제3정규형</mark>(strong 3NF)이라고도 해요.</p>
+    <h3>④ 나누기: 후보키 아닌 결정자를 떼어 낸다 (21쪽)</h3>
+    <p>강의담당교수와 그에 종속된 과목번호를 새 표로 떼고, 결정자 강의담당교수는 원래 표에도 남겨 외래키 역할을 하게 해요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th colspan="3">수강_5</th></tr><tr><th><u>학번</u></th><th><u>강의담당교수</u></th><th>학점</th></tr></thead>
+      <tbody>
+        <tr><td>s001</td><td>p001</td><td>A</td></tr><tr><td>s002</td><td>p001</td><td>B</td></tr><tr><td>s002</td><td>p002</td><td>C</td></tr>
+        <tr><td>s003</td><td>p004</td><td>A</td></tr><tr><td>s004</td><td>p003</td><td>B</td></tr><tr><td>s005</td><td>p003</td><td>C</td></tr><tr><td>s004</td><td>p001</td><td>F</td></tr>
+      </tbody></table></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th colspan="2">과목_4</th></tr><tr><th><u>강의담당교수</u></th><th>과목번호</th></tr></thead>
+      <tbody>
+        <tr><td>p001</td><td>c001</td></tr><tr><td>p002</td><td>c002</td></tr><tr><td>p004</td><td>c001</td></tr><tr><td>p003</td><td>c003</td></tr>
+      </tbody></table></div>
+    <p>이제 p001의 과목이 바뀌면 과목_4의 한 줄만 고치면 되죠. 수강_5와 과목_4를 강의담당교수로 자연 조인하면 수강_4의 7줄이 그대로 돌아와요(무손실). 교재 그림의 과목_4엔 p001 · c001 줄이 맨 아래에 한 번 더 있는데, 기본키가 같은 줄은 두 번 있을 수 없어서 여기선 하나로 적었어요.</p>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"3NF면 이상 현상이 전혀 없다" · "BCNF는 3NF보다 약한 정규형"</div><div class="o"><b>○ 맞는 답</b><br>3NF여도 후보키가 아닌 결정자가 있으면 이상 현상이 생긴다. BCNF는 3NF를 보완한 강한 3NF</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c8-u6">이해했어요</label><a href="#c8-u7">다음 →</a></div>
+  </section>
+
+  <!-- 8장 이해 7 -->
+  <section class="ch" id="c8-u7">
+    <div class="ch-head"><span class="ch-num">8장 · 이해 7</span>
+      <div><h2>표를 하나 주면 몇 정규형인지 어떻게 바로 알까?</h2><div class="sub">정규형 순서 · 무엇을 없애나 · 22쪽 판정표 · 높을수록 중복 ↓ 조인 비용 ↑ (11/12, 11 · 22~23쪽)</div></div></div>
+    <p>지금까지 계단을 하나씩 올라왔어요. 정리하면 정규형은 <b>바깥 원이 안쪽 원을 감싸는</b> 모양이에요(11쪽). BCNF인 표는 당연히 3NF이고, 3NF는 2NF, 2NF는 1NF예요. 그래서 판정은 <b>1NF부터 차례로</b> 검사하다가 처음 걸리는 데서 멈추면 돼요.</p>
+    <h3>한 단계 올라갈 때 없애는 것 (23쪽)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>단계</th><th>없애는 것</th><th>검사 질문</th><th>교재 예</th></tr></thead>
+      <tbody>
+        <tr><td>비정규 → <b>1NF</b></td><td>반복되는 속성 · 그룹 속성</td><td>칸 하나에 값이 여러 개인가?</td><td>학생_2 {전화번호}</td></tr>
+        <tr><td>1NF → <b>2NF</b></td><td class="hl">부분 함수 종속</td><td>복합키의 일부가 결정자인가?</td><td>수강_2</td></tr>
+        <tr><td>2NF → <b>3NF</b></td><td class="hl">이행 함수 종속</td><td>일반 속성이 결정자인가?</td><td>과목_1</td></tr>
+        <tr><td>3NF → <b>BCNF</b></td><td class="hl">결정자가 후보키가 아닌 함수 종속</td><td>후보키가 아닌 결정자가 있나?</td><td>수강_4</td></tr>
+      </tbody></table></div>
+    <h3>교재 22쪽 판정표</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>표</th><th>3NF</th><th>BCNF</th><th>왜</th></tr></thead>
+      <tbody>
+        <tr><td>수강_3(<u>학번</u>, <u>과목번호</u>, 학점)</td><td>O</td><td>O</td><td>결정자는 키 전체뿐</td></tr>
+        <tr><td>학생_4(<u>학번</u>, 학년)</td><td>O</td><td>O</td><td>결정자는 학번뿐</td></tr>
+        <tr><td>과목_1(<u>과목번호</u>, 과목개설학과, 학과장)</td><td class="hl">X</td><td class="hl">X</td><td>과목개설학과 → 학과장 (이행)</td></tr>
+        <tr><td>과목_2(<u>과목번호</u>, 과목개설학과)</td><td>O</td><td>O</td><td>결정자는 과목번호뿐</td></tr>
+        <tr><td>과목_3(<u>과목개설학과</u>, 학과장)</td><td>O</td><td>O</td><td>결정자는 과목개설학과뿐</td></tr>
+        <tr><td>수강_4(<u>학번</u>, <u>과목번호</u>, 학점, 강의담당교수)</td><td>O</td><td class="hl">X</td><td>강의담당교수 → 과목번호 (후보키 아닌 결정자)</td></tr>
+        <tr><td>수강_5(<u>학번</u>, <u>강의담당교수</u>, 학점)</td><td>O</td><td>O</td><td>결정자는 키 전체뿐</td></tr>
+        <tr><td>과목_4(<u>강의담당교수</u>, 과목번호)</td><td>O</td><td>O</td><td>결정자는 강의담당교수뿐</td></tr>
+      </tbody></table></div>
+    <p>여기에 16쪽 2NF 판정(학생_3 O, <b>수강_2 X</b>, 수강_3 · 학생_4 · 과목_1 O)까지 더하면 교재에 나온 표는 전부예요.</p>
+    <h3>그럼 끝까지 쪼갤수록 좋을까?</h3>
+    <p>아니에요. 11쪽 그림 옆에 화살표가 있죠. 정규형이 높아질수록 <b>데이터 중복은 줄지만, 조인 연산 비용은 늘어나요</b>. 그래서 교재도 "제3정규형 이상을 충족하면 충분한 정규화"로 보고, 보통 3NF나 BCNF까지만 해요.</p>
+    <div class="prof"><span class="av">교수</span><div class="bubble">테이블이 여러 개 있으면 DBMS가 계산할 때 더 빠를까요? 하나 있는 게 빠를까요? 하나 있는 게 빠르죠. 여러 개의 테이블을 따라가서 계속 연산을 해야 되니까요. 쪼갠다고 반드시 좋은 거냐, 그건 아니다.<small>11/12 강의 중 (말을 조금 다듬음)</small></div></div>
+    <details class="ref"><summary>더 알아두면 좋은 것 <small>4NF · 5NF ("여기 밑에는 의미가 없다")</small></summary><div class="ref-body">
+      <h4>제4 · 제5정규형 (11쪽 그림 · 23쪽 순서도)</h4>
+      <p>BCNF 아래에 고급 정규형이 두 개 더 있어요. BCNF → 4NF는 함수 종속이 아닌 다중 값 종속성(MVD)을 없애고, 4NF → 5NF는 후보키를 통하지 않는 조인 종속성(JD)을 없애요. 교수님은 11/17에 BCNF까지 정리하고 "여기 밑에는 의미가 없다", 4 · 5정규형은 실제에 영향이 없다고 넘어갔어요. 교재 본문에도 이 둘은 예제가 없어요.</p>
+    </div></details>
+    <div class="next"><label><input type="checkbox" data-done="c8-u7">이해했어요</label><a href="#c8-u8">다음 →</a></div>
+  </section>
+
+  <!-- 8장 이해 8 -->
+  <section class="ch" id="c8-u8">
+    <div class="ch-head"><span class="ch-num">8장 · 이해 8</span>
+      <div><h2>열심히 나눈 표를 일부러 다시 합칠 때도 있을까?</h2><div class="sub">반정규화(역정규화) · 왜 · 4가지 방법 · 설계 최종 단계에서 신중하게 (11/17, 24쪽)</div></div></div>
+    <p>이해 7 끝에서 봤듯이 정규화를 할수록 표가 많아지고, 원하는 값을 찾으려면 <b>조인</b>을 해야 해요. 표 몇 개, 데이터 몇 줄일 땐 문제없지만 데이터가 엄청 많아지면 조인 때문에 느려질 수밖에 없죠. 그래서 반대로 가는 방법도 있어요.</p>
+    <div class="hook"><p class="q">하루 접속자 수, 주문 건수 같은 통계를 매번 표 여러 개를 조인해서 뽑아야 한다면?</p>
+      <p class="h">교수님 예시예요. 이런 데이터는 고칠 일 없이 통계로만 쓰니까, 일별 · 주별 · 월별로 볼 때마다 조인하는 것보다 통계 표를 하나 따로 붙여 두는 게 훨씬 편하대요.</p></div>
+    <p><mark>반정규화</mark>(de-normalization)는 정규화의 반대예요. <mark>역정규화</mark>라고도 해요. 성능이 떨어지는 게 문제일 때, 나눴던 표를 거꾸로 <b>합쳐서 낮은 정규형으로</b> 되돌려 성능을 높이는 설계 방법이에요(24쪽). 높은 정규형이 반드시 최적은 아니라는 거죠.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>정규화</th><th>반정규화</th></tr></thead>
+      <tbody>
+        <tr><td>표를 나눠 중복을 줄인다</td><td>표를 합치거나 일부러 중복을 허용한다</td></tr>
+        <tr><td>장점 : 데이터 정합성과 무결성이 강해진다</td><td>장점 : 자주, 많이 조회하는 데이터를 빨리 꺼낸다</td></tr>
+        <tr><td>단점 : 표가 많아져 SQL이 복잡해지고 조인으로 느려질 수 있다</td><td>단점 : 중복이 생겨 이상 현상 위험이 다시 생긴다</td></tr>
+      </tbody></table></div>
+    <h3>반정규화 4가지 (24쪽)</h3>
+    <ol class="plain">
+      <li><b>표 병합</b> : 나눴던 표들을 다시 합친다</li>
+      <li><b>통계 · 이력 표 추가</b> : 로그, 분석용 데이터, 설문조사처럼 쌓아 두는 데이터는 따로 표를 붙인다</li>
+      <li><b>같은 속성 중복 추가</b> : 조인 없이 보려고 여러 표에 같은 속성을 넣는다</li>
+      <li><b>파생 속성 추가</b> : 총계 · 평균처럼 계산해서 나오는 값을 아예 속성으로 저장해 둔다</li>
+    </ol>
+    <div class="prof"><span class="av">교수</span><div class="bubble">반정규화는 데이터베이스 설계에서 가장 마지막 단계에서 아주 신중하게 고려해야 하는 중요한 역할이다. 앞에서 1시간 동안 정규화를 배웠지만, 정규화가 모든 케이스에서 훌륭하게 쓰이는 것은 아니다.<small>11/17 강의 중 (말을 조금 다듬음)</small></div></div>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"정규형은 높을수록 무조건 좋다" · 반정규화는 설계 처음에 한다</div><div class="o"><b>○ 맞는 답</b><br>성능이 문제면 반정규화로 다시 합친다. 설계의 최종 단계에서 신중하게</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c8-u8">이해했어요</label><a href="#c8-ans">답안 문장으로 →</a></div>
+  </section>
+
+  <!-- 8장 답안 문장 -->
+  <section class="ch" id="c8-ans">
+    <div class="ch-head"><span class="ch-num">8장 · 답안</span>
+      <div><h2>8장, 시험지에 그대로 쓸 문장</h2><div class="sub">읽고 → 가리고 → 공책에 써 보기</div></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>이상 현상 · 정규화</span>
+      <p>이상 현상은 잘못된 스키마 정의 때문에 데이터를 변경(INSERT, UPDATE, DELETE)할 때 생기는 문제로, 원하는 데이터만 삽입할 수 없는 삽입 이상, 중복된 값 중 일부만 수정되어 데이터 불일치가 생기는 갱신 이상, 삭제할 때 원하지 않는 유용한 데이터까지 함께 삭제되는 삭제 이상의 세 가지가 있다. 정규화는 이상 현상을 방지하기 위해 중복을 감소시키는 구조로 단계적 규칙에 따라 릴레이션을 분해하는 과정이다.</p>
+      <div class="mn">외우는 법: <b>INSERT · UPDATE · DELETE 세 개 = 삽입 · 갱신 · 삭제 세 개 · SELECT는 괜찮다</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>함수 종속 · 완전 · 부분</span>
+      <p>함수 종속은 같은 릴레이션 안에서 속성1의 값에 의해 속성2의 값이 결정되는 관계로 '속성1 → 속성2'로 쓰며, 속성1을 결정자, 속성2를 종속자라 한다. 완전 함수 종속은 둘 이상의 속성으로 된 결정자 전체에는 종속이면서 그 일부에는 종속이 아닌 것이고, 부분 함수 종속은 결정자의 일부 속성에도 종속인 것이다.</p>
+      <div class="mn">외우는 법: <b>화살표 출발 = 결정자 · 큰 상자에서 나가면 완전, 작은 칸에서 나가면 부분</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>1NF · 2NF · 3NF · BCNF</span>
+      <p>제1정규형은 모든 속성의 도메인이 원자 값만 갖는 릴레이션이다. 제2정규형은 제1정규형이고 기본키에 속하지 않는 모든 속성이 기본키에 완전 함수 종속인 릴레이션이다. 제3정규형은 제2정규형이고 기본키에 속하지 않는 모든 속성이 기본키에 이행적 함수 종속이 아닌 릴레이션이다. 보이스코드 정규형(BCNF)은 모든 결정자가 후보키인 릴레이션으로, 강한 제3정규형이라고도 한다.</p>
+      <div class="mn">외우는 법: <b>원자 → 부분 제거 → 이행 제거 → 후보키 아닌 결정자 제거</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>이행적 함수 종속 · 무손실 분해</span>
+      <p>이행적 함수 종속은 기본키에 속하지 않는 일반 속성이 기본키에 속하지 않는 또 다른 일반 속성을 결정하는 것으로, X → Y이고 Y → Z이면 X → Z가 성립하는 관계이다. 무손실 분해는 정보 손실 없이 동등한 릴레이션들로 분해하는 것으로, 분해된 릴레이션을 자연 조인하면 분해 전 릴레이션으로 복원할 수 있어야 하며, 이를 위해 결정자를 분해 전 릴레이션에도 공통 속성으로 남겨 외래키 역할을 하게 한다.</p>
+      <div class="mn">외우는 법: <b>과목번호 → 개설학과 → 학과장 · 쪼개도 키는 양쪽에</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>반정규화</span>
+      <p>반정규화(역정규화)는 정규화의 반대 개념으로, 성능 저하가 문제될 경우 분해된 릴레이션을 낮은 수준의 정규형으로 다시 통합하여 성능을 향상시키는 설계 방법이다. 릴레이션 병합, 통계 · 이력 릴레이션 추가, 같은 속성의 중복 추가, 총계 · 평균 같은 파생 속성 추가를 포함하며, 데이터베이스 설계의 최종 단계에서 신중하게 고려한다.</p>
+      <div class="mn">외우는 법: <b>느리면 다시 합친다 · 병합 · 통계이력 · 중복 속성 · 파생 속성 · 맨 마지막에</b></div></div>
+
+    <div class="box">
+      <h3 style="margin-top:0">마지막 5분: 화면 덮고 공책에 쓰기</h3>
+      <ol class="plain">
+        <li>이상 현상 3가지의 이름과 뜻, 예약 표에서 각각의 예 하나씩</li>
+        <li>함수 종속의 표기, 결정자와 종속자 · 학생_1에서 이름 → 학번이 아닌 이유</li>
+        <li>수강_1의 함수 종속 다이어그램 그리기, 완전과 부분 표시</li>
+        <li>제1정규형의 조건과 학생_2가 1NF가 아닌 이유</li>
+        <li>수강_2의 다이어그램을 그리고 2NF가 아닌 이유, 나눈 세 표의 이름과 속성</li>
+        <li>무손실 분해의 뜻과 나눌 때 결정자를 어디에 남기는지</li>
+        <li>과목_1이 3NF가 아닌 이유(이행적 함수 종속)와 나눈 두 표</li>
+        <li>BCNF의 정의와 수강_4가 BCNF가 아닌 이유, 나눈 두 표</li>
+        <li>정규화 단계마다 없애는 것 4가지 · 반정규화의 뜻과 4가지 방법</li>
+      </ol>
+      <p style="margin-bottom:0">다 쓴 다음 위로 올라가 맞춰 보세요. 틀린 것만 다시 보면 돼요.</p>
+    </div>
+    <div class="next"><label><input type="checkbox" data-done="c8-ans">공책에 다 써 봤어요</label><a href="#">맨 위로 →</a></div>
+  </section>
+
+</main>
+
+<footer>데이터베이스 · 기말 대비 · CH08 정규화 (11/5 끝 + 11/12 + 11/17) · 외우기 정리 · 검토용 · 진행률은 이 브라우저에만 저장됩니다.</footer>
+<script>
+/* study-html v3 공통 스크립트 */
+(function () {
+  'use strict';
+  var body = document.body;
+  var NS = 'study:' + (body.dataset.course || 'course') + ':' + (body.dataset.week || 'w') + ':';
+  function load(k, f) { try { var v = localStorage.getItem(NS + k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } }
+  function save(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* 테마: 기본 라이트, 전 과목 공통 키 */
+  var THEME_KEY = 'study:theme';
+  function applyTheme(t) {
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+    var sun = $('.icon-sun'), moon = $('.icon-moon');
+    if (sun) sun.toggleAttribute('hidden', t === 'dark');
+    if (moon) moon.toggleAttribute('hidden', t !== 'dark');
+  }
+  var savedTheme = null; try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  applyTheme(savedTheme || 'light');
+  var tb = $('#btn-theme');
+  if (tb) tb.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  });
+  var pb = $('#btn-print');
+  window.addEventListener('beforeprint', function () { $$('details').forEach(function (d) { d.open = true; }); });
+  if (pb) pb.addEventListener('click', function () { $$('details').forEach(function (d) { d.open = true; }); window.print(); });
+
+  /* 진행률 = 이해했어요 + 바로 확인 정답 + 퀴즈 정답 + 아는 카드 → index 가 읽는 pct */
+  var st = load('progress', { quiz: 0, quizTotal: 0, fc: 0, fcTotal: 0 });
+  if (!$$('[data-quiz]').length) { st.quiz = 0; st.quizTotal = 0; }
+  if (!$$('.fc-item').length) { st.fc = 0; st.fcTotal = 0; }
+  var doneBoxes = $$('input[data-done]');
+  var checks = $$('.check[data-answer]');
+  var checkPicks = load('checks', {});
+  function updateProgress() {
+    var done = 0, total = 0;
+    total += doneBoxes.length; done += doneBoxes.filter(function (c) { return c.checked; }).length;
+    total += checks.length; done += checks.filter(function (b) { var p = checkPicks[b.dataset.id]; return p !== undefined && p === +b.dataset.answer; }).length;
+    total += st.quizTotal; done += st.quiz;
+    total += st.fcTotal; done += st.fc;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var bar = $('#pbar'), el = $('#ppct');
+    if (bar) bar.style.width = pct + '%';
+    if (el) el.textContent = pct + '%';
+    save('progress', st); save('pct', pct);
+  }
+
+  /* 이해했어요 체크 → 흐름 카드 표시 */
+  var doneState = load('scenes', {});
+  function markFlow() {
+    doneBoxes.forEach(function (c) {
+      var a = $('.flow a[href="#' + c.dataset.done + '"]');
+      if (a) a.classList.toggle('done', c.checked);
+    });
+  }
+  doneBoxes.forEach(function (c) {
+    c.checked = !!doneState[c.dataset.done];
+    c.addEventListener('change', function () { doneState[c.dataset.done] = c.checked; save('scenes', doneState); markFlow(); updateProgress(); });
+  });
+  markFlow();
+
+  /* 흐름(목차) 현재 위치 */
+  var secs = $$('main section[id]');
+  function onScroll() {
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= 140) cur = s.id; });
+    $$('.flow a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 바로 확인 */
+  checks.forEach(function (box) {
+    var ans = +box.dataset.answer, opts = $$('.o', box);
+    function show(i) {
+      box.classList.add('answered');
+      opts.forEach(function (o, j) { o.classList.toggle('right', j === ans); o.classList.toggle('wrong', j === i && i !== ans); o.setAttribute('aria-disabled', 'true'); });
+    }
+    opts.forEach(function (o, i) {
+      o.type = 'button';
+      o.addEventListener('click', function () {
+        if (box.classList.contains('answered')) return;
+        checkPicks[box.dataset.id] = i; save('checks', checkPicks); show(i); updateProgress();
+      });
+    });
+    var p = checkPicks[box.dataset.id];
+    if (p !== undefined) show(p);
+  });
+
+  /* 빈칸 */
+  $$('.cloze').forEach(function (c) {
+    c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0'); c.setAttribute('aria-label', '빈칸, 누르면 정답');
+    function t() { c.classList.toggle('open'); }
+    c.addEventListener('click', t);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+  $$('[data-cloze]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.dataset.cloze === 'open';
+      $$('.cloze', b.closest('.cloze-box') || document).forEach(function (c) { c.classList.toggle('open', open); });
+    });
+  });
+
+  /* 플래시카드 */
+  $$('[data-fc]').forEach(function (wrap) {
+    var items = $$('.fc-item', wrap).map(function (el, i) { return { i: i, q: $('.q', el).innerHTML, a: $('.a', el).innerHTML }; });
+    if (!items.length) return;
+    var stage = $('.fc-stage', wrap), count = $('.fc-count', wrap), knownEl = $('.fc-known', wrap);
+    var known = load('fc-known', {});
+    var order = items.map(function (x) { return x.i; }), pos = 0, flipped = false;
+    var print = $('.fc-print', wrap);
+    if (print) print.innerHTML = items.map(function (x) { return '<li><strong>Q.</strong> ' + x.q + '<br><strong>A.</strong> ' + x.a + '</li>'; }).join('');
+    function render() {
+      var k = Object.keys(known).filter(function (key) { return known[key]; }).length;
+      knownEl.textContent = '아는 카드 ' + k + ' / ' + items.length;
+      st.fc = k; st.fcTotal = items.length; updateProgress();
+      if (!order.length) { stage.innerHTML = '<div class="fc-face" style="position:static;min-height:190px"><div class="txt">모든 카드를 알고 있어요.</div></div>'; count.textContent = '완료'; return; }
+      var it = items[order[pos]];
+      stage.innerHTML = '<button type="button" class="fc-card' + (flipped ? ' flipped' : '') + '" aria-label="카드 뒤집기">' +
+        '<div class="fc-face front"><div class="lbl">질문</div><div class="txt">' + it.q + '</div></div>' +
+        '<div class="fc-face back"><div class="lbl">정답</div><div class="txt">' + it.a + '</div></div></button>';
+      $('.fc-card', stage).addEventListener('click', flip);
+      count.textContent = (pos + 1) + ' / ' + order.length;
+    }
+    function flip() { flipped = !flipped; var c = $('.fc-card', stage); if (c) c.classList.toggle('flipped', flipped); }
+    function next(mark) { if (!order.length) return; known[order[pos]] = mark; save('fc-known', known); flipped = false; pos = (pos + 1) % order.length; render(); }
+    $('[data-fc-flip]', wrap).addEventListener('click', flip);
+    $('[data-fc-know]', wrap).addEventListener('click', function () { next(true); });
+    $('[data-fc-dunno]', wrap).addEventListener('click', function () { next(false); });
+    $('[data-fc-reset]', wrap).addEventListener('click', function () {
+      var unknown = items.filter(function (x) { return !known[x.i]; }).map(function (x) { return x.i; });
+      order = unknown.length ? unknown : items.map(function (x) { return x.i; });
+      if (!unknown.length) { known = {}; save('fc-known', known); }
+      pos = 0; flipped = false; render();
+    });
+    wrap.setAttribute('tabindex', '0');
+    wrap.addEventListener('keydown', function (e) {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      if (e.key === ' ') { e.preventDefault(); flip(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); next(true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); next(false); }
+    });
+    render();
+  });
+
+  /* 퀴즈 */
+  $$('[data-quiz]').forEach(function (form) {
+    var qs = $$('.q', form), scoreEl = $('[data-quiz-score]', form);
+    st.quizTotal = qs.length;
+    function grade(silent) {
+      var correct = 0;
+      qs.forEach(function (q) {
+        var ans = +q.dataset.answer, picked = $('input:checked', q);
+        q.classList.add('graded');
+        $$('.opt', q).forEach(function (o, i) { o.classList.toggle('correct', i === ans); o.classList.toggle('wrong', !!picked && +picked.value === i && i !== ans); });
+        $$('input', q).forEach(function (r) { r.disabled = true; });
+        if (picked && +picked.value === ans) correct++;
+      });
+      scoreEl.textContent = correct + ' / ' + qs.length + (correct === qs.length ? ' 완벽해요' : '');
+      scoreEl.classList.toggle('perfect', correct === qs.length);
+      st.quiz = correct; updateProgress();
+      if (!silent) save('quiz-picks', qs.map(function (q) { var p = $('input:checked', q); return p ? +p.value : null; }));
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var missing = qs.filter(function (q) { return !$('input:checked', q); });
+      if (missing.length) { missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); scoreEl.textContent = '아직 ' + missing.length + '문항 남았어요'; return; }
+      grade(false);
+    });
+    $('[data-quiz-reset]', form).addEventListener('click', function () {
+      qs.forEach(function (q) { q.classList.remove('graded'); $$('.opt', q).forEach(function (o) { o.classList.remove('correct', 'wrong'); }); $$('input', q).forEach(function (r) { r.disabled = false; r.checked = false; }); });
+      scoreEl.textContent = ''; scoreEl.classList.remove('perfect'); st.quiz = 0; save('quiz-picks', null); updateProgress();
+    });
+    var picks = load('quiz-picks', null);
+    if (picks && picks.length === qs.length) {
+      qs.forEach(function (q, i) { if (picks[i] !== null) { var r = $$('input', q)[picks[i]]; if (r) r.checked = true; } });
+      grade(true);
+    }
+  });
+
+  /* 내 말로 설명 */
+  $$('textarea[data-save]').forEach(function (ta) {
+    var key = ta.dataset.save, msg = $('[data-saved-msg]', ta.closest('.explain-box'));
+    ta.value = load(key, '');
+    var t;
+    ta.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { save(key, ta.value); if (msg) { msg.textContent = '자동 저장됨'; setTimeout(function () { msg.textContent = ''; }, 1500); } }, 400);
+    });
+  });
+  $$('[data-toggle-model]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = $('.model-answer', b.closest('.explain-box'));
+      var open = m.classList.toggle('open');
+      b.textContent = open ? '모범 답안 닫기' : '모범 답안 보기';
+    });
+  });
+
+  /* 한 장 정리: 키워드 가리기 */
+  /* 한 장 정리: 페이지에 .sheet가 여러 개여도(기말 장별 정리) 각자 가리기 버튼으로 동작 */
+  $$('.box.sheet').forEach(function (sheet) {
+    $$('[data-note]', sheet).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.note === 'hide') { sheet.classList.add('hide'); $$('.kw.open', sheet).forEach(function (k) { k.classList.remove('open'); }); }
+        else sheet.classList.remove('hide');
+      });
+    });
+    $$('.kw', sheet).forEach(function (k) {
+      k.setAttribute('tabindex', '0');
+      function t() { if (sheet.classList.contains('hide')) k.classList.toggle('open'); }
+      k.addEventListener('click', t);
+      k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+    });
+  });
+
+  /* 공책 정리 칸: 장면 질문(왼쪽) + "시험엔 이렇게"(오른쪽) + 그려 볼 그림 + 요약 */
+  var review = $('#review');
+  var scenes = $$('section.ch:not(.review)').filter(function (s) { return $('.key', s); });
+  if (review && scenes.length) {
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    var rows = scenes.map(function (s, i) {
+      var key = $('.key', s), h2 = $('.ch-head h2', s), sub = $('.ch-head .sub', s);
+      var txt = $$('p', key).map(function (p) { return '<p>' + p.innerHTML + '</p>'; }).join('');
+      var mn = $('.mn', key);
+      return '<div class="nb-row"><div class="nb-q"><span class="nb-n">' + (i + 1) + '</span><span>' + (h2 ? h2.innerHTML : '') + (sub ? '<small class="nb-sub">' + sub.innerHTML + '</small>' : '') + '</span></div>' +
+        '<div class="nb-a" tabindex="0"><div class="nb-txt">' + txt + (mn ? '<div class="nb-mn">' + mn.innerHTML + '</div>' : '') + '</div>' +
+        '<label class="nb-ok"><input type="checkbox" data-nb="' + i + '">공책에 적었어요</label></div></div>';
+    }).join('');
+    var figs = $$('section.ch:not(.review) .fig figcaption').map(function (c) {
+      var sec = c.closest('section'), n = sec ? $('.ch-num', sec) : null;
+      var svg = $('svg', c.closest('.fig')), what = svg && svg.getAttribute('aria-label');
+      return '<li>' + (n ? esc(n.textContent) + ' · ' : '') + (what ? esc(what) + '<br><small class="nb-sub">' + c.innerHTML + '</small>' : c.innerHTML) + '</li>';
+    });
+    var h1 = $('.hero h1');
+    var wrapEl = document.createElement('div');
+    wrapEl.className = 'nb-wrap';
+    wrapEl.innerHTML = '<h3 class="rv-h">공책 정리 칸 <small>왼쪽 질문 · 오른쪽 답 · 맨 아래 요약</small></h3>' +
+      '<p class="rv-d">공책에 세로줄을 하나 긋고 왼쪽 좁은 칸에 질문, 오른쪽 넓은 칸에 답을 옮겨 적어요. 그림은 보지 말고 직접 그려 보고, 맨 아래엔 내 말로 한두 줄 요약. 다음 날엔 "답 가리기"를 누르고 질문만 보며 소리 내어 답해 보세요.</p>' +
+      '<div class="box nb" id="nb"><div class="nb-head"><span>질문 (왼쪽 칸)</span><span>공책에 적을 답 (오른쪽 칸)</span></div>' + rows +
+      (figs.length ? '<div class="nb-draw"><b>직접 그려 볼 그림</b><ol>' + figs.join('') + '</ol></div>' : '') +
+      '<div class="nb-sum"><b>맨 아래 요약 칸</b><p>' + (h1 ? '"' + h1.innerHTML + '" — 이 질문에 내 말로 답해서 한두 줄로 적기' : '오늘 배운 것을 내 말로 한두 줄') + '</p></div>' +
+      '<div class="nb-foot"><div class="btns"><button class="btn" type="button" data-nb-hide>답 가리기</button><button class="btn" type="button" data-nb-show>모두 보기</button><button class="btn" type="button" data-nb-print>공책 칸만 인쇄</button></div><span class="nb-count"></span></div></div>';
+    var head = $('.ch-head', review);
+    review.insertBefore(wrapEl, head ? head.nextSibling : review.firstChild);
+    var nb = $('#nb'), nbState = load('notebook', {});
+    function nbCount() {
+      var boxes = $$('[data-nb]', nb), n = boxes.filter(function (b) { return b.checked; }).length;
+      $('.nb-count', nb).textContent = '공책에 적은 것 ' + n + ' / ' + boxes.length;
+    }
+    $$('[data-nb]', nb).forEach(function (b) {
+      b.checked = !!nbState[b.dataset.nb];
+      b.closest('.nb-row').classList.toggle('done', b.checked);
+      b.addEventListener('change', function () { nbState[b.dataset.nb] = b.checked; save('notebook', nbState); b.closest('.nb-row').classList.toggle('done', b.checked); nbCount(); });
+    });
+    $$('.nb-a', nb).forEach(function (a) {
+      function t(e) { if (e.target.closest('.nb-ok')) return; if (nb.classList.contains('hide')) a.classList.toggle('open'); }
+      a.addEventListener('click', t);
+      a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(e); } });
+    });
+    $('[data-nb-hide]', nb).addEventListener('click', function () { nb.classList.add('hide'); $$('.nb-a.open', nb).forEach(function (a) { a.classList.remove('open'); }); });
+    $('[data-nb-show]', nb).addEventListener('click', function () { nb.classList.remove('hide'); });
+    $('[data-nb-print]', nb).addEventListener('click', function () {
+      body.classList.add('print-nb');
+      window.print();
+      setTimeout(function () { body.classList.remove('print-nb'); }, 500);
+    });
+    nbCount();
+  }
+
+  /* 틀린 문제 체크: 답 칸(.cloze)이 바로 붙은 문제마다 "틀림" 버튼 → 틀린 것만 모아 보기 */
+  if ((body.dataset.week || '').indexOf('연습문제') === 0) {
+    var wrong = load('wrong', {});
+    var items = $$('.cloze-box li').filter(function (li) {
+      return Array.prototype.some.call(li.children, function (c) { return c.classList.contains('cloze'); });
+    });
+    if (items.length) {
+      var seq = {};
+      items.forEach(function (li) {
+        var sec = li.closest('section'), sid = (sec && sec.id) || 'p';
+        seq[sid] = (seq[sid] || 0) + 1;
+        li.dataset.wr = sid + '-' + seq[sid];
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'wr-btn';
+        var ans = Array.prototype.filter.call(li.children, function (c) { return c.classList.contains('cloze'); })[0];
+        li.insertBefore(b, ans.nextSibling);
+        li._wrb = b;
+        b.addEventListener('click', function () {
+          if (wrong[li.dataset.wr]) delete wrong[li.dataset.wr]; else wrong[li.dataset.wr] = 1;
+          save('wrong', wrong); wrPaint();
+        });
+      });
+      var bar = document.createElement('div');
+      bar.className = 'wr-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '틀린 문제');
+      bar.innerHTML = '<span>틀린 문제 <b class="wr-n">0</b>개</span>' +
+        '<button type="button" class="btn pri wr-only">틀린 것만 보기</button>' +
+        '<button type="button" class="btn wr-clear">표시 지우기</button>';
+      body.appendChild(bar); body.classList.add('wr-on');
+      var onlyBtn = $('.wr-only', bar), clearBtn = $('.wr-clear', bar);
+      onlyBtn.addEventListener('click', function () {
+        var on = !body.classList.contains('wr-only');
+        body.classList.toggle('wr-only', on);
+        if (on) $$('li.wrong .cloze').forEach(function (c) { c.classList.remove('open'); });
+        wrPaint(); window.scrollTo(0, 0);
+      });
+      clearBtn.addEventListener('click', function () {
+        if (!confirm('틀림 표시를 모두 지울까요?')) return;
+        wrong = {}; save('wrong', wrong); body.classList.remove('wr-only'); wrPaint();
+      });
+      function wrPaint() {
+        var n = 0;
+        $$('.wr-has').forEach(function (el) { el.classList.remove('wr-has'); });
+        items.forEach(function (li) {
+          var on = !!wrong[li.dataset.wr], b = li._wrb;
+          li.classList.toggle('wrong', on);
+          b.textContent = on ? '틀림 ✓' : '틀림';
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (!on) return;
+          n++;
+          for (var p = li.parentElement; p && p !== body; p = p.parentElement) {
+            if (p.tagName === 'LI' || p.tagName === 'SECTION') p.classList.add('wr-has');
+          }
+        });
+        if (!n) body.classList.remove('wr-only');
+        $('.wr-n', bar).textContent = n;
+        onlyBtn.disabled = !n && !body.classList.contains('wr-only');
+        onlyBtn.textContent = body.classList.contains('wr-only') ? '전체 보기' : '틀린 것만 보기';
+        clearBtn.disabled = !n;
+      }
+      wrPaint();
+    }
+  }
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>

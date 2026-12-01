@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터베이스 CH07 SQL 응용 · 외우기 정리 (검토용)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* study-html v3 · 교수님 설명을 다시 듣는 페이지 — 모든 수업 파일이 이 블록을 바이트 동일하게 공유한다 */
+:root{
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,"D2Coding",monospace;
+  --bg:#F5F7F6; --surface:#FFFFFF; --ink:#1A2523; --ink-2:#4A5754; --ink-3:#6E7B78; --line:#E3E8E6;
+  --teal:#0F766E; --teal-soft:#E6F4F1; --teal-ink:#0B5C55;
+  --exam:#B45309; --exam-soft:#FFF4DC; --exam-line:#F5C772;
+  --mark:#FDE68A; --mark-ink:#3B2F05;
+  --ok:#15803D; --ok-soft:#E8F6EC; --no:#B91C1C; --no-soft:#FDECEC;
+  --code-bg:#1E2A28; --code-ink:#E6EEEC; --code-hl:#FDE68A; --code-dim:#8FA39F;
+  --r:14px;
+}
+:root[data-theme="dark"]{
+  --bg:#111716; --surface:#18201F; --ink:#E8EEEC; --ink-2:#B4C0BD; --ink-3:#8D9A97; --line:#2A3533;
+  --teal:#2DD4BF; --teal-soft:#14302C; --teal-ink:#5EEAD4;
+  --exam:#FBBF24; --exam-soft:#2E2512; --exam-line:#6B5220;
+  --mark:#6B5A1E; --mark-ink:#FDE68A;
+  --ok:#4ADE80; --ok-soft:#14291B; --no:#F87171; --no-soft:#2E1616;
+  --code-bg:#0B1110;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:.9em;background:var(--teal-soft);color:var(--teal-ink);border-radius:5px;padding:1px 5px}
+a{color:var(--teal)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon[hidden]{display:none}
+button{font-family:inherit}
+
+/* 상단 바 */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:52px;font-size:14px}
+.topbar .home{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden;min-width:40px}
+.topbar .bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.topbar .pct{color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.tbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:8px;height:34px;width:34px;cursor:pointer;display:grid;place-items:center;flex:none}
+.tbtn:hover{color:var(--ink);border-color:var(--ink-3)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* 히어로 */
+.hero{padding:40px 0 8px}
+.eyebrow{font-size:14px;color:var(--teal);font-weight:600}
+.hero h1{font-size:clamp(26px,5vw,32px);line-height:1.3;margin:6px 0 12px;letter-spacing:-.02em}
+.hero .lead{font-size:18px;color:var(--ink-2);margin:0 0 24px}
+.goal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.goal h2{margin:0 0 8px;font-size:15px;color:var(--ink-3);font-weight:600}
+.goal ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.goal li{counter-increment:g;display:flex;gap:12px;padding:5px 0;font-weight:500}
+.goal li::before{content:counter(g);flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal-soft);color:var(--teal-ink);font-size:14px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.goal .time{margin-top:10px;font-size:14px;color:var(--ink-3)}
+.exam{background:var(--exam-soft);border:2px solid var(--exam-line);border-radius:var(--r);padding:14px 20px;margin-top:14px}
+.exam h2{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;font-weight:800;color:var(--exam);letter-spacing:.04em}
+.exam ul{margin:0;padding-left:18px;font-size:16px}
+.exam li{margin:2px 0}
+
+/* 오늘의 흐름 = 목차 */
+.flow{display:flex;gap:8px;margin:24px 0 8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.flow a{flex:1 0 118px;text-decoration:none;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;transition:border-color .15s,background .15s}
+.flow a b{display:block;color:var(--teal);font-size:12px}
+.flow a:hover{border-color:var(--teal)}
+.flow a.done{border-color:var(--teal);background:var(--teal-soft)}
+.flow a.done b::after{content:" ✓"}
+.flow a.active{box-shadow:inset 0 -3px 0 var(--teal)}
+
+/* 장면 */
+.ch{padding:48px 0 8px}
+.ch-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.ch-num{flex:none;font-size:14px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:10px;padding:6px 10px;margin-top:4px;white-space:nowrap}
+.ch-head h2{margin:0;font-size:clamp(21px,4vw,26px);line-height:1.35;letter-spacing:-.02em}
+.ch-head .sub{color:var(--ink-3);font-size:15px;margin-top:4px}
+.ch h3{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}
+.ch p{margin:0 0 16px}
+.ch ul.plain,.ch ol.plain{margin:0 0 16px;padding-left:22px}
+.ch ul.plain li,.ch ol.plain li{margin:4px 0}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 2px;font-weight:600}
+
+.hook{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 20px}
+.hook .q{font-size:19px;font-weight:700;margin:0 0 4px;line-height:1.5}
+.hook .h{color:var(--ink-3);font-size:15px;margin:0}
+
+.prof{display:flex;gap:12px;margin:20px 0}
+.prof .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+:root[data-theme="dark"] .prof .av{color:#062b27}
+.prof .bubble{background:var(--teal-soft);border-radius:4px 14px 14px 14px;padding:12px 16px;font-size:16px;color:var(--teal-ink);flex:1}
+.prof .bubble small{display:block;color:var(--ink-3);font-size:12px;margin-top:4px}
+
+.analogy{border-left:4px solid var(--teal);padding:4px 0 4px 16px;margin:20px 0;color:var(--ink-2)}
+.analogy b{color:var(--ink)}
+
+.code{background:var(--code-bg);color:var(--code-ink);border-radius:var(--r);padding:16px 18px;font-size:14.5px;line-height:1.7;overflow-x:auto;margin:16px 0 8px;white-space:pre}
+.code .c{color:var(--code-dim)}
+.code .hl{background:color-mix(in srgb,var(--code-hl) 22%,transparent);color:var(--code-hl);border-radius:4px;padding:0 3px}
+.code .file{display:block;color:var(--code-dim);font-size:12px;margin-bottom:6px;letter-spacing:.03em}
+.anno{list-style:none;margin:0 0 20px;padding:0}
+.anno li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.anno li:last-child{border:0}
+.anno .k{flex:none;font-family:var(--mono);font-size:14px;background:var(--mark);color:var(--mark-ink);border-radius:5px;padding:1px 7px;height:fit-content;margin-top:3px;max-width:45%;overflow-wrap:anywhere}
+
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:20px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig svg text{font-family:var(--font)}
+.fig figcaption{font-size:14px;color:var(--ink-3);text-align:center;margin-top:8px}
+
+.table-wrap{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-wrap table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+.table-wrap th,.table-wrap td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.table-wrap th{background:var(--teal-soft);color:var(--teal-ink);font-weight:700;white-space:nowrap}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap td.hl,.table-wrap th.hl{background:color-mix(in srgb,var(--mark) 45%,transparent)}
+.table-wrap caption{caption-side:bottom;font-size:13px;color:var(--ink-3);padding:8px;text-align:left}
+
+.key{background:var(--exam-soft);border:2px solid var(--exam-line);border-radius:var(--r);padding:16px 20px;margin:24px 0}
+.key .lbl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--exam);letter-spacing:.04em}
+.key .lbl svg,.exam h2 svg{width:16px;height:16px;fill:currentColor}
+.key p{margin:6px 0 0;font-size:18px;font-weight:700;line-height:1.55}
+.key .mn{margin-top:8px;font-size:15px;color:var(--ink-2);font-weight:500}
+.key .mn b{color:var(--exam)}
+
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 24px}
+.vs>div{border-radius:12px;padding:12px 14px;font-size:15px}
+.vs .x{background:var(--no-soft)} .vs .o{background:var(--ok-soft)}
+.vs>div>b:first-child{display:block;font-size:13px}
+.vs .x>b:first-child{color:var(--no)} .vs .o>b:first-child{color:var(--ok)}
+@media(max-width:560px){.vs{grid-template-columns:1fr}}
+
+.check{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:24px 0}
+.check .lbl{font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.04em}
+.check .q{font-weight:700;margin:4px 0 12px}
+.check .opts{display:grid;gap:8px}
+.check .o{text-align:left;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.5;transition:border-color .15s,background .15s}
+.check .o:hover{border-color:var(--teal)}
+.check .o.right{border-color:var(--ok);background:var(--ok-soft)}
+.check .o.wrong{border-color:var(--no);background:var(--no-soft)}
+.check .fb{display:none;margin-top:12px;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
+.check .fb b{color:var(--ink)}
+.check.answered .fb{display:block}
+.check.answered .o{cursor:default}
+
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 0;padding:12px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);font-size:15px}
+.next label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;min-height:32px}
+.next input{width:20px;height:20px;accent-color:var(--teal);cursor:pointer}
+.next a{color:var(--teal);text-decoration:none;font-weight:600}
+
+/* 시험 직전 복습 */
+.review{border-top:2px solid var(--line);margin-top:48px}
+.rv-h{display:flex;align-items:baseline;gap:8px;font-size:19px;margin:36px 0 6px}
+.rv-h small{font-size:14px;color:var(--ink-3);font-weight:500}
+.rv-d{color:var(--ink-3);font-size:15px;margin:0 0 12px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme="dark"] .btn.pri{color:#062b27}
+
+/* 공책 정리 칸 (코넬식, 스크립트가 장면의 "시험엔 이렇게"로 채움) */
+.nb{padding:0;overflow:hidden}
+.nb-head,.nb-row{display:grid;grid-template-columns:34% 1fr}
+.nb-head{background:var(--teal-soft);color:var(--teal-ink);font-weight:700;font-size:14px}
+.nb-head span{padding:10px 16px}
+.nb-head span+span{border-left:2px solid var(--teal)}
+.nb-row{border-top:1px solid var(--line)}
+.nb-q{padding:14px 16px;font-weight:700;font-size:15px;line-height:1.55;display:flex;gap:8px}
+.nb-n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;margin-top:1px}
+:root[data-theme="dark"] .nb-n{color:#062b27}
+.nb-a{position:relative;padding:14px 16px 40px;border-left:2px solid var(--teal);font-size:15.5px;line-height:1.75}
+.nb-a p{margin:0}
+.nb-sub{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--ink-3)}
+.nb-draw li{margin:4px 0}
+.nb-mn{margin-top:6px;font-size:13.5px;font-weight:700;color:var(--exam)}
+.nb-ok{position:absolute;right:12px;bottom:8px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);cursor:pointer}
+.nb-ok input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer}
+.nb-row.done .nb-q{color:var(--ink-3)}
+.nb.hide .nb-a:not(.open){background:var(--bg);cursor:pointer}
+.nb.hide .nb-a:not(.open) .nb-txt,.nb.hide .nb-a:not(.open) .nb-txt *{color:transparent!important;background:none!important;user-select:none}
+.nb.hide .nb-a:not(.open)::before{content:"눌러서 답 확인";position:absolute;left:16px;top:14px;font-size:13px;color:var(--ink-3)}
+.nb-draw,.nb-sum{border-top:1px solid var(--line);padding:14px 16px;font-size:15px}
+.nb-draw ol{margin:6px 0 0;padding-left:20px}
+.nb-sum p{margin:6px 0 0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:10px;color:var(--ink-2)}
+.nb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 16px 16px}
+.nb-foot .btns{margin-top:14px}
+.nb-count{margin-top:14px;font-size:14px;color:var(--teal-ink);font-weight:700}
+@media(max-width:640px){
+  .nb-head{display:none}
+  .nb-row{grid-template-columns:1fr}
+  .nb-a{border-left:0;border-top:1px dashed var(--line)}
+}
+
+.sheet .grp{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sheet .grp:last-of-type{border-bottom:0}
+.sheet h4{margin:0 0 6px;font-size:16px}
+.sheet ul{margin:0;padding-left:20px;font-size:15.5px}
+.sheet li{margin:3px 0}
+.sheet .kw{font-weight:700;background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 2px;border-radius:2px;transition:color .15s}
+.sheet .mn{display:inline-block;font-size:13px;font-weight:700;color:var(--exam);background:var(--exam-soft);border-radius:6px;padding:0 7px;margin-left:4px}
+.sheet .ex-t{color:var(--exam);font-weight:800;font-size:14px}
+.sheet .legend{font-size:13px;color:var(--ink-3);margin:0 0 6px}
+.sheet.hide .kw{color:transparent;background:var(--mark);cursor:pointer;user-select:none}
+.sheet.hide .kw.open{color:var(--mark-ink)}
+
+.cloze-box p{margin:0;line-height:2.1}
+.cloze{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--teal);color:transparent;background:var(--teal-soft);border-radius:4px 4px 0 0;padding:0 6px;cursor:pointer;line-height:1.5;transition:color .15s}
+.cloze.open{color:var(--teal-ink);font-weight:700}
+.cloze{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+
+.fc-top{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-3);margin-bottom:10px}
+.fc-stage{perspective:1200px}
+.fc-card{all:unset;display:block;width:100%;min-height:190px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .35s}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-card:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:var(--r)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;justify-content:center;border:1.5px solid var(--line);background:var(--bg)}
+.fc-face.back{transform:rotateY(180deg);background:var(--teal-soft);border-color:var(--teal)}
+.fc-face .lbl{font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.06em;margin-bottom:6px}
+.fc-face .txt{font-size:17px;font-weight:600;line-height:1.6}
+.fc-items,.fc-print{display:none}
+.fc-keys{font-size:13px;color:var(--ink-3);margin-top:8px}
+
+.quiz .q{padding:16px 0;border-bottom:1px solid var(--line)}
+.quiz .q:first-child{padding-top:0}
+.quiz .qt{font-weight:700;margin:0 0 10px}
+.quiz .qt b{color:var(--teal);margin-right:4px}
+.quiz .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:16px;line-height:1.5}
+.quiz .opt:hover{border-color:var(--teal)}
+.quiz .opt input{margin-top:5px;accent-color:var(--teal);flex:none}
+.quiz .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.quiz .opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.quiz .explain{display:none;margin-top:10px;font-size:15px;color:var(--ink-2);background:var(--bg);border-radius:10px;padding:10px 14px}
+.quiz .q.graded .explain{display:block}
+.quiz-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.quiz-foot [data-quiz-score]{font-weight:800;color:var(--teal)}
+.quiz-foot [data-quiz-score].perfect{color:var(--ok)}
+
+.explain-box .eq{font-weight:700;margin:0 0 10px}
+.explain-box textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.explain-box .eb-foot{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink-3)}
+.model-answer{display:none;margin-top:12px;background:var(--teal-soft);color:var(--ink);border-radius:10px;padding:12px 16px;font-size:15.5px}
+.model-answer.open{display:block}
+
+details.ref{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 20px;margin-top:36px}
+details.ref summary{cursor:pointer;padding:16px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref summary::after{content:"펼치기";font-size:13px;color:var(--ink-3);font-weight:500}
+details.ref[open] summary::after{content:"접기"}
+details.ref summary small{font-weight:500;color:var(--ink-3);font-size:14px}
+details.ref .ref-body{padding-bottom:16px;font-size:16px}
+details.ref h4{margin:16px 0 6px;font-size:16px}
+details.ref p{margin:0 0 10px}
+
+footer{color:var(--ink-3);font-size:13px;padding:48px 0 64px;text-align:center}
+
+@media(max-width:560px){
+  body{font-size:16.5px}
+  .hero{padding-top:28px}
+  .ch{padding-top:40px}
+  .ch-head{flex-direction:column;gap:8px}
+  .ch-num{margin-top:0}
+  .goal,.hook,.check,.key,.box{padding-left:16px;padding-right:16px}
+}
+/* 틀린 문제 체크 (연습문제 페이지만, data-week가 "연습문제"로 시작) */
+.wr-btn{margin-left:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-3);border-radius:8px;padding:0 9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:30px;vertical-align:middle;white-space:nowrap}
+.wr-btn:hover{border-color:var(--no);color:var(--no)}
+li.wrong{background:var(--no-soft);box-shadow:inset 3px 0 0 var(--no);border-radius:6px;padding-left:8px}
+li.wrong>.wr-btn{border-color:var(--no);background:var(--no);color:#fff}
+:root[data-theme="dark"] li.wrong>.wr-btn{color:#2e1616}
+body.wr-on{padding-bottom:84px}
+.wr-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 32px);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.wr-bar b{color:var(--no);font-variant-numeric:tabular-nums}
+.wr-bar .btn{min-height:36px;padding:5px 12px;font-size:14px}
+.wr-bar .btn[disabled]{opacity:.45;cursor:not-allowed}
+body.wr-only .cloze-box li:not(.wrong):not(.wr-has),body.wr-only main>section.ch:not(.wr-has),body.wr-only .flow{display:none}
+body.wr-only .cloze-box>p.rv-d{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  :root[data-theme="dark"]{--bg:#F5F7F6;--surface:#FFFFFF;--ink:#1A2523;--ink-2:#4A5754;--ink-3:#6E7B78;--line:#E3E8E6;--teal:#0F766E;--teal-soft:#E6F4F1;--teal-ink:#0B5C55;--exam:#B45309;--exam-soft:#FFF4DC;--exam-line:#F5C772;--mark:#FDE68A;--mark-ink:#3B2F05;--ok:#15803D;--ok-soft:#E8F6EC;--no:#B91C1C;--no-soft:#FDECEC;--code-bg:#1E2A28}
+  .wr-btn,.wr-bar{display:none!important}
+  .topbar,.flow,.next,.btns,.btn,.quiz-foot,.fc-stage,.fc-top,.fc-keys,.eb-foot,textarea{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .fc-print{display:block}
+  .check .fb,.quiz .explain,.model-answer{display:block}
+  .cloze{color:inherit}
+  .ch{break-inside:auto;padding-top:20px}
+  .key,.check,.fig,.table-wrap{break-inside:avoid}
+  .nb-ok,.nb-count,.nb-foot{display:none!important}
+  .nb .nb-a .nb-txt,.nb .nb-a .nb-txt *{color:inherit!important}
+  .nb .nb-a::before{content:none!important}
+  .nb-row{break-inside:avoid}
+  body.print-nb main>:not(#review),body.print-nb #review>:not(.nb-wrap),body.print-nb footer{display:none!important}
+  body.print-nb .review{border-top:0;margin-top:0}
+}
+</style>
+</head>
+<body data-course="데이터베이스" data-week="7장-외우기">
+<header class="topbar"><div class="wrap">
+  <a class="home" href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>데이터베이스</a>
+  <span class="bar" aria-hidden="true"><i id="pbar"></i></span><span class="pct" id="ppct">0%</span>
+  <button class="tbtn" id="btn-print" type="button" aria-label="인쇄"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg></button>
+  <button class="tbtn" id="btn-theme" type="button" aria-label="다크 모드 전환"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">기말 대비 · CH07 SQL 응용 (10/29 + 11/3 + 11/5) · 외우기 정리 · 검토용</div>
+    <h1>CH07 SQL 응용, 한 장에 외우고 풀자</h1>
+    <p class="lead">괜찮으면 <a href="기말고사_대비.html">기말고사 대비</a> 페이지에 합쳐요. 위쪽 "외울 단어"는 <b>키워드 가리기</b>로 가린 채 떠올리고, "이해할 것"은 순서대로 따라 풀어 보세요.</p>
+    <div class="goal">
+      <h2>이 페이지를 다 보면 할 수 있는 것</h2>
+      <ol><li>7장 · 저장 프로시저 · 트리거 · 사용자 정의 함수를 부르는 법과 장단점으로 구별하고, 예제 프로시저의 CALL 결과를 univDB 데이터로 말한다</li><li>7장 · 트랜잭션의 ACID와 세 종류를 설명하고, 체크포인트 · 장애 시점 · 커밋 위치로 REDO / UNDO를 판단한다</li><li>7장 · 공유 · 독점 로크 양립성, 2단계 로킹, 고립 수준 4단계와 생기는 문제를 짝지어 쓴다</li></ol>
+      <div class="time">장마다 · 외울 단어(키워드 가리기) → 이해할 것 → 답안 문장 → 마지막 5분 공책 쓰기</div>
+    </div>
+    <div class="exam">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>교수님이 시험 얘기한 것</h2>
+      <ul>
+        <li><b>기말 범위</b> — CH07~CH12, CH12는 나간 데까지 · CH11 데이터웨어하우스(보강 강의)는 제외 · 방식은 중간과 비슷 (11/24 공지)</li>
+        <li><b>CH07 SQL 응용</b> — 네 가지 비교 — "중요한 건 내장 함수 · 저장 프로시저 · 트리거 · 사용자 정의 함수가 왜 다르고 어떤 효과를 얻는지" (10/29 2부 05:57, 21쪽)</li><li><b>CH07 SQL 응용</b> — <b>저장 프로시저</b> — "항상 더 빠른 건 아니다"를 두 번 강조 · 버전 관리 · 테스트가 어렵고 자주 바뀌는 데엔 안 좋다 (10/29 1부 30:19~31:49, 7쪽)</li><li><b>CH07 SQL 응용</b> — <b>ACID</b> — "이 네 가지 특성을 반드시 이해하고 있어야" (11/3 12:52, 24쪽)</li><li><b>CH07 SQL 응용</b> — <b>회복(REDO / UNDO)</b> — 장애 시점 · 체크포인트 · 커밋 위치로 결정, "T1만 커밋했고 T2는 커밋하지 않았다. 요게 중요해요" (11/5 05:04~09:16, 35~36쪽)</li><li><b>CH07 SQL 응용</b> — <b>고립 수준 실습</b>(45쪽) — "이것은 꼭 해 보세요" (11/5 51:54)</li><li><b>CH07 SQL 응용</b> — 기말 방식 — 중간처럼 내지만 문제 풀이를 외워서 그대로 쓰면 안 되고 이해해야 푸는 문제 (11/3 40:35)</li><li><b>CH07 SQL 응용</b> — 내장 함수 — "외우려고 하지 말고 저런 게 있구나", 날짜 · 시간 함수는 "큰 의미 없다" (10/29 1부 16:43 · 17:00)</li>
+      </ul>
+    </div>
+    <nav class="flow" aria-label="장 목록"><a href="#c7-words"><b>CH07</b>SQL 응용</a></nav>
+  </div>
+<!-- 7장 외울 단어 -->
+  <section class="ch" id="c7-words">
+    <div class="ch-head"><span class="ch-num">7장</span>
+      <div><h2>7장 SQL 응용 · 외울 단어</h2><div class="sub">10/29 + 11/3 + 11/5 · 키워드 가리기 → 노란 칸을 하나씩 눌러 확인 · 앞 절(1~4절)과 뒤 절(5절 트랜잭션)을 따로 가릴 수 있어요</div></div></div>
+    <nav class="flow" aria-label="7장 순서">
+      <a href="#c7-u1"><b>1</b>내장 함수</a>
+      <a href="#c7-u2"><b>2</b>저장 프로시저</a>
+      <a href="#c7-u3"><b>3</b>넷 비교</a>
+      <a href="#c7-u4"><b>4</b>트랜잭션 · ACID</a>
+      <a href="#c7-u5"><b>5</b>세 종류</a>
+      <a href="#c7-u6"><b>6</b>로그 · 체크포인트</a>
+      <a href="#c7-u7"><b>7</b>REDO · UNDO</a>
+      <a href="#c7-u8"><b>8</b>로크</a>
+      <a href="#c7-u9"><b>9</b>2단계 로킹</a>
+      <a href="#c7-u10"><b>10</b>고립 수준</a>
+      <a href="#c7-ans"><b>답</b>답안 문장</a>
+    </nav>
+
+    <h3>A. 1~4절 · 함수 · 프로시저 · 트리거 (10/29, 2~21쪽 · 트리거 13~16쪽과 사용자 정의 함수 17~20쪽은 녹음 없음)</h3>
+    <div class="box sheet" id="sheet-7a">
+      <p class="legend">한 줄에 "단어 : 뜻" 하나 · 굵은 글씨 = 단어 · 노란 칸 = 꼭 외울 것 · ★ 출제</p>
+      <div class="grp"><h4>① 내장 함수 (10/29, 2~6쪽) <span class="ex-t">교수님: 외우지 말고 "이런 게 있구나"</span></h4><ul>
+        <li><b>함수</b> : 값을 넣으면 정해진 일을 하고 결과 값을 돌려주는 것</li>
+        <li><b>반환</b> : 함수가 결과 값을 돌려주는 것</li>
+        <li><b>내장 함수</b> (built-in function) : DBMS가 <span class="kw">미리 만들어 둔</span> 함수, 열 이름이나 상수를 받아 값 하나를 반환</li>
+        <li><b>쓰는 곳</b> : SELECT절 · WHERE절뿐 아니라 <span class="kw">UPDATE의 SET절</span>에서도 쓴다</li>
+        <li><b>종류</b> : 숫자 함수, 문자 함수, 날짜 · 시간 함수</li>
+        <li><b>ABS</b> : 절댓값, ABS(-17)은 17</li>
+        <li><b>CEIL</b> : 그 값보다 큰 정수 중 가장 작은 수(올림), CEIL(3.28)은 4</li>
+        <li><b>FLOOR</b> : 그 값보다 작은 정수 중 가장 큰 수(내림), FLOOR(4.259)는 4</li>
+        <li><b>ROUND</b>(값, 자리수) : 소수점 아래 자리수까지 반올림, 88.6667을 2자리로 하면 88.67</li>
+        <li><b>바이트</b> : 글자를 저장하는 칸의 단위, 영어 한 글자는 1바이트</li>
+        <li><b>LENGTH</b> : 문자열의 <span class="kw">바이트 수</span>, 교재는 한글을 2바이트로 봐서 '데이터베이스'는 12</li>
+        <li><b>CHAR_LENGTH</b> : 문자열의 <span class="kw">글자 수</span>, '데이터베이스'는 6</li>
+        <li><b>LEFT / RIGHT</b>(문자열, 길이) : 왼쪽 / 오른쪽에서 길이만큼, RIGHT('2026', 2)는 '26'</li>
+        <li><b>SUBSTRING</b>(문자열, 위치, 길이) : 위치번째부터 길이만큼 잘라 냄, SUBSTRING('데이터베이스', 2, 3)은 '이터베'</li>
+        <li><b>CONCAT</b> : 문자열을 이어 붙임, CONCAT('컴퓨터', '학과')는 '컴퓨터학과'</li>
+        <li><b>REPLACE</b>(문자열, 찾을 것, 바꿀 것) : 일부를 바꿔치기, '데이터베이스'의 '데이터'를 '지식'으로 바꾸면 '지식베이스'</li>
+        <li><b>REPEAT</b>(문자열, 횟수) : 횟수만큼 반복, REPEAT('*', 7)은 *******</li>
+        <li><b>LAST_DAY</b> : 그 날짜가 있는 달의 마지막 날</li>
+        <li><b>DATEDIFF</b> : 두 날짜 사이가 며칠인지</li>
+        <li><b>DATE_FORMAT</b> : 날짜를 원하는 모양으로 바꿈, %Y는 4자리 연도 · %y는 2자리 연도</li></ul></div>
+      <div class="grp"><h4>② 저장 프로시저 (10/29, 7~12쪽) <span class="ex-t">★ 항상 빠른 건 아니다</span></h4><ul>
+        <li><b>객체</b> : 테이블처럼 데이터베이스 안에 이름을 붙여 저장해 두는 것</li>
+        <li><b>저장 프로시저</b> (stored procedure) : 미리 작성해 데이터베이스 안에 저장한 <span class="kw">SQL 문장들의 묶음</span>, 독립된 하나의 객체</li>
+        <li><b>만들기</b> : CREATE PROCEDURE 이름(매개변수) BEGIN … END</li>
+        <li><b>부르기</b> : <span class="kw">CALL</span> 프로시저이름(값들)</li>
+        <li><b>매개변수</b> : 프로시저에 값을 넣거나 받아 오는 통로</li>
+        <li><b>IN</b> : 값을 <span class="kw">넣는</span> 매개변수</li>
+        <li><b>OUT</b> : 결과를 <span class="kw">받아 오는</span> 매개변수</li>
+        <li><b>INOUT</b> : 넣기와 받아 오기를 둘 다 하는 매개변수</li>
+        <li><b>DELIMITER //</b> : 문장 끝 표시를 ;에서 //로 잠깐 바꾼다, 프로시저 안에 ;가 많아서 끝을 헷갈리지 않게</li>
+        <li><b>변수</b> : 값을 잠깐 담아 두는 이름 붙은 칸</li>
+        <li><b>DECLARE</b> : 프로시저 안에서 쓸 변수를 만든다</li>
+        <li><b>커서</b> (cursor) : SELECT 결과를 <span class="kw">한 행씩</span> 꺼내 반복 처리하게 해 주는 것</li>
+        <li><b>커서 쓰는 순서</b> : DECLARE로 정하고 <span class="kw">OPEN</span>으로 열고 FETCH로 한 행씩 꺼내고 <span class="kw">CLOSE</span>로 닫는다</li>
+        <li><b>네트워크 부하</b> : 서버와 주고받는 데이터가 많아서 생기는 부담</li>
+        <li><b>장점</b> : 긴 SQL 대신 CALL만 보내니 <span class="kw">네트워크 부하가 줄고</span>, 여러 프로그램이 함께 쓸 수 있다</li>
+        <li><b>컴파일</b> : 실행할 수 있게 미리 번역해 두는 것</li>
+        <li><b>교수님 주의</b> : 미리 컴파일해 뒀다고 <span class="kw">항상 더 빠른 건 아니다</span></li>
+        <li><b>단점</b> : 규칙이 바뀌면 DB 안의 프로시저도 고쳐야 해서 <span class="kw">버전 관리 · 테스트</span>가 어렵다</li>
+        <li><b>어울리는 곳</b> : <span class="kw">자주 바뀌지 않는</span> 고정된 규칙</li>
+        <li><b>예</b> : InsertOrUpdateCourse를 처음 CALL하면 c006을 INSERT, 같은 과목번호로 또 CALL하면 UPDATE</li>
+        <li><b>삭제</b> : DROP PROCEDURE 이름</li></ul></div>
+      <div class="grp"><h4>③ 트리거 (13~16쪽) <span class="ex-t">녹음 없음 · 교재 기준</span></h4><ul>
+        <li><b>이벤트</b> : 데이터 변경처럼 DB에서 일어나는 일, INSERT · UPDATE · DELETE</li>
+        <li><b>트리거</b> (trigger) : 정해 둔 이벤트가 일어나면 감지해서 <span class="kw">자동으로 실행</span>되는 사용자 정의 프로시저</li>
+        <li><b>실행 시점</b> : INSERT · UPDATE · DELETE 실행 <span class="kw">직전(BEFORE)</span> 또는 <span class="kw">직후(AFTER)</span></li>
+        <li><b>무결성 제약 조건</b> : 데이터가 늘 지켜야 하는 규칙, 기본키 중복 금지 같은 것</li>
+        <li><b>쓰는 이유</b> : 무결성 제약 조건을 유지하거나 업무 규칙을 적용하려고</li>
+        <li><b>부르는 법</b> : CALL 없이 이벤트가 생기면 <span class="kw">저절로</span></li>
+        <li><b>FOR EACH ROW</b> : 바뀌는 행마다 한 번씩 실행</li>
+        <li><b>OLD.열이름</b> : 처리 <span class="kw">직전</span>의 값</li>
+        <li><b>NEW.열이름</b> : 처리 <span class="kw">직후</span>의 값</li>
+        <li><b>예</b> : 학생에 남학생을 INSERT하면 AFTER INSERT 트리거가 남녀학생총수의 '남' 인원수를 1 올린다</li>
+        <li><b>단점</b> : 성능이 다소 떨어질 수 있다</li>
+        <li><b>삭제</b> : DROP TRIGGER 이름</li></ul></div>
+      <div class="grp"><h4>④ 사용자 정의 함수 · 셋 비교 (17~21쪽) <span class="ex-t">함수는 녹음 없음 · 교재 기준 · ★ 21쪽 비교는 10/29</span></h4><ul>
+        <li><b>사용자 정의 함수</b> (user defined function) : 사용자가 직접 만들어 DBMS 안에 저장한 함수, SELECT문이나 프로시저 안에서 불려 <span class="kw">결과 값을 반환</span></li>
+        <li><b>만들기</b> : CREATE FUNCTION 이름(매개변수 자료형) <span class="kw">RETURNS</span> 반환 자료형 BEGIN … RETURN 값 END</li>
+        <li><b>스칼라 함수</b> : 값 <span class="kw">하나</span> 또는 NULL을 반환</li>
+        <li><b>테이블 함수</b> : 행마다 열이 있는 <span class="kw">테이블</span>을 반환</li>
+        <li><b>예</b> : Fn_Grade('A')는 '최우수', B는 '우수', C는 '보통', D나 F는 '미흡'</li>
+        <li><b>셋의 공통점</b> : 셋 다 사용자가 만들어 DB 안에 저장하고, IF · 반복처럼 순서대로 처리하는 문장으로 쓴다</li>
+        <li><b>저장 프로시저 효과</b> : 여러 프로그램이 공유해서 처리의 <span class="kw">일관성 · 보안</span>이 좋아지고, 보내는 SQL이 줄어 반복 처리 성능이 좋아진다</li>
+        <li><b>트리거 효과</b> : 복잡한 <span class="kw">무결성</span>을 강화하고 업무 규칙을 자동으로 지킨다, 대신 성능이 다소 떨어질 수 있다</li>
+        <li><b>사용자 정의 함수 효과</b> : 값뿐 아니라 <span class="kw">테이블도 반환</span>해서 SQL 기능을 넓히고 작성이 편해진다</li>
+        <li><b>부르는 법 구분</b> : 프로시저는 <span class="kw">CALL</span>, 트리거는 <span class="kw">자동</span>, 함수는 <span class="kw">SELECT 안에서</span></li></ul></div>
+      <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
+    </div>
+
+    <h3>B. 5절 · 트랜잭션 · 회복 · 로크 (11/3 + 11/5, 22~45쪽)</h3>
+    <div class="box sheet" id="sheet-7b">
+      <p class="legend">한 줄에 "단어 : 뜻" 하나 · 굵은 글씨 = 단어 · 노란 칸 = 꼭 외울 것 · ★ 출제</p>
+      <div class="grp"><h4>⑤ 트랜잭션 · ACID (11/3, 22~25쪽) <span class="ex-t">★ ACID 반드시 이해</span></h4><ul>
+        <li><b>트랜잭션</b> (transaction) : <span class="kw">한 묶음</span>으로 처리해야 하는 SQL 명령문들의 집합</li>
+        <li><b>규칙</b> : 모두 정상 처리돼야 함께 완료되고, 하나라도 오류가 나면 <span class="kw">전체를 취소</span></li>
+        <li><b>커밋</b> (commit) : 실행 결과를 데이터베이스에 <span class="kw">최종 반영</span>하는 것, 정상 종료</li>
+        <li><b>롤백</b> (rollback) : 반영하지 않고 취소해서 <span class="kw">원래 상태로 되돌리는</span> 것</li>
+        <li><b>커밋 전 결과</b> : 롤백될 수 있으니 아직 <span class="kw">임시</span> 결과일 뿐, 메모리에만 있다</li>
+        <li><b>예</b> : 계좌 이체는 A에서 빼는 UPDATE와 B에 넣는 UPDATE, 둘 중 하나만 되면 안 돼서 묶는다</li>
+        <li><b>장애</b> : 시스템이 갑자기 멈추거나 끊기는 사고, 정전 · 네트워크 끊김 · 사용자의 강제 종료 등</li>
+        <li><b>원자성</b> (Atomicity) : 모두 실행해 완료하거나 모두 취소, <span class="kw">all or nothing</span></li>
+        <li><b>일관성</b> (Consistency) : 실행 전에도 후에도 데이터베이스가 <span class="kw">일관된 상태</span>, 제약 조건이 깨지지 않는다</li>
+        <li><b>고립성</b> (Isolation) : 커밋될 때까지 임시 결과를 <span class="kw">다른 트랜잭션에 공개하지 않는다</span></li>
+        <li><b>지속성</b> (Durability) : 일단 커밋되면 장애가 나도 결과가 <span class="kw">보존</span>된다</li>
+        <li><b>로킹</b> (locking) : 데이터를 잠가서 다른 트랜잭션이 못 건드리게 하는 것</li>
+        <li><b>로깅</b> (logging) : 데이터를 바꾼 일을 기록(로그)으로 차례대로 남기는 것</li>
+        <li><b>동시성 제어 모듈</b> : 동시에 실행되는 트랜잭션끼리 간섭하지 않게 제어, 고립성 · 일관성 담당, 대표 기법 <span class="kw">로킹</span></li>
+        <li><b>회복 모듈</b> : 장애가 나도 원자성 · 지속성을 지키게 복구, 대표 기법 <span class="kw">로깅</span></li></ul></div>
+      <div class="grp"><h4>⑥ 트랜잭션 3종류 (11/3, 26~31쪽)</h4><ul>
+        <li><b>명시적 트랜잭션</b> : <span class="kw">시작과 끝</span>을 사용자가 직접 지정, START TRANSACTION으로 시작해 COMMIT 또는 ROLLBACK으로 끝</li>
+        <li><b>명시적의 다른 이름</b> : 사용자 트랜잭션, 수동 트랜잭션</li>
+        <li><b>자동완료 트랜잭션</b> : SQL문 <span class="kw">하나하나</span>를 트랜잭션 하나로 보고 결과에 따라 자동으로 커밋 또는 롤백</li>
+        <li><b>자동완료의 다른 이름</b> : 기본 모드, <span class="kw">시스템 트랜잭션</span></li>
+        <li><b>시스템 변수</b> : DBMS가 설정 값을 담아 두는 변수, 이름 앞에 @@</li>
+        <li><b>@@AUTOCOMMIT</b> : 트랜잭션 모드 값을 가진 시스템 변수, <span class="kw">1이면 자동완료</span></li>
+        <li><b>자동완료에서 ROLLBACK</b> : 문장마다 이미 커밋돼서 <span class="kw">되돌릴 게 없다</span></li>
+        <li><b>수동완료 트랜잭션</b> : <span class="kw">끝만</span> 사용자가 직접 지정, SET AUTOCOMMIT=0으로 설정</li>
+        <li><b>수동완료의 다른 이름</b> : <span class="kw">암시적</span>(implicit) 트랜잭션, START 없이 첫 SQL에서 저절로 시작해서</li>
+        <li><b>수동완료 주의</b> : COMMIT 없이 MySQL을 끄면 한 일이 <span class="kw">다 날아간다</span></li>
+        <li><b>DDL</b> : CREATE · ALTER · DROP처럼 테이블을 만들고 바꾸는 명령</li>
+        <li><b>DDL 주의</b> : 실행하면 커밋처럼 확정돼 버려서 트랜잭션 안에 섞어 쓰지 않는다</li></ul></div>
+      <div class="grp"><h4>⑦ 로그 · 체크포인트 · 회복 (11/3 + 11/5, 32~36쪽) <span class="ex-t">★ 커밋 위치가 중요</span></h4><ul>
+        <li><b>버퍼 캐시</b> : 디스크에 쓰기 전에 변경 내용을 모아 두는 메모리 공간</li>
+        <li><b>트랜잭션 로그</b> : 트랜잭션이 한 일을 순서대로 적은 기록, 로그 DB(디스크)에 남긴다</li>
+        <li><b>로그 구조</b> : [트랜잭션_식별자, 로그_유형, 데이터_항목, <span class="kw">변경전_값, 변경후_값</span>]</li>
+        <li><b>예</b> : [T1, UPDATE, 학생(김연아).중간성적, 88, 99]는 T1이 김연아 중간성적을 88에서 99로 바꿨다는 뜻</li>
+        <li><b>SELECT와 로그</b> : 값을 안 바꾸니 보통 로그에 <span class="kw">안 남긴다</span></li>
+        <li><b>로그 먼저 쓰기 규약</b> : 저장 DB에 반영하기 전에 <span class="kw">로그부터</span> 디스크에 쓴다</li>
+        <li><b>백업 DB</b> : 저장 DB를 통째로 복사해 둔 것, 디스크가 물리적으로 망가지면 복원한다</li>
+        <li><b>동기화</b> : 버퍼 캐시와 디스크의 데이터를 <span class="kw">100% 똑같이</span> 맞추는 것</li>
+        <li><b>체크포인트</b> (check point) : 버퍼 안의 모든 변경 내용을 데이터베이스 파일에 <span class="kw">물리적으로 저장</span>하는 시점</li>
+        <li><b>체크포인트 우리말</b> : <span class="kw">검사점</span></li>
+        <li><b>체크포인트 하는 이유</b> : 장애 때 복구할 양을 줄이려고 주기적으로 동기화, 체크포인트도 로그에 남긴다</li>
+        <li><b>회복</b> : 장애 뒤 데이터베이스를 올바른 상태로 되돌리는 것</li>
+        <li><b>회복 범위</b> : <span class="kw">마지막 체크포인트 이후</span>의 로그로 제한</li>
+        <li><b>회복 원칙</b> : 장애 시점에 이미 커밋된 것은 반드시 반영하고, 커밋 못 하고 중단된 것은 철회</li>
+        <li><b>UNDO</b> (취소) : 장애 시점까지 <span class="kw">커밋 안 된</span> 트랜잭션을 로그의 <span class="kw">역순</span>으로 취소, 롤백</li>
+        <li><b>REDO</b> (재실행) : 장애 시점까지 <span class="kw">커밋된</span> 트랜잭션을 로그 <span class="kw">순서대로</span> 다시 실행, 롤포워드(rollforward)</li>
+        <li><b>판단 기준</b> : 장애 시점 · 체크포인트 · <span class="kw">커밋 위치</span> 세 가지</li>
+        <li><b>예</b> (36쪽) : 장애 전에 커밋한 T1은 <span class="kw">REDO</span>, 장애 전 커밋이 없는 T2는 <span class="kw">UNDO</span></li></ul></div>
+      <div class="grp"><h4>⑧ 로크 · 2단계 로킹 (11/5, 37~41쪽)</h4><ul>
+        <li><b>동시 접근</b> : 여러 사용자가 같은 데이터를 동시에 쓰는 것, 절차 없이 허용하면 심각한 문제가 생긴다</li>
+        <li><b>로크</b> (lock, 잠금) : 데이터를 다른 사용자가 접근하지 못하도록 <span class="kw">잠그는</span> 것, 동시성 제어의 대표 기법</li>
+        <li><b>로크 규칙</b> : SQL 실행 <span class="kw">전에</span> 로크를 걸고, 커밋 또는 롤백 때 <span class="kw">한꺼번에</span> 푼다</li>
+        <li><b>공유 로크</b> (shared lock, S) : SELECT용 <span class="kw">읽기 전용</span> 로크, 걸려 있어도 다른 공유 로크는 더 걸 수 있다</li>
+        <li><b>독점 로크</b> (exclusive lock, X) : INSERT · UPDATE · DELETE용 로크, <span class="kw">한 트랜잭션만</span> 걸 수 있다</li>
+        <li><b>독점 로크가 걸려 있으면</b> : 공유 로크도 독점 로크도 <span class="kw">더 못 건다</span></li>
+        <li><b>로크 양립성</b> : 두 로크끼리 추가로 걸어도 되는지 정한 규칙, <span class="kw">공유와 공유만 ○</span>, 나머지는 대기</li>
+        <li><b>로크 테이블</b> : 어떤 데이터에 어떤 로크가 걸렸는지 적어 두는 표</li>
+        <li><b>로크 단위</b> (lock granularity) : 잠그는 대상의 크기, 행 · 테이블 · 데이터베이스</li>
+        <li><b>로크 단위가 크면</b> : 관리는 <span class="kw">쉽지만</span> 충돌이 <span class="kw">자주</span> 난다</li>
+        <li><b>보통 쓰는 단위</b> : 튜플(행) 단위, INSERT · UPDATE · DELETE가 다루는 게 행이라서 (교수님)</li>
+        <li><b>교착 상태</b> (deadlock) : 로크를 건 트랜잭션이 풀지 않아 다른 트랜잭션이 끝없이 기다리는 상태 (교수님 설명)</li>
+        <li><b>2단계 로킹 규약</b> (2-phase locking protocol) : 로크를 <span class="kw">거는 단계</span>와 <span class="kw">푸는 단계</span>로 나눠, 필요한 순간까지 로크를 유지하는 규칙</li>
+        <li><b>확장 단계</b> (growing phase) : 1단계, 로크를 <span class="kw">얻기만</span> 하고 풀 수 없다</li>
+        <li><b>로크 포인트</b> (lock point) : 필요한 로크를 <span class="kw">모두 얻은</span> 시점</li>
+        <li><b>축소 단계</b> (shrinking phase) : 2단계, 로크를 <span class="kw">풀기만</span> 하고 하나라도 풀기 시작하면 새 로크를 요청할 수 없다</li></ul></div>
+      <div class="grp"><h4>⑨ 고립 수준 (11/5, 42~45쪽) <span class="ex-t">★ 45쪽 실습 꼭 해 보기</span></h4><ul>
+        <li><b>고립 수준</b> (isolation level) : 트랜잭션이 다른 트랜잭션과 <span class="kw">고립되는 정도</span></li>
+        <li><b>정하는 이유</b> : 상황에 맞는 수준의 로크를 걸어 적절한 수준에서 동시 실행이 되게</li>
+        <li><b>오손 데이터 읽기</b> (dirty data read) : 커밋 안 된 T1의 중간 값을 T2가 읽었는데 T1이 <span class="kw">롤백</span>해서, 없는 데이터를 읽은 꼴이 되는 문제</li>
+        <li><b>반복 불가능 읽기</b> (non-repeatable read) : T1이 같은 데이터를 다시 읽는 사이 T2가 <span class="kw">값을 바꿔</span> 결과가 달라지는 문제</li>
+        <li><b>유령 데이터 읽기</b> (phantom data read) : 변경은 막아도 T2의 <span class="kw">추가</span>를 허용해서, 다시 읽으니 없던 행이 나타나는 문제</li>
+        <li><b>수준 0 READ UNCOMMITTED</b> : 세 문제가 <span class="kw">다</span> 생긴다, SELECT는 로크 없이 읽는다</li>
+        <li><b>수준 1 READ COMMITTED</b> : <span class="kw">오손</span>이 사라진다, SELECT는 공유 로크를 걸고 실행 즉시 해제</li>
+        <li><b>수준 2 REPEATABLE READ</b> : <span class="kw">유령만</span> 남는다, SELECT 공유 로크를 커밋 때까지 유지</li>
+        <li><b>인덱스</b> : 데이터를 빨리 찾으려고 만든 목차</li>
+        <li><b>수준 3 SERIALIZABLE</b> : 문제 <span class="kw">없음</span>, 인덱스에도 공유 로크를 걸어 다른 트랜잭션의 INSERT까지 막는다</li>
+        <li><b>모든 수준 공통</b> : UPDATE · DELETE는 독점 로크를 걸고 유지</li>
+        <li><b>수준이 높을수록</b> : 데이터는 정확하지만 로크를 많이 걸고 풀어서 <span class="kw">성능이 떨어진다</span></li>
+        <li><b>설정 문장</b> : SET TRANSACTION ISOLATION LEVEL 고립_수준_키워드;</li>
+        <li><b>한번 설정하면</b> : 다시 설정할 때까지 뒤의 트랜잭션에 계속 적용</li></ul></div>
+      <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
+    </div>
+    <div class="next"><label><input type="checkbox" data-done="c7-words">다 떠올렸어요</label><a href="#c7-u1">이해할 것으로 →</a></div>
+  </section>
+
+  <!-- 7장 이해 1 -->
+  <section class="ch" id="c7-u1">
+    <div class="ch-head"><span class="ch-num">7장 · 이해 1</span>
+      <div><h2>학생 표에 2026 대신 26만 보여 주고 싶으면?</h2><div class="sub">내장 함수 · 숫자 · 문자 · 날짜 함수 · SQL 결과 말하기 (10/29 1부, 2~6쪽)</div></div></div>
+    <p>7장의 출발점은 "SQL 문장 안에서 값을 가공해서 돌려받기"예요. 교수님 예로, 연도가 2026처럼 저장돼 있는데 화면엔 26만 보여 주고 싶다면 데이터를 고칠 필요 없이 SELECT할 때 <mark>RIGHT(연도, 2)</mark>만 부르면 돼요. 주소에서 앞의 "서울", "경기"만 필요하거나, 주민등록번호에서 뒷자리만 필요할 때도 마찬가지고요. 이렇게 DBMS가 미리 만들어 둔 함수가 <mark>내장 함수</mark>예요.</p>
+    <p>교수님은 "막 외우려고 하지 말고 아, 저런 게 있구나" 정도면 되고, 날짜 · 시간 함수는 "큰 의미가 없다"고 빠르게 넘어갔어요. 대신 이 과목은 <b>SQL 문장을 보고 결과를 말하는 문제</b>가 중요하다고 했으니, 교재 예제를 univDB 데이터로 한 번만 따라가 봐요.</p>
+    <h3>교재 5쪽 예제, 결과 말하기 (univDB 실제 데이터로 검산)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>SQL 안의 함수</th><th>무엇을 하나</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td>ABS(+17), ABS(-17)</td><td>절댓값</td><td class="hl">17, 17</td></tr>
+        <tr><td>CEIL(3.28), FLOOR(4.259)</td><td>올림, 내림</td><td class="hl">4, 4</td></tr>
+        <tr><td>ROUND(SUM(기말성적)/COUNT(*), 2) … GROUP BY 학번</td><td>학번별 기말성적 평균을 소수 둘째 자리까지</td><td class="hl">s001은 (98 + 89 + 79) ÷ 3 = 88.6667을 반올림해 88.67</td></tr>
+        <tr><td>RIGHT(학번, 2)</td><td>학번 오른쪽 2글자</td><td class="hl">s001은 '01'</td></tr>
+        <tr><td>CONCAT(소속학과, '학과')</td><td>뒤에 '학과'를 붙임</td><td class="hl">'컴퓨터학과'</td></tr>
+        <tr><td>REPEAT('*', 나이)</td><td>나이만큼 *</td><td class="hl">김연아(23살)는 * 23개, 나이가 NULL인 이영애는 NULL</td></tr>
+        <tr><td>SUBSTRING(주소, 1, 2)</td><td>주소 앞 2글자</td><td class="hl">'서울 서초'는 '서울'</td></tr>
+        <tr><td>REPLACE(SUBSTRING(휴대폰번호, 5, 9), '-', ',')</td><td>5번째부터 9글자를 잘라 -를 ,로</td><td class="hl">'010-1111-2222'는 '1111-2222'를 거쳐 '1111,2222'</td></tr>
+      </tbody></table></div>
+    <p>교수님이 ROUND에서 짚은 것 하나. ROUND의 결과는 "뒤에 두 자리만 잘라 보여 주는 것"이 아니라 <b>계산해서 반올림한 숫자</b>예요. 88.6667에서 둘째 자리까지 반올림하니까 88.67이죠.</p>
+    <details class="ref"><summary>더 알아두면 좋은 것 <small>LENGTH 숫자 · 날짜 함수</small></summary><div class="ref-body">
+      <h4>LENGTH('데이터베이스')가 12가 아닐 수 있어요</h4>
+      <p>교재 3쪽 표는 한글 한 글자를 2바이트로 봐서 12라고 써 놨어요. 요즘 MySQL 기본 설정(utf8mb4)에선 한글이 한 글자에 3바이트라 실제로 실행하면 18이 나와요. 글자 수를 세는 CHAR_LENGTH는 어느 쪽이든 6이에요.</p>
+      <h4>날짜 · 시간 함수 (6쪽)</h4>
+      <p>LAST_DAY(신청날짜)는 그 달의 마지막 날, DATEDIFF(신청날짜, '2019-01-01')은 두 날짜 사이의 일수, DATE_FORMAT(신청날짜, '%Y년%c월%e일')은 '2019년9월3일'처럼 모양을 바꿔요. 교수님 예로 일급을 줄 때 며칠 일했는지 계산하는 데 DATEDIFF를 쓸 수 있어요.</p>
+    </div></details>
+    <div class="next"><label><input type="checkbox" data-done="c7-u1">이해했어요</label><a href="#c7-u2">다음 →</a></div>
+  </section>
+
+  <!-- 7장 이해 2 -->
+  <section class="ch" id="c7-u2">
+    <div class="ch-head"><span class="ch-num">7장 · 이해 2</span>
+      <div><h2>20~30줄짜리 SQL을 CALL 한 줄로 부를 수 있다면, 무조건 좋을까?</h2><div class="sub">저장 프로시저 · IN / OUT · DELIMITER · 커서 · ★ 항상 빠른 건 아니다 (10/29, 7~12쪽)</div></div></div>
+    <p>프로시저는 C나 자바에서 배운 함수처럼 "필요할 때 불러 쓰는 묶음"이에요. 앞에 <b>저장</b>이 붙은 건, 그 묶음을 프로그램 쪽이 아니라 <mark>데이터베이스 안에 하나의 객체로 저장</mark>해 둔다는 뜻이에요. 교수님 말로 객체 지향에서 객체를 하나 만들어 두고 필요할 때만 갖다 쓰는 것과 같아요.</p>
+    <h3>예제 7-1: 없으면 INSERT, 있으면 UPDATE</h3>
+    <pre class="code"><span class="file">9쪽 InsertOrUpdateCourse (줄임)</span><span class="hl">DELIMITER //</span>
+CREATE PROCEDURE InsertOrUpdateCourse (
+  <span class="hl">IN</span> CourseNo VARCHAR(4), IN CourseName VARCHAR(20),
+  IN CourseRoom CHAR(3), IN CourseDept VARCHAR(20), IN CourseCredit INT)
+BEGIN
+  DECLARE Count INT;
+  SELECT COUNT(*) INTO Count FROM 과목 WHERE 과목번호 = CourseNo;
+  IF (Count = 0) THEN
+    INSERT INTO 과목(과목번호, 이름, 강의실, 개설학과, 시수) VALUES (...);
+  ELSE
+    UPDATE 과목 SET 이름 = CourseName, 강의실 = CourseRoom, ... WHERE 과목번호 = CourseNo;
+  END IF;
+END <span class="hl">//</span>
+DELIMITER ;</pre>
+    <ul class="anno">
+      <li><span class="k">DELIMITER //</span><span>BEGIN~END 안에 ;가 잔뜩 있어서, 중간 ;에서 문장이 끝난 줄 알면 에러가 나요. 그래서 "이번엔 //가 나올 때까지가 한 문장"이라고 잠깐 바꿔 두는 거예요. 교수님 말로 "의미는 큰 의미가 없다", 끝 표시일 뿐이에요.</span></li>
+      <li><span class="k">IN</span><span>값을 넣는 매개변수. 받아 오는 건 OUT, 둘 다는 INOUT. 교수님이 "이렇게 3개만 생각해 주세요"라고 한 부분이에요.</span></li>
+      <li><span class="k">SELECT COUNT(*) INTO Count</span><span>그 과목번호가 이미 몇 개 있는지 세서 변수 Count에 담아요.</span></li>
+      <li><span class="k">IF … ELSE</span><span>0개면 INSERT, 있으면 UPDATE. SQL 하나로는 못 하는 "조건 따라 다르게"를 순서대로 쓸 수 있어요.</span></li>
+    </ul>
+    <div class="table-wrap"><table>
+      <thead><tr><th>부르는 문장</th><th>Count</th><th>실제로 한 일</th></tr></thead>
+      <tbody>
+        <tr><td>CALL InsertOrUpdateCourse('c006', '연극학개론', '310', '교양학부', 2);</td><td>0 (c006 없음)</td><td class="hl">INSERT, 과목에 c006 연극학개론(310호)이 생김</td></tr>
+        <tr><td>CALL InsertOrUpdateCourse('c006', '연극학개론', '410', '교양학부', 2);</td><td>1 (이미 있음)</td><td class="hl">UPDATE, 강의실이 310에서 410으로 바뀜</td></tr>
+      </tbody></table></div>
+    <p>모양은 똑같은 CALL인데 한 번은 INSERT, 한 번은 UPDATE가 된 거죠. 교수님은 여기서 문제점도 짚었어요. 편하긴 한데 <b>310이 410으로 바뀌어도 되는지는 프로시저가 모른다</b>는 것. 원래는 앞에서 배운 무결성 체크를 해 줘야 해요.</p>
+    <h3>예제 7-4 · 7-5: 커서로 한 행씩, OUT으로 결과 받기</h3>
+    <p>SelectAverageOfBestScore(IN Score, <mark>OUT Count</mark>)는 수강 표를 한 행씩 돌면서 중간 · 기말 중 <b>큰 점수</b>를 Best로 잡고, Best가 Score 이상이면 Count를 1 올려요. 한 행씩 돌게 해 주는 게 <mark>커서</mark>이고, <b>OPEN으로 시작해서 CLOSE로 끝난다</b>는 게 교수님이 짚은 부분이에요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>수강 행 (학번, 과목)</th><th>중간</th><th>기말</th><th>Best</th><th>95 이상?</th></tr></thead>
+      <tbody>
+        <tr><td>s001, c002</td><td>93</td><td>98</td><td>98</td><td class="hl">○ (Count 1)</td></tr>
+        <tr><td>s001, c004</td><td>82</td><td>89</td><td>89</td><td>✗</td></tr>
+        <tr><td>s001, c005</td><td>74</td><td>79</td><td>79</td><td>✗</td></tr>
+        <tr><td>s002, c001</td><td>31</td><td>50</td><td>50</td><td>✗</td></tr>
+        <tr><td>s003, c001</td><td>81</td><td>82</td><td>82</td><td>✗</td></tr>
+        <tr><td>s003, c002</td><td>85</td><td>82</td><td>85</td><td>✗</td></tr>
+        <tr><td>s004, c002</td><td>92</td><td>95</td><td>95</td><td class="hl">○ (Count 2)</td></tr>
+        <tr><td>s004, c003</td><td>91</td><td>94</td><td>94</td><td>✗</td></tr>
+        <tr><td>s004, c005</td><td>72</td><td>78</td><td>78</td><td>✗</td></tr>
+      </tbody></table></div>
+    <p>그래서 <code>CALL SelectAverageOfBestScore(95, @Count); SELECT @Count;</code>의 결과는 <mark>2</mark>예요. 교수님도 실행해 보고 "두 명이 있다"고 확인했어요. 95가 들어가는 값(IN), 2가 나오는 값(OUT)이에요.</p>
+    <h3>그럼 무조건 좋을까? 교수님이 두 번 말한 것</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>좋은 점 (교재 7쪽)</th><th>조심할 점 (교수님)</th></tr></thead>
+      <tbody>
+        <tr><td>최적화된 SQL을 DB 안에 미리 써 둔다</td><td>미리 컴파일해 뒀다고 <b>항상 더 빠른 건 아니다</b></td></tr>
+        <tr><td>복잡한 SQL을 매번 보내지 않고 CALL만 보내니 <b>네트워크 부하</b>가 준다</td><td>개발자는 CALL만 쓰니 안에서 무슨 일이 일어나는지 모른다. 규칙이 바뀌면 DB 안 프로시저도 고쳐야 해서 <b>버전 관리 · 테스트</b>가 어렵다</td></tr>
+        <tr><td>여러 응용 프로그램이 함께 쓴다</td><td>그래서 업데이트가 자주 일어나는 것엔 안 좋고, <b>명확히 정해져 잘 안 바뀌는</b> 기능만 프로시저로 만드는 게 좋다</td></tr>
+      </tbody></table></div>
+    <div class="prof"><span class="av">교수</span><div class="bubble">하지만 항상 더 빠른 건 아니다. 항상 더 빠른 건 아니다. 업데이트가 자주 일어나는 것에 대해서는 쓰면 좋겠다, 안 좋겠다? 쓰면 안 좋겠다. 고정되어 있는 것이 좋아요.<small>10/29 강의 중 (말을 조금 다듬음)</small></div></div>
+    <p>교수님 예로, 2027학번부터 학과가 바뀌어서 학과 처리를 다르게 해야 하는데 개발자는 "학생 넣어 줘" CALL만 알고 있다면? 안에서 어떻게 바뀌었는지 몰라서 버전이 어긋나요. 이게 "항상 좋은 건 아니다"의 뜻이에요.</p>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"저장 프로시저는 미리 컴파일되어 있으므로 항상 더 빠르다"</div><div class="o"><b>○ 맞는 답</b><br>네트워크 부하를 줄이고 공유할 수 있지만 항상 빠른 것은 아니며, 버전 관리 · 테스트가 어려워 자주 바뀌지 않는 규칙에 쓴다</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c7-u2">이해했어요</label><a href="#c7-u3">다음 →</a></div>
+  </section>
+
+  <!-- 7장 이해 3 -->
+  <section class="ch" id="c7-u3">
+    <div class="ch-head"><span class="ch-num">7장 · 이해 3</span>
+      <div><h2>내장 함수 · 저장 프로시저 · 트리거 · 사용자 정의 함수, 넷은 뭐가 다를까?</h2><div class="sub">트리거 · 사용자 정의 함수는 녹음 없음 · 교재 기준(13~20쪽) · ★ 21쪽 비교는 10/29 2부</div></div></div>
+    <p>교수님이 실습을 시킨 뒤 "중요한 건 이 넷이 <b>왜 다르고 어떤 효과를 얻었는지</b>"라고 했어요. 셋(프로시저 · 트리거 · 사용자 정의 함수)의 공통점은 다 사용자가 만들어 <b>데이터베이스 안에 저장</b>하고, IF · 반복처럼 <b>순서대로 처리하는 문장</b>으로 쓴다는 거예요. 차이는 "<mark>누가, 언제 부르냐</mark>"와 "무엇을 돌려주냐"예요.</p>
+    <h3>트리거: 내가 안 불러도 저절로</h3>
+    <div class="hook"><p class="q">학생을 한 명 넣을 때마다 남녀 인원수 표도 고쳐야 한다면?</p>
+      <p class="h">INSERT할 때마다 인원수 UPDATE를 따로 쓰는 걸 깜빡하면 숫자가 틀려지죠. 트리거를 걸어 두면 학생 표에 INSERT가 일어나는 순간 DBMS가 알아서 인원수를 고쳐요.</p></div>
+    <pre class="code"><span class="file">15쪽 AfterInsertStu (줄임)</span>CREATE TRIGGER AfterInsertStu
+<span class="hl">AFTER INSERT ON 학생 FOR EACH ROW</span>
+BEGIN
+  IF (<span class="hl">NEW.성별</span> = '남') THEN UPDATE 남녀학생총수 SET 인원수 = 인원수 + 1 WHERE 성별 = '남';
+  ELSEIF (NEW.성별 = '여') THEN UPDATE 남녀학생총수 SET 인원수 = 인원수 + 1 WHERE 성별 = '여';
+  END IF;
+END</pre>
+    <ul class="anno">
+      <li><span class="k">AFTER INSERT ON 학생</span><span>학생 표에 INSERT가 끝난 <b>직후</b>에 실행. 직전에 하려면 BEFORE. 이벤트는 INSERT · UPDATE · DELETE 중 하나예요.</span></li>
+      <li><span class="k">FOR EACH ROW</span><span>들어온 행마다 한 번씩.</span></li>
+      <li><span class="k">NEW.성별</span><span>방금 들어온 행의 성별(처리 직후 값). 처리 직전 값은 OLD.열이름.</span></li>
+    </ul>
+    <p>그래서 <code>INSERT INTO 학생 VALUES ('s008', '최동석', '경기 수원', 2, 26, '남', …);</code>을 실행하면, CALL을 안 했는데도 남녀학생총수의 '남' 인원수가 1 늘어나요. 교재는 트리거를 "보통 <mark>무결성 제약 조건</mark>을 유지하거나 업무 규칙을 적용하려고" 쓴다고 해요. 대신 INSERT마다 일이 하나씩 더 붙으니 성능이 다소 떨어질 수 있어요.</p>
+    <h3>사용자 정의 함수: SELECT 안에서 값을 돌려받기</h3>
+    <pre class="code"><span class="file">18쪽 Fn_Grade (줄임)</span>CREATE FUNCTION Fn_Grade(grade CHAR(1))
+<span class="hl">RETURNS VARCHAR(10)</span>
+BEGIN
+  DECLARE ret_grade VARCHAR(10);
+  IF (grade = 'A') THEN SET ret_grade = '최우수';
+  ELSEIF (grade = 'B') THEN SET ret_grade = '우수';
+  ELSEIF (grade = 'C') THEN SET ret_grade = '보통';
+  ELSEIF (grade = 'D' OR grade = 'F') THEN SET ret_grade = '미흡';
+  END IF;
+  <span class="hl">RETURN ret_grade;</span>
+END</pre>
+    <div class="table-wrap"><table>
+      <thead><tr><th>SELECT 학번, 과목번호, 평가학점, Fn_Grade(평가학점) AS '평가 등급' FROM 수강;</th><th>평가 등급</th></tr></thead>
+      <tbody>
+        <tr><td>s001, c002, A</td><td class="hl">최우수</td></tr>
+        <tr><td>s004, c005, C</td><td class="hl">보통</td></tr>
+        <tr><td>s003, c002, B</td><td class="hl">우수</td></tr>
+        <tr><td>s002, c001, F</td><td class="hl">미흡</td></tr>
+      </tbody></table></div>
+    <p>내장 함수처럼 SELECT 안에서 부르지만, 규칙을 내가 정했다는 게 달라요. 반환하는 게 값 하나(또는 NULL)면 <b>스칼라 함수</b>, 테이블이면 <b>테이블 함수</b>예요.</p>
+    <h3>넷 한눈에 (교재 21쪽 + 교수님 설명)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th></th><th>내장 함수</th><th>저장 프로시저</th><th>트리거</th><th>사용자 정의 함수</th></tr></thead>
+      <tbody>
+        <tr><td><b>누가 만드나</b></td><td>DBMS가 미리</td><td>사용자</td><td>사용자</td><td>사용자</td></tr>
+        <tr><td><b>어떻게 부르나</b></td><td>SQL 안에서</td><td class="hl">CALL</td><td class="hl">자동 (INSERT · UPDATE · DELETE 직전 · 직후)</td><td class="hl">SELECT문이나 프로시저 안에서</td></tr>
+        <tr><td><b>돌려주는 것</b></td><td>값 하나</td><td>OUT 매개변수로 받음</td><td>없음 (일을 대신 해 줌)</td><td>값 하나 또는 테이블 (RETURN)</td></tr>
+        <tr><td><b>효과</b></td><td>값을 원하는 모양으로 가공</td><td>공유로 처리의 일관성 · 보안 향상, 보내는 SQL이 줄고 미리 컴파일된 코드라 반복 처리 성능 향상</td><td>복잡한 무결성 강화, 업무 규칙 구현</td><td>테이블도 반환해 SQL 기능 확장, 작성 편의</td></tr>
+        <tr><td><b>주의</b></td><td>-</td><td>항상 빠른 건 아님, 버전 관리 · 테스트 어려움</td><td>성능이 다소 떨어질 수 있음</td><td>-</td></tr>
+      </tbody></table></div>
+    <details class="ref"><summary>더 알아두면 좋은 것 <small>삭제 · 확인 명령</small></summary><div class="ref-body">
+      <p>만든 것을 지울 땐 DROP PROCEDURE · DROP TRIGGER · DROP FUNCTION 뒤에 이름, 만든 내용을 볼 땐 SHOW CREATE PROCEDURE 이름 · SHOW TRIGGERS · SHOW CREATE FUNCTION 이름이에요(12 · 16 · 20쪽). 트리거(13~16쪽)와 사용자 정의 함수(17~20쪽)는 설명한 녹음이 없어요. 10/29는 "다음 시간에 트리거"로 끝났고 11/3은 바로 트랜잭션부터 시작했어요. 그래서 이 두 절은 교재 기준으로 정리했고, 21쪽 비교만 10/29에 교수님이 짧게 말했어요.</p>
+    </div></details>
+    <div class="next"><label><input type="checkbox" data-done="c7-u3">이해했어요</label><a href="#c7-u4">다음 →</a></div>
+  </section>
+
+  <!-- 7장 이해 4 -->
+  <section class="ch" id="c7-u4">
+    <div class="ch-head"><span class="ch-num">7장 · 이해 4</span>
+      <div><h2>계좌 이체하다 중간에 서버가 꺼지면 내 돈은?</h2><div class="sub">트랜잭션 · 커밋 / 롤백 · ★ ACID · 동시성 제어 모듈(로킹) · 회복 모듈(로깅) (11/3, 22~25쪽)</div></div></div>
+    <div class="hook"><p class="q">A 통장에서 만 원을 뺐는데, B 통장에 넣기 직전에 서버가 꺼졌다면?</p>
+      <p class="h">돈이 허공으로 사라지죠. 그래서 "빼기"와 "넣기" 두 UPDATE는 <b>둘 다 되거나 둘 다 안 되거나</b> 해야 해요. 교수님 예로 수강 신청도 같아요. 클릭해서 담고 확정하는 과정을 하나로 묶어 두는 거죠.</p></div>
+    <p>이렇게 <mark>한 묶음으로 처리해야 하는 SQL 명령문들의 집합</mark>이 트랜잭션이에요. START TRANSACTION과 COMMIT으로 두 UPDATE를 감싸면 하나의 트랜잭션이 돼요(23쪽). 끝내는 방법은 교수님 말로 "딱 두 가지, 다른 건 없어요".</p>
+    <ul class="plain">
+      <li><b>커밋</b> : "다 수행해." 실행 결과를 데이터베이스에 <mark>최종 반영</mark>. 지금까지 우리가 INSERT · UPDATE · DELETE 해 온 게 사실 다 커밋이었어요</li>
+      <li><b>롤백</b> : "다 지워." 반영하지 않고 <mark>원래 상태로 되돌림</mark></li>
+    </ul>
+    <p>롤백이 가능하다는 건, 커밋 전까지는 디스크의 데이터베이스가 아니라 <b>메모리에 임시로</b> 들고 있다는 뜻이에요. 그래서 커밋 전 결과는 "반영됐다고 확신할 수 없는 임시 결과일 뿐"이죠. 교수님이 든 예 하나 더. SQL 10개 중간에 커밋을 한 번 했다면 거기까지는 확정이고, 그 뒤에 문제가 생기면 그 커밋까지만 남아요.</p>
+    <h3>트랜잭션이 지켜야 할 네 가지, ACID</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>특성</th><th>뜻 (교재 24쪽)</th><th>교수님 풀이</th><th>지키는 모듈</th></tr></thead>
+      <tbody>
+        <tr><td><b>원자성</b><br>Atomicity</td><td>모두 성공적으로 실행해 완료하거나 모두 철회해 무효화, <b>all or nothing</b>. 장애가 나면 이미 커밋된 건 빼고 완료 안 된 건 모두 취소</td><td>"모두 성공하거나 모두 취소." 중간에 사용자가 취소하거나, 연결이 끊기면 로그를 보고 되돌린다</td><td>회복 (로깅)</td></tr>
+        <tr><td><b>일관성</b><br>Consistency</td><td>실행 전의 일관된 상태에서 실행 후에도 또 다른 일관된 상태로</td><td>기본키 · 외래키 · 도메인 · 체크 같은 제약 조건이 트랜잭션 때문에 깨지면 안 된다</td><td>동시성 제어 (로킹)</td></tr>
+        <tr><td><b>고립성</b><br>Isolation</td><td>커밋될 때까지 임시 실행 결과를 다른 트랜잭션에 공개하지 않는다</td><td>2학년을 3학년으로 올리는 중인데 누가 같이 건드리면 안 된다. 끝날 때까지 잠가 둔다</td><td>동시성 제어 (로킹)</td></tr>
+        <tr><td><b>지속성</b><br>Durability</td><td>일단 커밋되면 장애가 나도 결과가 보존된다</td><td>커밋하고 1초 뒤에 하드가 망가져도 살아 있어야 한다. 그래서 로그가 꼭 필요</td><td>회복 (로깅)</td></tr>
+      </tbody></table></div>
+    <p>교재 25쪽은 이걸 DBMS 모듈 두 개로 정리해요. <mark>동시성 제어 모듈</mark>은 동시에 실행되는 트랜잭션끼리 꼬이지 않게 해서, 하나씩 차례로 실행한 것과 같은 결과(고립성)와 일관성을 지켜요. 대표 기법이 <b>로킹</b>이에요. <mark>회복 모듈</mark>은 장애가 나도 원자성을 지키고 커밋된 결과는 반드시 반영되게(지속성) 해요. 대표 기법이 <b>로깅</b>이에요. 교수님 말로 이건 개념이 아니라 MySQL을 설치하면 실제로 들어 있는 모듈이에요.</p>
+    <div class="prof"><span class="av">교수</span><div class="bubble">이 네 가지 조건의 특성을 만족해야지만 우리가 알고 있는 트랜잭션, 한 묶음으로 처리해야 되는 SQL 명령문의 집합이 만족을 하는 거예요. 이 네 가지의 특성을 반드시 이해하고 있어야 됩니다.<small>11/3 강의 중 (말을 조금 다듬음)</small></div></div>
+    <div class="vs"><div class="x"><b>✗ 헷갈리는 짝</b><br>원자성 · 지속성을 로킹이, 고립성을 로깅이 지킨다</div><div class="o"><b>○ 맞는 짝</b><br>회복 모듈(로깅)이 원자성 · 지속성, 동시성 제어 모듈(로킹)이 고립성 · 일관성</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c7-u4">이해했어요</label><a href="#c7-u5">다음 →</a></div>
+  </section>
+
+  <!-- 7장 이해 5 -->
+  <section class="ch" id="c7-u5">
+    <div class="ch-head"><span class="ch-num">7장 · 이해 5</span>
+      <div><h2>ROLLBACK을 쳤는데 왜 데이터가 안 돌아올까?</h2><div class="sub">명시적 · 자동완료 · 수동완료 트랜잭션 · @@AUTOCOMMIT (11/3, 26~31쪽)</div></div></div>
+    <p>트랜잭션은 설정 모드에 따라 딱 세 가지예요. 구별하는 기준은 하나예요. <mark>START와 COMMIT / ROLLBACK 중 무엇을 내가 직접 쓰냐</mark>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>종류</th><th>시작 (START TRANSACTION)</th><th>끝 (COMMIT / ROLLBACK)</th><th>다른 이름</th></tr></thead>
+      <tbody>
+        <tr><td><b>명시적</b></td><td class="hl">내가 쓴다</td><td class="hl">내가 쓴다</td><td>사용자 트랜잭션, 수동 트랜잭션</td></tr>
+        <tr><td><b>자동완료</b></td><td>DBMS가 문장마다 자동으로</td><td>DBMS가 문장마다 자동으로</td><td>기본 모드, 시스템 트랜잭션 (@@AUTOCOMMIT = 1)</td></tr>
+        <tr><td><b>수동완료</b></td><td>안 써도 첫 SQL에서 저절로 시작</td><td class="hl">반드시 내가 쓴다</td><td>암시적 트랜잭션 (SET AUTOCOMMIT=0)</td></tr>
+      </tbody></table></div>
+    <p>우리가 지금까지 MySQL에서 그냥 INSERT를 쳐 온 게 <b>자동완료</b>예요. DBMS가 문장 하나하나 앞뒤에 START TRANSACTION과 COMMIT(또는 ROLLBACK)을 몰래 붙여서 실행해요. 그래서 제목의 답이 나와요.</p>
+    <h3>교재 예제 세 개, 결과 말하기</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>모드</th><th>순서 (교재)</th><th>마지막 SELECT 결과</th></tr></thead>
+      <tbody>
+        <tr><td><b>자동완료</b> (29쪽)</td><td>INSERT c007 영어회화 → SELECT → <b>ROLLBACK</b> → SELECT</td><td class="hl">c007이 <b>그대로 있다</b>. INSERT가 끝나자마자 이미 커밋돼서 되돌릴 게 없다</td></tr>
+        <tr><td><b>명시적</b> (28쪽)</td><td>START TRANSACTION → DELETE FROM 학생 WHERE 성별 = '남' → SELECT → <b>ROLLBACK</b> → SELECT</td><td class="hl">지웠던 남학생 3명(s002 · s003 · s006)이 <b>돌아온다</b></td></tr>
+        <tr><td><b>수동완료</b> (31쪽)</td><td>SET AUTOCOMMIT=0 → DELETE 연극학개론 → INSERT c008 독서와토론 → <b>ROLLBACK</b> → SELECT</td><td class="hl">연극학개론은 <b>돌아오고</b> 독서와토론은 <b>사라진다</b>. START 없이도 첫 DELETE부터 트랜잭션이 시작됐으니까</td></tr>
+      </tbody></table></div>
+    <p>수동완료에서 교수님이 꼭 짚은 함정이 있어요. COMMIT을 안 하고 MySQL을 꺼 버리면 지금까지 한 일이 <b>의미 없이 다 날아가요</b>. 수동완료로 실제 DB에 남기려면 반드시 COMMIT을 실행해야 한다는 게 수동완료의 특징이에요. 다 쓰고 나면 SET AUTOCOMMIT=1로 자동완료로 되돌려요.</p>
+    <p>또 하나, CREATE · ALTER · DROP 같은 <b>DDL</b>은 실행하면 커밋처럼 확정돼 버리는 성질이 있어서, 교수님은 트랜잭션 안에 섞어 쓰지 말고 따로 쓰라고 했어요.</p>
+    <div class="vs"><div class="x"><b>✗ 틀린 생각</b><br>"수동완료는 시작도 끝도 내가 쓴다" · "자동완료에서도 ROLLBACK하면 되돌아간다"</div><div class="o"><b>○ 맞는 생각</b><br>수동완료는 <b>끝만</b> 내가 쓰고(암시적 시작), 자동완료는 문장마다 이미 커밋돼서 ROLLBACK해도 그대로다</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c7-u5">이해했어요</label><a href="#c7-u6">다음 →</a></div>
+  </section>
+
+  <!-- 7장 이해 6 -->
+  <section class="ch" id="c7-u6">
+    <div class="ch-head"><span class="ch-num">7장 · 이해 6</span>
+      <div><h2>커밋하면 그 순간 디스크에 바로 써질까?</h2><div class="sub">DBMS 트랜잭션 처리 과정 · 버퍼 캐시 · 로그 먼저 쓰기 규약 · 로그 구조 · 체크포인트(검사점) (11/3 후반 + 11/5 앞, 32~34쪽)</div></div></div>
+    <p>아니에요. 교수님 말로 쿼리가 하루에 만 개 들어오는데 하나 올 때마다 디스크에 쓰면 디스크를 만 번 왔다 갔다 하느라 느려져요. 그래서 DBMS는 변경 내용을 메모리의 <mark>버퍼 캐시</mark>에 모아 뒀다가 어느 정도 차면 한꺼번에 디스크에 써요. 그런데 그 사이에 정전이 나면? 그때를 대비해서 <b>로그</b>를 남겨요.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 640 330" role="img" aria-label="사용자의 SQL이 쿼리 처리기, 트랜잭션 관리기(동시성 제어 모듈과 회복 모듈), 버퍼 캐시를 거쳐 로그 DB, 저장 DB, 백업 DB로 가는 DBMS 트랜잭션 처리 과정">
+        <defs><marker id="c7-ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="250" y="6" width="140" height="30" rx="15"/>
+          <rect x="150" y="56" width="340" height="190" rx="8" stroke-dasharray="5 4" opacity=".6"/>
+          <rect x="170" y="68" width="300" height="30" rx="6"/>
+          <rect x="170" y="108" width="300" height="56" rx="6"/>
+          <rect x="185" y="132" width="130" height="24" rx="4"/><rect x="325" y="132" width="130" height="24" rx="4"/>
+          <rect x="170" y="174" width="300" height="30" rx="6"/>
+          <rect x="170" y="212" width="300" height="26" rx="6"/>
+          <rect x="60" y="270" width="110" height="48" rx="8"/>
+          <rect x="265" y="270" width="110" height="48" rx="8"/>
+          <rect x="470" y="270" width="110" height="48" rx="8"/>
+          <path d="M320 36 L320 66" marker-end="url(#c7-ar1)"/>
+          <path d="M210 238 L130 268" stroke-dasharray="5 4" marker-end="url(#c7-ar1)"/>
+          <path d="M320 238 L320 268" marker-end="url(#c7-ar1)"/>
+          <path d="M377 288 L467 288" marker-end="url(#c7-ar1)"/>
+          <path d="M467 302 L377 302" marker-end="url(#c7-ar1)"/>
+        </g>
+        <g fill="currentColor" font-size="13" text-anchor="middle">
+          <text x="320" y="26">사용자 (SQL)</text>
+          <text x="320" y="88">쿼리 처리기</text>
+          <text x="320" y="125">트랜잭션 관리기</text>
+          <text x="250" y="149" font-size="12">동시성 제어 (로킹)</text><text x="390" y="149" font-size="12">회복 (로깅)</text>
+          <text x="320" y="194">DB 버퍼 캐시 (메모리)</text>
+          <text x="320" y="230" font-size="12">버퍼 관리기</text>
+          <text x="115" y="299">로그 DB</text><text x="320" y="299">저장 DB</text><text x="525" y="299">백업 DB</text>
+          <text x="422" y="282" font-size="11">백업</text><text x="422" y="316" font-size="11">복원</text>
+        </g>
+        <g fill="currentColor" font-size="12" opacity=".75">
+          <text x="10" y="258">로그 먼저 쓰기 규약</text>
+          <text x="500" y="72">DBMS (메모리)</text>
+          <text x="500" y="262">디스크</text>
+        </g>
+      </svg>
+      <figcaption>교재 32쪽 그림을 줄여 그림 · 저장 DB에 쓰기 전에 로그부터 로그 DB에</figcaption>
+    </figure>
+    <ul class="plain">
+      <li><b>쿼리 처리기</b> : SQL을 해석해요. 트랜잭션이면 트랜잭션 관리기로 넘겨요</li>
+      <li><b>트랜잭션 관리기</b> : 이해 4의 두 모듈, 동시성 제어(로킹)와 회복(로깅)이 여기서 일해요</li>
+      <li><b>로그 먼저 쓰기 규약</b> : 데이터를 저장 DB에 반영하기 <mark>전에 로그부터</mark> 로그 DB에 써요. 그래야 어디까지 했는지 나중에 찾을 수 있죠</li>
+      <li><b>백업 DB</b> : 저장 DB 자체를 복사해 둔 것. 로그가 "무엇을 했는지 기록"이라면 백업은 "DB 통째 사본"이라 하는 일이 달라요</li>
+    </ul>
+    <h3>로그는 이렇게 생겼어요 (33쪽)</h3>
+    <pre class="code"><span class="file">[트랜잭션_식별자, 로그_유형, 데이터_항목, 변경전_값, 변경후_값]</span>[T1, START]
+[T1, UPDATE, 학생(김연아).중간성적, <span class="hl">88, 99</span>]   <span class="c">-- 88에서 99로 바꿈</span>
+[T2, START]
+[T2, UPDATE, 학생(이승엽).기말성적, 89, 93]
+<span class="hl">[CHECKPOINT]</span>
+[T2, UPDATE, 학생(홍길동).기말성적, 77, 66]
+[T1, UPDATE, 학생(이영애).중간성적, 91, 97]
+[T1, COMMIT]
+[T2, COMMIT]</pre>
+    <p>바꾸기 <b>전 값과 후 값</b>을 둘 다 적어 두는 게 핵심이에요. 전 값이 있으니 취소(UNDO)할 수 있고, 후 값이 있으니 다시 실행(REDO)할 수 있죠. 교수님이 짚은 것 하나 더. <b>SELECT는 값을 안 바꾸니까</b> 나중에 다시 할 필요가 없어서 보통 로그에 안 남겨요. T1 START처럼 아무 내용 없는 줄은 "트랜잭션이 시작됐다"는 표시일 뿐이에요.</p>
+    <h3>체크포인트(검사점)</h3>
+    <p>로그만 계속 쌓이면 장애 때 처음부터 다 뒤져야 하죠. 그래서 주기적으로 <mark>버퍼 안의 모든 변경 내용을 데이터베이스 파일에 물리적으로 저장</mark>하고, 그 시점을 로그에 [CHECKPOINT]로 적어요. 이게 체크포인트예요. 이 순간엔 버퍼 캐시와 디스크의 데이터가 100% 일치해요(동기화). 그러니 회복할 땐 <mark>마지막 체크포인트 이후</mark>의 로그만 보면 돼요.</p>
+    <div class="vs"><div class="x"><b>✗ 틀린 생각</b><br>"체크포인트 = 거기까지 트랜잭션이 커밋됐다는 뜻"</div><div class="o"><b>○ 맞는 생각</b><br>체크포인트는 그 시점까지 버퍼 내용을 디스크에 써 둔 것일 뿐. 커밋됐는지는 따로 봐야 한다 (교수님: "커밋이 됐냐 안 됐냐가 중요합니다")</div></div>
+    <details class="ref"><summary>더 알아두면 좋은 것 <small>이중화 (교수님 여담)</small></summary><div class="ref-body">
+      <p>교수님은 백업 DB 이야기 끝에, 서버 자체가 물리적으로 망가질 때를 대비해 서버를 하나 더 두는 걸 <b>이중화 시스템</b>이라고 소개했어요. 원래 DB에 에러가 나면 자동으로 다른 쪽으로 넘어가는 방식이에요. 교재 7장 본문엔 없는 여담이에요.</p>
+    </div></details>
+    <div class="next"><label><input type="checkbox" data-done="c7-u6">이해했어요</label><a href="#c7-u7">다음 →</a></div>
+  </section>
+
+  <!-- 7장 이해 7 -->
+  <section class="ch" id="c7-u7">
+    <div class="ch-head"><span class="ch-num">7장 · 이해 7</span>
+      <div><h2>장애가 났을 때, 어떤 트랜잭션은 다시 하고 어떤 건 취소할까?</h2><div class="sub">★ 회복 · REDO(재실행, 롤포워드) · UNDO(취소, 롤백) · 장애 시점 · 체크포인트 · 커밋 위치 (11/5, 35~36쪽)</div></div></div>
+    <p>회복의 기본 원칙은 한 줄이에요. <mark>장애 시점에 이미 커밋된 것은 로그로 반드시 반영하고, 커밋 못 하고 중단된 것은 철회한다</mark>(35쪽). 교수님 말로 "복잡한 게 있지만 딱 두 가지만 생각합니다. 취소할 거냐, 다시 할 거냐".</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>장애 시점까지</th><th>할 일</th><th>방향</th><th>다른 이름</th></tr></thead>
+      <tbody>
+        <tr><td><b>커밋했다</b></td><td class="hl">REDO (재실행)</td><td>로그 <b>순서대로</b> 다시 실행</td><td>롤포워드 (rollforward)</td></tr>
+        <tr><td><b>커밋 못 했다</b></td><td class="hl">UNDO (취소)</td><td>로그 <b>역순으로</b> 되돌림</td><td>롤백 (rollback)</td></tr>
+      </tbody></table></div>
+    <p>판단할 때 보는 건 세 가지예요. <b>장애 시점</b>, <b>체크포인트</b>, 그리고 <b>커밋이 장애보다 왼쪽(앞)에 있냐 오른쪽(뒤)에 있냐</b>. 교수님 말로 "장애가 난 후에 커밋을 했느냐, 커밋한 다음에 장애가 났느냐"예요.</p>
+    <h3>교재 36쪽 예: T1만 커밋, T2는 커밋 못 함</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 660 250" role="img" aria-label="체크포인트 뒤 장애 발생. 장애 전에 커밋한 T1은 체크포인트부터 커밋까지 REDO, 장애 전 커밋이 없는 T2는 체크포인트 앞의 시작 지점까지 UNDO">
+        <defs><marker id="c7-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g stroke="currentColor" stroke-width="2" fill="none">
+          <path d="M250 14 L250 230" stroke-dasharray="6 5"/>
+          <path d="M520 14 L520 230" stroke-dasharray="2 4" stroke-width="3"/>
+          <path d="M40 70 L600 70" opacity=".45" stroke-width="6"/>
+          <path d="M40 170 L600 170" opacity=".45" stroke-width="6"/>
+          <path d="M50 50 L50 64" marker-end="url(#c7-ar2)"/><path d="M140 50 L140 64" marker-end="url(#c7-ar2)"/>
+          <path d="M360 50 L360 64" marker-end="url(#c7-ar2)"/><path d="M450 50 L450 64" marker-end="url(#c7-ar2)"/>
+          <path d="M110 150 L110 164" marker-end="url(#c7-ar2)"/><path d="M195 150 L195 164" marker-end="url(#c7-ar2)"/>
+          <path d="M330 150 L330 164" marker-end="url(#c7-ar2)"/>
+          <path d="M580 150 L580 164" marker-end="url(#c7-ar2)" opacity=".4"/>
+          <path d="M252 96 L448 96" stroke-width="3" marker-end="url(#c7-ar2)"/>
+          <path d="M140 96 L248 96" stroke-dasharray="3 4" opacity=".5"/>
+          <path d="M518 196 L252 196" stroke-dasharray="3 4" opacity=".5"/>
+          <path d="M248 196 L105 196" stroke-width="3" marker-end="url(#c7-ar2)"/>
+        </g>
+        <g fill="currentColor" font-size="12" text-anchor="middle">
+          <text x="50" y="44">START</text><text x="140" y="44">① UPDATE</text>
+          <text x="360" y="44">④ UPDATE</text><text x="450" y="44">COMMIT</text>
+          <text x="110" y="144">START</text><text x="195" y="144">② UPDATE</text>
+          <text x="330" y="144">③ UPDATE</text>
+          <text x="580" y="144" opacity=".5">COMMIT</text>
+          <text x="250" y="244">체크포인트</text><text x="520" y="244">장애 발생</text>
+        </g>
+        <g fill="currentColor" font-size="15" font-weight="700">
+          <text x="20" y="75">T1</text><text x="20" y="175">T2</text>
+          <text x="300" y="118">REDO (롤포워드)</text>
+          <text x="135" y="226">UNDO (롤백)</text>
+        </g>
+      </svg>
+      <figcaption>T1은 장애 전에 COMMIT이 있다 · T2의 COMMIT은 장애 뒤라 실행되지 못했다 (희미한 부분은 체크포인트 덕분에 다시 볼 필요 없는 구간)</figcaption>
+    </figure>
+    <ol class="plain">
+      <li><b>T1</b> : 장애 전에 커밋했다. 그러니 <mark>REDO</mark>. 단, 체크포인트 앞(① UPDATE)은 체크포인트 때 이미 디스크에 써졌으니 다시 할 필요 없고, <b>체크포인트 뒤부터 커밋까지</b>(④ UPDATE)만 다시 실행한다</li>
+      <li><b>T2</b> : 장애 전까지 커밋이 없다(커밋은 장애 뒤에 하려던 것). 그러니 <mark>UNDO</mark>. 그런데 체크포인트 앞의 ② UPDATE는 체크포인트 때 디스크에 이미 써져 버렸어요. 그래서 체크포인트 뒤만이 아니라 <b>체크포인트 앞부분까지, T2 시작 지점까지</b> 거꾸로 취소한다</li>
+    </ol>
+    <div class="prof"><span class="av">교수</span><div class="bubble">여기서 중요한 건 뭐예요? 커밋을 했냐 안 했냐. 트랜잭션 1만 커밋을 했고 트랜잭션 2는 커밋하지 않았다. 요게 중요해요. … 취소하는 거예요. 여기 있는 내용만 취소하는 게 아니라 체크포인트 앞부분까지 취소를 해야 돼요.<small>11/5 강의 중 (말을 조금 다듬음)</small></div></div>
+    <h3>연습: 다섯 개가 섞여 있으면?</h3>
+    <p>교재 예를 늘려서 연습해 봐요(시험에 그림이 나오면 이렇게 판단). 규칙은 똑같아요. <b>커밋이 체크포인트 앞이면 할 일 없음, 체크포인트와 장애 사이면 REDO, 장애 전까지 커밋이 없으면 UNDO</b>.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 640 260" role="img" aria-label="연습 타임라인: T1은 체크포인트 전 커밋이라 할 일 없음, T2와 T4는 체크포인트와 장애 사이 커밋이라 REDO, T3와 T5는 장애 전까지 커밋이 없어 UNDO">
+        <g stroke="currentColor" stroke-width="2" fill="none">
+          <path d="M240 10 L240 222" stroke-dasharray="6 5"/>
+          <path d="M480 10 L480 222" stroke-dasharray="2 4" stroke-width="3"/>
+          <path d="M60 36 L190 36" stroke-width="6" opacity=".55"/>
+          <path d="M100 76 L380 76" stroke-width="6" opacity=".55"/>
+          <path d="M170 116 L480 116" stroke-width="6" opacity=".55" stroke-dasharray="10 4"/>
+          <path d="M290 156 L430 156" stroke-width="6" opacity=".55"/>
+          <path d="M370 196 L480 196" stroke-width="6" opacity=".55" stroke-dasharray="10 4"/>
+          <path d="M190 26 L190 46"/><path d="M380 66 L380 86"/><path d="M430 146 L430 166"/>
+        </g>
+        <g fill="currentColor" font-size="12" text-anchor="middle">
+          <text x="190" y="20">커밋</text><text x="380" y="60">커밋</text><text x="430" y="140">커밋</text>
+          <text x="240" y="244">체크포인트</text><text x="480" y="244">장애</text>
+        </g>
+        <g fill="currentColor" font-size="14" font-weight="700">
+          <text x="14" y="41">T1</text><text x="14" y="81">T2</text><text x="14" y="121">T3</text><text x="14" y="161">T4</text><text x="14" y="201">T5</text>
+          <text x="500" y="41">할 일 없음</text><text x="500" y="81">REDO</text><text x="500" y="121">UNDO</text><text x="500" y="161">REDO</text><text x="500" y="201">UNDO</text>
+        </g>
+      </svg>
+      <figcaption>연습용으로 만든 그림 (교재에는 T1 · T2 두 개만) · 점선 막대 = 장애 때까지 커밋 못 함</figcaption>
+    </figure>
+    <div class="table-wrap"><table>
+      <thead><tr><th>트랜잭션</th><th>커밋 위치</th><th>판단</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>체크포인트 <b>앞</b></td><td class="hl">할 일 없음</td><td>체크포인트 때 이미 디스크에 다 써졌다. 회복은 마지막 체크포인트 이후만 본다</td></tr>
+        <tr><td>T2</td><td>체크포인트와 장애 <b>사이</b></td><td class="hl">REDO</td><td>커밋됐으니 반드시 반영 (체크포인트 뒤 부분만 다시)</td></tr>
+        <tr><td>T3</td><td>없음 (장애 때 실행 중)</td><td class="hl">UNDO</td><td>커밋 못 했으니 철회 (체크포인트 앞에서 시작했으니 시작 지점까지 거꾸로)</td></tr>
+        <tr><td>T4</td><td>체크포인트와 장애 <b>사이</b></td><td class="hl">REDO</td><td>체크포인트 뒤에 시작해서 커밋까지 끝냈다</td></tr>
+        <tr><td>T5</td><td>없음 (장애 때 실행 중)</td><td class="hl">UNDO</td><td>체크포인트 뒤에 시작했지만 커밋을 못 했다</td></tr>
+      </tbody></table></div>
+    <details class="ref"><summary>더 알아두면 좋은 것 <small>지연 갱신 가정</small></summary><div class="ref-body">
+      <p>교재 36쪽 예는 "지연 갱신(deferred update) 모드 가정"이라고 적혀 있어요. 변경을 곧바로 디스크에 쓰지 않고 미뤄 두는 방식이라는 뜻이고, 교수님은 이 용어를 따로 설명하지 않았어요. 시험엔 위 규칙(커밋 위치로 REDO / UNDO, 체크포인트 이후만 본다)으로 답하면 돼요.</p>
+    </div></details>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"체크포인트 뒤에 있는 건 다 UNDO" · "실행 중이던 T3는 체크포인트 뒤 부분만 취소"</div><div class="o"><b>○ 맞는 답</b><br>체크포인트 뒤라도 장애 전에 커밋했으면 REDO. 커밋 못 한 트랜잭션은 체크포인트 앞부분까지 시작 지점까지 UNDO</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c7-u7">이해했어요</label><a href="#c7-u8">다음 →</a></div>
+  </section>
+
+  <!-- 7장 이해 8 -->
+  <section class="ch" id="c7-u8">
+    <div class="ch-head"><span class="ch-num">7장 · 이해 8</span>
+      <div><h2>수천 명이 동시에 같은 데이터를 건드려도 왜 안 꼬일까?</h2><div class="sub">로크(잠금) · 공유 로크(S) · 독점 로크(X) · 로크 양립성 · 로크 단위 · 교착 상태 (11/5, 37~40쪽)</div></div></div>
+    <p>교수님 말로 예전엔 데이터베이스가 없을 때 동시 접속을 프로그램으로 직접 줄 세웠대요. 지금은 MySQL · MariaDB · 오라클 같은 DBMS가 알아서 해 주니, 누가 동시에 접속해도 데이터가 중복되거나 잘못 지워지지 않아요. 그 비결이 <mark>로크</mark>예요. 데이터를 다른 사용자가 접근하지 못하도록 잠그는 거죠.</p>
+    <p>오해하기 쉬운 점 하나. 로크는 <b>사용자 수를 줄이는 게 아니에요</b>. "10명만 들어와" 하는 게 아니라, 같은 데이터를 잡으려는 트랜잭션만 <b>그 데이터를 쓰는 동안 잠깐 대기</b>시키는 거예요. 그래서 동시 처리의 정확성을 보장해요.</p>
+    <h3>규칙 두 개 (38쪽)</h3>
+    <ol class="plain">
+      <li>SQL을 실행하기 <mark>전에</mark> 그 데이터에 로크를 건다</li>
+      <li>건 로크는 SQL 실행 직후가 아니라 <mark>커밋 또는 롤백 때 한꺼번에</mark> 푼다</li>
+    </ol>
+    <h3>공유 로크와 독점 로크, 같이 걸 수 있을까? (로크 양립성, 40쪽)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>이미 걸린 로크 \ 새로 걸려는 로크</th><th>공유 로크 (S, SELECT)</th><th>독점 로크 (X, INSERT · UPDATE · DELETE)</th></tr></thead>
+      <tbody>
+        <tr><td><b>공유 로크 (S)</b></td><td class="hl">○ 설정</td><td>✗ 대기</td></tr>
+        <tr><td><b>독점 로크 (X)</b></td><td>✗ 대기</td><td>✗ 대기</td></tr>
+      </tbody></table></div>
+    <p>왜 이렇게 되는지 생각하면 외울 필요가 없어요. SELECT는 보기만 하니까 여러 명이 동시에 봐도 괜찮아요. 그래서 <b>공유 + 공유만 ○</b>. 반대로 누가 UPDATE 중(독점)이면 남이 보는 것(공유)도 고치는 것(독점)도 다 기다려야 하고, 누가 보는 중(공유)이면 그동안 고치는 건(독점) 기다려야 해요. 교수님 말로 독점 로크가 먼저 걸려 있으면 "셀렉트 계속 쳐도 계속 대기합니다".</p>
+    <h3>얼마나 크게 잠글까? (로크 단위)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>로크 단위</th><th>관리</th><th>충돌</th></tr></thead>
+      <tbody>
+        <tr><td>크게 (테이블 · 데이터베이스 전체)</td><td>쉽다</td><td class="hl">자주 난다. 한 행만 쓰고 싶은 사람도 다 기다려야 하니까</td></tr>
+        <tr><td>작게 (행 · 튜플)</td><td>어렵다</td><td class="hl">덜 난다. 다른 행은 다른 사람이 잠글 수 있으니까</td></tr>
+      </tbody></table></div>
+    <p>교수님 말로 보통은 <b>튜플(행) 단위</b>로 잠가요. INSERT · UPDATE · DELETE가 다루는 게 결국 릴레이션 안의 튜플이니까요. 어느 단위로 잠그고 언제 풀지 정밀하게 정하는 게 DBMS마다 성능이 갈리는 알고리즘의 차이예요. 데이터베이스 안의 데이터에 접근할 땐 먼저 <b>로크 테이블</b>에 그 데이터의 로크 정보를 적어 둬요.</p>
+    <p>로크를 잘못 다루면 생기는 문제도 교수님이 짚었어요. T1이 자원에 로크를 걸어 놓고 풀지 않으면 T2, T3는 끝없이 기다려야 하죠. 이게 <mark>교착 상태</mark>(데드락)예요.</p>
+    <details class="ref"><summary>더 알아두면 좋은 것 <small>직렬 가능성 (교수님: "쓸데없는 개념")</small></summary><div class="ref-body">
+      <p>교재 38쪽은 바람직한 동시성을 이렇게 써 놨어요. 2개 이상의 트랜잭션을 동시에 실행하는 비직렬 스케줄의 결과가, 섞지 않고 하나씩 차례로 실행하는 직렬 스케줄의 결과와 같도록 보장하는 것. 이런 스케줄을 직렬 가능(serializable)이라 하고, 직렬 가능성을 보장하는 방법 중 하나가 로크예요. 교수님은 직렬 · 비직렬은 "쓸데없는 개념이에요, 제가 봤을 때는"이라고 하고 넘어갔어요.</p>
+    </div></details>
+    <div class="next"><label><input type="checkbox" data-done="c7-u8">이해했어요</label><a href="#c7-u9">다음 →</a></div>
+  </section>
+
+  <!-- 7장 이해 9 -->
+  <section class="ch" id="c7-u9">
+    <div class="ch-head"><span class="ch-num">7장 · 이해 9</span>
+      <div><h2>로크는 언제까지 걸고, 언제부터 풀까?</h2><div class="sub">2단계 로킹 규약 · 확장 단계(growing) · 로크 포인트 · 축소 단계(shrinking) (11/5, 41쪽)</div></div></div>
+    <p>로크를 걸었으면 언젠가 풀어야 다른 사람도 쓸 수 있죠. 그런데 아무 때나 걸었다 풀었다 하면 중간 결과가 새어 나가요. 그래서 트랜잭션마다 <mark>거는 단계와 푸는 단계, 2단계</mark>로 나눠서 필요한 순간까지 로크를 쥐고 있게 하는 규칙이 <mark>2단계 로킹 규약</mark>이에요. 기준점이 <b>로크 포인트</b>예요.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 640 250" role="img" aria-label="보유 로크 수가 확장 단계에서 계단처럼 늘어 로크 포인트에서 최대가 되고, 축소 단계에서 계단처럼 줄어드는 2단계 로킹 그래프">
+        <defs><marker id="c7-ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M60 200 L610 200" marker-end="url(#c7-ar3)"/>
+          <path d="M60 200 L60 20" marker-end="url(#c7-ar3)"/>
+          <path d="M60 200 L110 200 L110 160 L170 160 L170 120 L230 120 L230 80 L300 80" stroke-width="3"/>
+          <path d="M300 80 L370 80 L370 120 L430 120 L430 160 L490 160 L490 200" stroke-width="3" stroke-dasharray="8 4"/>
+          <path d="M300 60 L300 214" stroke-dasharray="3 4" opacity=".7"/>
+        </g>
+        <g fill="currentColor" font-size="12" text-anchor="middle">
+          <text x="110" y="153">로크 1</text><text x="170" y="113">로크 2</text><text x="230" y="73">로크 3</text>
+          <text x="370" y="73">해제</text><text x="430" y="113">해제</text><text x="490" y="153">해제</text>
+          <text x="300" y="52" font-weight="700">로크 포인트</text>
+          <text x="600" y="220">시간</text>
+        </g>
+        <g fill="currentColor" font-size="12" opacity=".75"><text x="66" y="18">보유한 로크 수</text></g>
+        <g fill="currentColor" font-size="14" font-weight="700" text-anchor="middle">
+          <text x="180" y="236">1단계 확장 (얻기만)</text><text x="430" y="236">2단계 축소 (풀기만)</text>
+        </g>
+      </svg>
+      <figcaption>로크 포인트를 넘으면 다시 로크를 걸 수 없다 · 실제로는 대부분 커밋 · 롤백 때 한꺼번에 푼다 (교수님)</figcaption>
+    </figure>
+    <div class="table-wrap"><table>
+      <thead><tr><th>단계</th><th>할 수 있는 것</th><th>할 수 없는 것</th></tr></thead>
+      <tbody>
+        <tr><td><b>1단계 로크 확장 단계</b><br>growing phase</td><td>필요한 로크를 모두 얻을 때까지 새 로크를 계속 요청해 건다</td><td class="hl">가진 로크를 푸는 것</td></tr>
+        <tr><td><b>로크 포인트</b><br>lock point</td><td colspan="2">필요한 로크를 <b>모두 얻은 시점</b>. 여기서부터 풀기 시작</td></tr>
+        <tr><td><b>2단계 로크 축소 단계</b><br>shrinking phase</td><td>가진 로크를 점차 푼다</td><td class="hl">하나라도 풀기 시작한 뒤 새 로크를 요청하는 것</td></tr>
+      </tbody></table></div>
+    <p>교수님은 그림처럼 하나씩 내려올 수도 있지만, <b>대부분은 커밋이나 롤백으로 한꺼번에</b> 풀고 트랜잭션을 빠져나온다고 했어요(이해 8의 규칙 2와 같은 말이에요). 단, SELECT는 고립 수준에 따라 읽고 바로 풀 수도 있어요. 그게 다음 이해 10이에요.</p>
+    <div class="vs"><div class="x"><b>✗ 틀린 생각</b><br>"필요하면 로크를 풀었다가 다시 걸어도 된다"</div><div class="o"><b>○ 맞는 생각</b><br>확장 단계에선 얻기만, 축소 단계에선 풀기만. 하나라도 풀었으면 새 로크는 요청할 수 없다</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c7-u9">이해했어요</label><a href="#c7-u10">다음 →</a></div>
+  </section>
+
+  <!-- 7장 이해 10 -->
+  <section class="ch" id="c7-u10">
+    <div class="ch-head"><span class="ch-num">7장 · 이해 10</span>
+      <div><h2>남이 아직 커밋 안 한 값을 내가 읽어도 될까?</h2><div class="sub">고립 수준 0~3 · 오손 · 반복 불가능 · 유령 데이터 읽기 · ★ 45쪽 실습 (11/5, 42~45쪽)</div></div></div>
+    <p>로크를 꼼꼼히 걸수록 데이터는 정확해지지만, 걸고 푸는 데 시간이 들어 <b>성능이 떨어져요</b>. 그래서 "얼마나 꼼꼼히 막을지"를 단계로 정해 두고 골라 쓰게 했어요. 이게 <mark>고립 수준</mark>, 트랜잭션이 다른 트랜잭션과 고립되는 정도예요. 먼저 막아야 할 문제 세 가지부터 봐요.</p>
+    <h3>문제 ① 오손 데이터 읽기 (dirty read)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>순서</th><th>T1</th><th>T2</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>나이를 23에서 30으로 UPDATE (커밋 전)</td><td></td></tr>
+        <tr><td>2</td><td></td><td>SELECT, <b>30</b>을 읽어 일을 한다</td></tr>
+        <tr><td>3</td><td><b>ROLLBACK</b>, 다시 23</td><td></td></tr>
+        <tr><td>결과</td><td colspan="2" class="hl">T2가 읽은 30은 한 번도 확정된 적 없는 값. 존재하지 않는 "더러운(오손)" 데이터를 읽었다</td></tr>
+      </tbody></table></div>
+    <p>교수님 말로 가장 흔한 상황이 "누가 열심히 작업하다 롤백하고 나가 버리는 것"이에요. 그 사이에 읽은 사람은 엉뚱한 값을 가져가죠.</p>
+    <h3>문제 ② 반복 불가능 읽기 (non-repeatable read)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>순서</th><th>T1</th><th>T2</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>SELECT, 학번 <b>s001</b></td><td></td></tr>
+        <tr><td>2</td><td></td><td>그 값을 바꾸고 COMMIT</td></tr>
+        <tr><td>3</td><td>같은 SELECT를 다시, <b>다른 값</b>이 나온다</td><td></td></tr>
+        <tr><td>결과</td><td colspan="2" class="hl">같은 걸 반복해 읽었는데 값이 달라진다. 반복해서 읽기가 불가능</td></tr>
+      </tbody></table></div>
+    <h3>문제 ③ 유령 데이터 읽기 (phantom read)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>순서</th><th>T1</th><th>T2</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>SELECT * FROM 학생 WHERE 성별 = '여', <b>4명</b></td><td></td></tr>
+        <tr><td>2</td><td></td><td>여학생을 새로 <b>INSERT</b>하고 COMMIT (기존 행 변경은 막혀 있어도 추가는 허용)</td></tr>
+        <tr><td>3</td><td>같은 SELECT를 다시, <b>5명</b></td><td></td></tr>
+        <tr><td>결과</td><td colspan="2" class="hl">아까 없던 행이 유령처럼 나타났다</td></tr>
+      </tbody></table></div>
+    <p>②와 ③의 차이가 헷갈리죠. ②는 <b>있던 값이 바뀐</b> 것(UPDATE), ③은 <b>없던 행이 생긴</b> 것(INSERT)이에요.</p>
+    <h3>수준 4단계와 남는 문제 (42쪽)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>수준</th><th>키워드</th><th>오손</th><th>반복 불가능</th><th>유령</th><th>SELECT의 로크</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>READ UNCOMMITTED</td><td>생김</td><td>생김</td><td>생김</td><td>로크 없이 자유롭게 읽음</td></tr>
+        <tr><td>1</td><td>READ COMMITTED</td><td class="hl">없음</td><td>생김</td><td>생김</td><td>공유 로크, 실행 즉시 해제</td></tr>
+        <tr><td>2</td><td>REPEATABLE READ</td><td class="hl">없음</td><td class="hl">없음</td><td>생김</td><td>공유 로크 설정 및 유지</td></tr>
+        <tr><td>3</td><td>SERIALIZABLE</td><td class="hl">없음</td><td class="hl">없음</td><td class="hl">없음</td><td>공유 로크 유지 + 인덱스에도 공유 로크(다른 트랜잭션의 INSERT 방지)</td></tr>
+      </tbody></table></div>
+    <p>외우는 요령은 <b>수준이 하나 오를 때마다 문제가 앞에서부터 하나씩 사라진다</b>는 것. 0은 셋 다, 1은 오손이 사라지고, 2는 반복 불가능도 사라지고, 3은 유령까지 사라져요. UPDATE · DELETE는 모든 수준에서 <b>독점 로크 설정 및 유지</b>로 똑같아요. 다른 건 SELECT가 로크를 어떻게 다루느냐뿐이에요.</p>
+    <p>왜 그런지도 이어져요. 수준 1은 SELECT가 공유 로크를 걸어서 남이 독점 로크로 고치는 중인(커밋 안 된) 값은 못 읽어요. 그래서 오손이 사라지죠. 하지만 읽자마자 로크를 풀어 버리니 그 사이에 남이 바꿀 수 있어요. 그래서 반복 불가능은 남아요. 수준 2는 로크를 <b>쥐고 있으니</b> 남이 못 바꾸지만, 새 행 추가까진 못 막아서 유령이 남아요.</p>
+    <p>설정은 <code>SET TRANSACTION ISOLATION LEVEL READ COMMITTED;</code>처럼 키워드만 바꾸면 되고, 한번 설정하면 다시 설정할 때까지 뒤의 트랜잭션에 계속 적용돼요.</p>
+    <h3>45쪽 실습 따라가기 (사용자_1 · 사용자_2 둘 다 수준 1)</h3>
+    <p>교수님이 "이건 꼭 해 보세요"라고 한 실습이에요. 워크벤치 창 두 개를 열어 사용자_1, 사용자_2로 하고, 학생 표의 이름 · 나이 · 성별로 만든 <b>고객</b> 표를 써요. 맨 앞 <code>SET SQL_SAFE_UPDATES = 0</code>은 WHERE 없는 UPDATE를 막는 MySQL 안전 모드를 끄는 거예요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>번호</th><th>사용자_1</th><th>사용자_2</th><th>보이는 것</th></tr></thead>
+      <tbody>
+        <tr><td>③④</td><td>START TRANSACTION, SELECT</td><td></td><td>원래 나이 (여 23 · 23 · 23 · NULL, 남 26 · 30 · 26)</td></tr>
+        <tr><td>⑦⑧</td><td></td><td>START TRANSACTION, SELECT</td><td>원래 나이</td></tr>
+        <tr><td>⑨⑩</td><td></td><td>UPDATE 고객 SET 나이 = 10 WHERE 성별 = '여' (독점 로크), SELECT</td><td>사용자_2 자신에겐 여자 나이가 10</td></tr>
+        <tr><td>⑪</td><td>SELECT</td><td></td><td class="hl">여전히 원래 나이. 커밋 안 된 10은 안 보인다 (교재: 이전 버전을 읽음) · 오손 방지</td></tr>
+        <tr><td>⑫</td><td>UPDATE 고객 SET 나이 = 나이 + 100</td><td></td><td class="hl">대기. 사용자_2가 독점 로크를 쥐고 있다</td></tr>
+        <tr><td>⑬</td><td></td><td>COMMIT</td><td>로크가 풀려 사용자_1의 ⑫가 그제야 실행된다 (여 10 + 100)</td></tr>
+        <tr><td>⑭</td><td>SELECT</td><td></td><td>여 110, 남 126 · 130 · 126 (커밋 안 된 자기 변경)</td></tr>
+        <tr><td>⑮⑯</td><td>ROLLBACK, SELECT</td><td></td><td class="hl">자기 +100만 취소. 사용자_2가 커밋한 여 10, 남 26 · 30 · 26</td></tr>
+      </tbody></table></div>
+    <div class="prof"><span class="av">교수</span><div class="bubble">여기서 중요한 건 뭐다? 먼저 들어와서 독점 로크를 하는 것. 다음 트랜잭션이 그 데이터를 로크하려고 하면 계속 대기하는 것. 해제하는 방법은 커밋이나 롤백. 커밋, 롤백이 되고 나서 다시 로크를 하려고 하면 이미 적용된 데이터로 보여 줍니다.<small>11/5 강의 중 (말을 조금 다듬음)</small></div></div>
+    <div class="vs"><div class="x"><b>✗ 틀린 답</b><br>"고립 수준을 높이면 정확하고 빠르다" · "수준 2(REPEATABLE READ)면 유령 데이터도 없다"</div><div class="o"><b>○ 맞는 답</b><br>수준이 높을수록 정확하지만 로크가 늘어 성능이 떨어진다. 유령 데이터까지 막는 건 수준 3(SERIALIZABLE)뿐</div></div>
+    <div class="next"><label><input type="checkbox" data-done="c7-u10">이해했어요</label><a href="#c7-ans">답안 문장으로 →</a></div>
+  </section>
+
+  <!-- 7장 답안 문장 -->
+  <section class="ch" id="c7-ans">
+    <div class="ch-head"><span class="ch-num">7장 · 답안</span>
+      <div><h2>7장, 시험지에 그대로 쓸 문장</h2><div class="sub">읽고 → 가리고 → 공책에 써 보기</div></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>저장 프로시저 · 트리거 · 사용자 정의 함수</span>
+      <p>저장 프로시저는 미리 작성하여 데이터베이스 안에 하나의 객체로 저장한 SQL 문장들의 묶음으로, CALL로 호출하며 네트워크 부하를 줄이고 여러 응용 프로그램이 공유할 수 있지만 항상 더 빠른 것은 아니고 버전 관리 · 테스트가 어렵다. 트리거는 INSERT · UPDATE · DELETE 같은 이벤트가 발생하면 그 직전이나 직후에 자동으로 실행되는 사용자 정의 프로시저로, 무결성 제약 조건 유지와 업무 규칙 적용에 쓰인다. 사용자 정의 함수는 사용자가 정의해 DBMS 안에 저장한 함수로, SELECT문이나 프로시저 안에서 호출되어 값 하나(스칼라 함수) 또는 테이블(테이블 함수)을 반환한다.</p>
+      <div class="mn">외우는 법: <b>프로시저는 CALL, 트리거는 자동, 함수는 SELECT 안에서 RETURN</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>트랜잭션 · ACID</span>
+      <p>트랜잭션은 한 묶음으로 처리되어야 하는 SQL 명령문들의 집합으로, 모두 정상 처리되면 커밋하여 데이터베이스에 최종 반영하고 하나라도 오류가 나면 롤백하여 원래 상태로 되돌린다. 트랜잭션은 원자성(모두 실행하거나 모두 취소), 일관성(실행 전후 모두 일관된 상태), 고립성(커밋 전 임시 결과를 다른 트랜잭션에 공개하지 않음), 지속성(커밋된 결과는 장애가 나도 보존)의 ACID 특성을 가진다. 동시성 제어 모듈은 로킹으로 고립성 · 일관성을, 회복 모듈은 로깅으로 원자성 · 지속성을 보장한다.</p>
+      <div class="mn">외우는 법: <b>A 다 아니면 전무 · C 제약 안 깨짐 · I 커밋 전 비공개 · D 커밋은 영원 · 잠금(로킹)은 I · C, 기록(로깅)은 A · D</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>트랜잭션 3종류</span>
+      <p>명시적 트랜잭션은 START TRANSACTION으로 시작하고 COMMIT 또는 ROLLBACK으로 끝나는, 시작과 끝을 사용자가 직접 지정하는 트랜잭션이다. 자동완료 트랜잭션은 SQL문 하나를 독립된 트랜잭션으로 보고 자동으로 커밋 또는 롤백하는 기본 모드(시스템 트랜잭션)이며 @@AUTOCOMMIT 값이 1이다. 수동완료 트랜잭션(암시적 트랜잭션)은 SET AUTOCOMMIT=0으로 설정하며, 시작은 자동으로 되지만 끝은 사용자가 COMMIT 또는 ROLLBACK으로 반드시 지정해야 한다.</p>
+      <div class="mn">외우는 법: <b>명시적은 시작 · 끝 둘 다, 수동완료는 끝만, 자동완료는 둘 다 DBMS가</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>로그 · 체크포인트 · 회복 (출제 예상)</span>
+      <p>트랜잭션 로그는 트랜잭션 식별자, 로그 유형, 데이터 항목, 변경 전 값, 변경 후 값을 기록하며, 데이터베이스에 반영하기 전에 로그를 먼저 기록한다. 체크포인트(검사점)는 특정 시점까지 데이터 버퍼 안의 모든 변경 내용을 데이터베이스 파일에 물리적으로 저장하는 시점으로, 회복 대상을 마지막 체크포인트 이후의 로그로 제한한다. 장애가 발생하면 장애 시점까지 커밋된 트랜잭션은 로그 순서대로 재실행(REDO, 롤포워드)하고, 커밋되지 않은 트랜잭션은 로그의 역순으로 취소(UNDO, 롤백)한다.</p>
+      <div class="mn">외우는 법: <b>장애 전에 커밋 있으면 REDO, 없으면 UNDO · 체크포인트 앞에서 커밋 끝났으면 할 일 없음</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>로크 · 2단계 로킹</span>
+      <p>로크는 데이터베이스의 데이터를 다른 사용자가 접근하지 못하도록 잠그는 동시성 제어 기법으로, SQL 실행 전에 설정하고 커밋 또는 롤백 때 일제히 해제한다. 공유 로크는 SELECT를 위한 읽기 전용 로크로 다른 공유 로크와 함께 설정할 수 있고, 독점 로크는 INSERT · UPDATE · DELETE를 위한 로크로 하나의 트랜잭션만 설정할 수 있다. 2단계 로킹 규약은 로크를 획득만 하는 확장 단계와, 필요한 모든 로크를 얻은 로크 포인트 이후 로크를 해제만 하는 축소 단계로 나누어 진행하는 규칙이다.</p>
+      <div class="mn">외우는 법: <b>공유 + 공유만 ○ · 단위가 크면 관리 쉽고 충돌 잦다 · 오르기만 하다 꼭대기(로크 포인트)에서 내리기만</b></div></div>
+    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>고립 수준</span>
+      <p>고립 수준은 트랜잭션이 다른 트랜잭션과 고립되는 정도로, READ UNCOMMITTED(수준 0), READ COMMITTED(수준 1), REPEATABLE READ(수준 2), SERIALIZABLE(수준 3)의 4가지가 있다. 수준 0에서는 오손 데이터 읽기 · 반복 불가능 읽기 · 유령 데이터 읽기가 모두 발생할 수 있고, 수준 1에서는 반복 불가능 읽기와 유령 데이터 읽기가, 수준 2에서는 유령 데이터 읽기가 발생할 수 있으며, 수준 3에서는 발생하지 않는다. 고립 수준이 높을수록 데이터는 정확해지지만 처리 성능은 떨어진다.</p>
+      <div class="mn">외우는 법: <b>수준이 하나 오를 때마다 오손 · 반복 · 유령이 앞에서부터 하나씩 사라진다</b></div></div>
+
+    <div class="box">
+      <h3 style="margin-top:0">마지막 5분: 화면 덮고 공책에 쓰기</h3>
+      <ol class="plain">
+        <li>저장 프로시저 · 트리거 · 사용자 정의 함수를 부르는 법과 효과 한 줄씩, 프로시저가 "항상 빠르지 않은" 이유</li>
+        <li>CALL SelectAverageOfBestScore(95, @Count) 뒤 SELECT @Count의 결과와 IN · OUT의 역할</li>
+        <li>트랜잭션 정의, 커밋과 롤백의 뜻</li>
+        <li>ACID 네 가지 뜻, 그리고 로킹 · 로깅이 각각 지키는 특성</li>
+        <li>명시적 · 자동완료 · 수동완료에서 START / COMMIT을 누가 쓰는지, 자동완료에서 ROLLBACK하면 어떻게 되는지</li>
+        <li>로그 한 줄의 구조 5칸과 체크포인트의 뜻</li>
+        <li>체크포인트와 장애를 세로선으로 긋고 T1(체크포인트 전 커밋) · T2(사이 커밋) · T3(커밋 없음)을 그려 REDO / UNDO 표시</li>
+        <li>공유 · 독점 로크 양립성 표, 로크 단위가 클 때의 장단점</li>
+        <li>2단계 로킹 그래프와 로크 포인트</li>
+        <li>고립 수준 4개의 키워드와 수준마다 남는 문제, 오손 · 반복 불가능 · 유령의 차이</li>
+      </ol>
+      <p style="margin-bottom:0">다 쓴 다음 위로 올라가 맞춰 보세요. 틀린 것만 다시 보면 돼요.</p>
+    </div>
+    <div class="next"><label><input type="checkbox" data-done="c7-ans">공책에 다 써 봤어요</label><a href="#">맨 위로 →</a></div>
+  </section>
+
+</main>
+
+<footer>데이터베이스 · 기말 대비 · CH07 SQL 응용 (10/29 + 11/3 + 11/5) · 외우기 정리 · 검토용 · 진행률은 이 브라우저에만 저장됩니다.</footer>
+<script>
+/* study-html v3 공통 스크립트 */
+(function () {
+  'use strict';
+  var body = document.body;
+  var NS = 'study:' + (body.dataset.course || 'course') + ':' + (body.dataset.week || 'w') + ':';
+  function load(k, f) { try { var v = localStorage.getItem(NS + k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } }
+  function save(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* 테마: 기본 라이트, 전 과목 공통 키 */
+  var THEME_KEY = 'study:theme';
+  function applyTheme(t) {
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+    var sun = $('.icon-sun'), moon = $('.icon-moon');
+    if (sun) sun.toggleAttribute('hidden', t === 'dark');
+    if (moon) moon.toggleAttribute('hidden', t !== 'dark');
+  }
+  var savedTheme = null; try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  applyTheme(savedTheme || 'light');
+  var tb = $('#btn-theme');
+  if (tb) tb.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  });
+  var pb = $('#btn-print');
+  window.addEventListener('beforeprint', function () { $$('details').forEach(function (d) { d.open = true; }); });
+  if (pb) pb.addEventListener('click', function () { $$('details').forEach(function (d) { d.open = true; }); window.print(); });
+
+  /* 진행률 = 이해했어요 + 바로 확인 정답 + 퀴즈 정답 + 아는 카드 → index 가 읽는 pct */
+  var st = load('progress', { quiz: 0, quizTotal: 0, fc: 0, fcTotal: 0 });
+  if (!$$('[data-quiz]').length) { st.quiz = 0; st.quizTotal = 0; }
+  if (!$$('.fc-item').length) { st.fc = 0; st.fcTotal = 0; }
+  var doneBoxes = $$('input[data-done]');
+  var checks = $$('.check[data-answer]');
+  var checkPicks = load('checks', {});
+  function updateProgress() {
+    var done = 0, total = 0;
+    total += doneBoxes.length; done += doneBoxes.filter(function (c) { return c.checked; }).length;
+    total += checks.length; done += checks.filter(function (b) { var p = checkPicks[b.dataset.id]; return p !== undefined && p === +b.dataset.answer; }).length;
+    total += st.quizTotal; done += st.quiz;
+    total += st.fcTotal; done += st.fc;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var bar = $('#pbar'), el = $('#ppct');
+    if (bar) bar.style.width = pct + '%';
+    if (el) el.textContent = pct + '%';
+    save('progress', st); save('pct', pct);
+  }
+
+  /* 이해했어요 체크 → 흐름 카드 표시 */
+  var doneState = load('scenes', {});
+  function markFlow() {
+    doneBoxes.forEach(function (c) {
+      var a = $('.flow a[href="#' + c.dataset.done + '"]');
+      if (a) a.classList.toggle('done', c.checked);
+    });
+  }
+  doneBoxes.forEach(function (c) {
+    c.checked = !!doneState[c.dataset.done];
+    c.addEventListener('change', function () { doneState[c.dataset.done] = c.checked; save('scenes', doneState); markFlow(); updateProgress(); });
+  });
+  markFlow();
+
+  /* 흐름(목차) 현재 위치 */
+  var secs = $$('main section[id]');
+  function onScroll() {
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= 140) cur = s.id; });
+    $$('.flow a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 바로 확인 */
+  checks.forEach(function (box) {
+    var ans = +box.dataset.answer, opts = $$('.o', box);
+    function show(i) {
+      box.classList.add('answered');
+      opts.forEach(function (o, j) { o.classList.toggle('right', j === ans); o.classList.toggle('wrong', j === i && i !== ans); o.setAttribute('aria-disabled', 'true'); });
+    }
+    opts.forEach(function (o, i) {
+      o.type = 'button';
+      o.addEventListener('click', function () {
+        if (box.classList.contains('answered')) return;
+        checkPicks[box.dataset.id] = i; save('checks', checkPicks); show(i); updateProgress();
+      });
+    });
+    var p = checkPicks[box.dataset.id];
+    if (p !== undefined) show(p);
+  });
+
+  /* 빈칸 */
+  $$('.cloze').forEach(function (c) {
+    c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0'); c.setAttribute('aria-label', '빈칸, 누르면 정답');
+    function t() { c.classList.toggle('open'); }
+    c.addEventListener('click', t);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+  $$('[data-cloze]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.dataset.cloze === 'open';
+      $$('.cloze', b.closest('.cloze-box') || document).forEach(function (c) { c.classList.toggle('open', open); });
+    });
+  });
+
+  /* 플래시카드 */
+  $$('[data-fc]').forEach(function (wrap) {
+    var items = $$('.fc-item', wrap).map(function (el, i) { return { i: i, q: $('.q', el).innerHTML, a: $('.a', el).innerHTML }; });
+    if (!items.length) return;
+    var stage = $('.fc-stage', wrap), count = $('.fc-count', wrap), knownEl = $('.fc-known', wrap);
+    var known = load('fc-known', {});
+    var order = items.map(function (x) { return x.i; }), pos = 0, flipped = false;
+    var print = $('.fc-print', wrap);
+    if (print) print.innerHTML = items.map(function (x) { return '<li><strong>Q.</strong> ' + x.q + '<br><strong>A.</strong> ' + x.a + '</li>'; }).join('');
+    function render() {
+      var k = Object.keys(known).filter(function (key) { return known[key]; }).length;
+      knownEl.textContent = '아는 카드 ' + k + ' / ' + items.length;
+      st.fc = k; st.fcTotal = items.length; updateProgress();
+      if (!order.length) { stage.innerHTML = '<div class="fc-face" style="position:static;min-height:190px"><div class="txt">모든 카드를 알고 있어요.</div></div>'; count.textContent = '완료'; return; }
+      var it = items[order[pos]];
+      stage.innerHTML = '<button type="button" class="fc-card' + (flipped ? ' flipped' : '') + '" aria-label="카드 뒤집기">' +
+        '<div class="fc-face front"><div class="lbl">질문</div><div class="txt">' + it.q + '</div></div>' +
+        '<div class="fc-face back"><div class="lbl">정답</div><div class="txt">' + it.a + '</div></div></button>';
+      $('.fc-card', stage).addEventListener('click', flip);
+      count.textContent = (pos + 1) + ' / ' + order.length;
+    }
+    function flip() { flipped = !flipped; var c = $('.fc-card', stage); if (c) c.classList.toggle('flipped', flipped); }
+    function next(mark) { if (!order.length) return; known[order[pos]] = mark; save('fc-known', known); flipped = false; pos = (pos + 1) % order.length; render(); }
+    $('[data-fc-flip]', wrap).addEventListener('click', flip);
+    $('[data-fc-know]', wrap).addEventListener('click', function () { next(true); });
+    $('[data-fc-dunno]', wrap).addEventListener('click', function () { next(false); });
+    $('[data-fc-reset]', wrap).addEventListener('click', function () {
+      var unknown = items.filter(function (x) { return !known[x.i]; }).map(function (x) { return x.i; });
+      order = unknown.length ? unknown : items.map(function (x) { return x.i; });
+      if (!unknown.length) { known = {}; save('fc-known', known); }
+      pos = 0; flipped = false; render();
+    });
+    wrap.setAttribute('tabindex', '0');
+    wrap.addEventListener('keydown', function (e) {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      if (e.key === ' ') { e.preventDefault(); flip(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); next(true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); next(false); }
+    });
+    render();
+  });
+
+  /* 퀴즈 */
+  $$('[data-quiz]').forEach(function (form) {
+    var qs = $$('.q', form), scoreEl = $('[data-quiz-score]', form);
+    st.quizTotal = qs.length;
+    function grade(silent) {
+      var correct = 0;
+      qs.forEach(function (q) {
+        var ans = +q.dataset.answer, picked = $('input:checked', q);
+        q.classList.add('graded');
+        $$('.opt', q).forEach(function (o, i) { o.classList.toggle('correct', i === ans); o.classList.toggle('wrong', !!picked && +picked.value === i && i !== ans); });
+        $$('input', q).forEach(function (r) { r.disabled = true; });
+        if (picked && +picked.value === ans) correct++;
+      });
+      scoreEl.textContent = correct + ' / ' + qs.length + (correct === qs.length ? ' 완벽해요' : '');
+      scoreEl.classList.toggle('perfect', correct === qs.length);
+      st.quiz = correct; updateProgress();
+      if (!silent) save('quiz-picks', qs.map(function (q) { var p = $('input:checked', q); return p ? +p.value : null; }));
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var missing = qs.filter(function (q) { return !$('input:checked', q); });
+      if (missing.length) { missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); scoreEl.textContent = '아직 ' + missing.length + '문항 남았어요'; return; }
+      grade(false);
+    });
+    $('[data-quiz-reset]', form).addEventListener('click', function () {
+      qs.forEach(function (q) { q.classList.remove('graded'); $$('.opt', q).forEach(function (o) { o.classList.remove('correct', 'wrong'); }); $$('input', q).forEach(function (r) { r.disabled = false; r.checked = false; }); });
+      scoreEl.textContent = ''; scoreEl.classList.remove('perfect'); st.quiz = 0; save('quiz-picks', null); updateProgress();
+    });
+    var picks = load('quiz-picks', null);
+    if (picks && picks.length === qs.length) {
+      qs.forEach(function (q, i) { if (picks[i] !== null) { var r = $$('input', q)[picks[i]]; if (r) r.checked = true; } });
+      grade(true);
+    }
+  });
+
+  /* 내 말로 설명 */
+  $$('textarea[data-save]').forEach(function (ta) {
+    var key = ta.dataset.save, msg = $('[data-saved-msg]', ta.closest('.explain-box'));
+    ta.value = load(key, '');
+    var t;
+    ta.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { save(key, ta.value); if (msg) { msg.textContent = '자동 저장됨'; setTimeout(function () { msg.textContent = ''; }, 1500); } }, 400);
+    });
+  });
+  $$('[data-toggle-model]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = $('.model-answer', b.closest('.explain-box'));
+      var open = m.classList.toggle('open');
+      b.textContent = open ? '모범 답안 닫기' : '모범 답안 보기';
+    });
+  });
+
+  /* 한 장 정리: 키워드 가리기 */
+  /* 한 장 정리: 페이지에 .sheet가 여러 개여도(기말 장별 정리) 각자 가리기 버튼으로 동작 */
+  $$('.box.sheet').forEach(function (sheet) {
+    $$('[data-note]', sheet).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.note === 'hide') { sheet.classList.add('hide'); $$('.kw.open', sheet).forEach(function (k) { k.classList.remove('open'); }); }
+        else sheet.classList.remove('hide');
+      });
+    });
+    $$('.kw', sheet).forEach(function (k) {
+      k.setAttribute('tabindex', '0');
+      function t() { if (sheet.classList.contains('hide')) k.classList.toggle('open'); }
+      k.addEventListener('click', t);
+      k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+    });
+  });
+
+  /* 공책 정리 칸: 장면 질문(왼쪽) + "시험엔 이렇게"(오른쪽) + 그려 볼 그림 + 요약 */
+  var review = $('#review');
+  var scenes = $$('section.ch:not(.review)').filter(function (s) { return $('.key', s); });
+  if (review && scenes.length) {
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    var rows = scenes.map(function (s, i) {
+      var key = $('.key', s), h2 = $('.ch-head h2', s), sub = $('.ch-head .sub', s);
+      var txt = $$('p', key).map(function (p) { return '<p>' + p.innerHTML + '</p>'; }).join('');
+      var mn = $('.mn', key);
+      return '<div class="nb-row"><div class="nb-q"><span class="nb-n">' + (i + 1) + '</span><span>' + (h2 ? h2.innerHTML : '') + (sub ? '<small class="nb-sub">' + sub.innerHTML + '</small>' : '') + '</span></div>' +
+        '<div class="nb-a" tabindex="0"><div class="nb-txt">' + txt + (mn ? '<div class="nb-mn">' + mn.innerHTML + '</div>' : '') + '</div>' +
+        '<label class="nb-ok"><input type="checkbox" data-nb="' + i + '">공책에 적었어요</label></div></div>';
+    }).join('');
+    var figs = $$('section.ch:not(.review) .fig figcaption').map(function (c) {
+      var sec = c.closest('section'), n = sec ? $('.ch-num', sec) : null;
+      var svg = $('svg', c.closest('.fig')), what = svg && svg.getAttribute('aria-label');
+      return '<li>' + (n ? esc(n.textContent) + ' · ' : '') + (what ? esc(what) + '<br><small class="nb-sub">' + c.innerHTML + '</small>' : c.innerHTML) + '</li>';
+    });
+    var h1 = $('.hero h1');
+    var wrapEl = document.createElement('div');
+    wrapEl.className = 'nb-wrap';
+    wrapEl.innerHTML = '<h3 class="rv-h">공책 정리 칸 <small>왼쪽 질문 · 오른쪽 답 · 맨 아래 요약</small></h3>' +
+      '<p class="rv-d">공책에 세로줄을 하나 긋고 왼쪽 좁은 칸에 질문, 오른쪽 넓은 칸에 답을 옮겨 적어요. 그림은 보지 말고 직접 그려 보고, 맨 아래엔 내 말로 한두 줄 요약. 다음 날엔 "답 가리기"를 누르고 질문만 보며 소리 내어 답해 보세요.</p>' +
+      '<div class="box nb" id="nb"><div class="nb-head"><span>질문 (왼쪽 칸)</span><span>공책에 적을 답 (오른쪽 칸)</span></div>' + rows +
+      (figs.length ? '<div class="nb-draw"><b>직접 그려 볼 그림</b><ol>' + figs.join('') + '</ol></div>' : '') +
+      '<div class="nb-sum"><b>맨 아래 요약 칸</b><p>' + (h1 ? '"' + h1.innerHTML + '" — 이 질문에 내 말로 답해서 한두 줄로 적기' : '오늘 배운 것을 내 말로 한두 줄') + '</p></div>' +
+      '<div class="nb-foot"><div class="btns"><button class="btn" type="button" data-nb-hide>답 가리기</button><button class="btn" type="button" data-nb-show>모두 보기</button><button class="btn" type="button" data-nb-print>공책 칸만 인쇄</button></div><span class="nb-count"></span></div></div>';
+    var head = $('.ch-head', review);
+    review.insertBefore(wrapEl, head ? head.nextSibling : review.firstChild);
+    var nb = $('#nb'), nbState = load('notebook', {});
+    function nbCount() {
+      var boxes = $$('[data-nb]', nb), n = boxes.filter(function (b) { return b.checked; }).length;
+      $('.nb-count', nb).textContent = '공책에 적은 것 ' + n + ' / ' + boxes.length;
+    }
+    $$('[data-nb]', nb).forEach(function (b) {
+      b.checked = !!nbState[b.dataset.nb];
+      b.closest('.nb-row').classList.toggle('done', b.checked);
+      b.addEventListener('change', function () { nbState[b.dataset.nb] = b.checked; save('notebook', nbState); b.closest('.nb-row').classList.toggle('done', b.checked); nbCount(); });
+    });
+    $$('.nb-a', nb).forEach(function (a) {
+      function t(e) { if (e.target.closest('.nb-ok')) return; if (nb.classList.contains('hide')) a.classList.toggle('open'); }
+      a.addEventListener('click', t);
+      a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(e); } });
+    });
+    $('[data-nb-hide]', nb).addEventListener('click', function () { nb.classList.add('hide'); $$('.nb-a.open', nb).forEach(function (a) { a.classList.remove('open'); }); });
+    $('[data-nb-show]', nb).addEventListener('click', function () { nb.classList.remove('hide'); });
+    $('[data-nb-print]', nb).addEventListener('click', function () {
+      body.classList.add('print-nb');
+      window.print();
+      setTimeout(function () { body.classList.remove('print-nb'); }, 500);
+    });
+    nbCount();
+  }
+
+  /* 틀린 문제 체크: 답 칸(.cloze)이 바로 붙은 문제마다 "틀림" 버튼 → 틀린 것만 모아 보기 */
+  if ((body.dataset.week || '').indexOf('연습문제') === 0) {
+    var wrong = load('wrong', {});
+    var items = $$('.cloze-box li').filter(function (li) {
+      return Array.prototype.some.call(li.children, function (c) { return c.classList.contains('cloze'); });
+    });
+    if (items.length) {
+      var seq = {};
+      items.forEach(function (li) {
+        var sec = li.closest('section'), sid = (sec && sec.id) || 'p';
+        seq[sid] = (seq[sid] || 0) + 1;
+        li.dataset.wr = sid + '-' + seq[sid];
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'wr-btn';
+        var ans = Array.prototype.filter.call(li.children, function (c) { return c.classList.contains('cloze'); })[0];
+        li.insertBefore(b, ans.nextSibling);
+        li._wrb = b;
+        b.addEventListener('click', function () {
+          if (wrong[li.dataset.wr]) delete wrong[li.dataset.wr]; else wrong[li.dataset.wr] = 1;
+          save('wrong', wrong); wrPaint();
+        });
+      });
+      var bar = document.createElement('div');
+      bar.className = 'wr-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '틀린 문제');
+      bar.innerHTML = '<span>틀린 문제 <b class="wr-n">0</b>개</span>' +
+        '<button type="button" class="btn pri wr-only">틀린 것만 보기</button>' +
+        '<button type="button" class="btn wr-clear">표시 지우기</button>';
+      body.appendChild(bar); body.classList.add('wr-on');
+      var onlyBtn = $('.wr-only', bar), clearBtn = $('.wr-clear', bar);
+      onlyBtn.addEventListener('click', function () {
+        var on = !body.classList.contains('wr-only');
+        body.classList.toggle('wr-only', on);
+        if (on) $$('li.wrong .cloze').forEach(function (c) { c.classList.remove('open'); });
+        wrPaint(); window.scrollTo(0, 0);
+      });
+      clearBtn.addEventListener('click', function () {
+        if (!confirm('틀림 표시를 모두 지울까요?')) return;
+        wrong = {}; save('wrong', wrong); body.classList.remove('wr-only'); wrPaint();
+      });
+      function wrPaint() {
+        var n = 0;
+        $$('.wr-has').forEach(function (el) { el.classList.remove('wr-has'); });
+        items.forEach(function (li) {
+          var on = !!wrong[li.dataset.wr], b = li._wrb;
+          li.classList.toggle('wrong', on);
+          b.textContent = on ? '틀림 ✓' : '틀림';
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (!on) return;
+          n++;
+          for (var p = li.parentElement; p && p !== body; p = p.parentElement) {
+            if (p.tagName === 'LI' || p.tagName === 'SECTION') p.classList.add('wr-has');
+          }
+        });
+        if (!n) body.classList.remove('wr-only');
+        $('.wr-n', bar).textContent = n;
+        onlyBtn.disabled = !n && !body.classList.contains('wr-only');
+        onlyBtn.textContent = body.classList.contains('wr-only') ? '전체 보기' : '틀린 것만 보기';
+        clearBtn.disabled = !n;
+      }
+      wrPaint();
+    }
+  }
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
