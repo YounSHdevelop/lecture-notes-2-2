@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논리회로 기말 문제풀이 드릴 (5장 ~ 8장)</title>
+<script>try{var t=localStorage.getItem('drill:logic:theme');t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<style>
+:root{
+  --font:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;
+  --mono:Consolas,"D2Coding",monospace;
+  --bg:#F5F7F6; --surface:#FFFFFF; --ink:#1A2523; --ink-2:#4A5754; --ink-3:#6E7B78; --line:#E3E8E6;
+  --teal:#0F766E; --teal-soft:#E6F4F1; --teal-ink:#0B5C55;
+  --exam:#B45309; --exam-soft:#FFF4DC; --exam-line:#F5C772;
+  --mark:#FDE68A; --mark-ink:#3B2F05;
+  --ok:#15803D; --ok-soft:#E8F6EC; --no:#B91C1C; --no-soft:#FDECEC;
+  --r:14px; --kc:54px;
+  --g0:#0F766E; --g1:#C2410C; --g2:#2563EB; --g3:#BE185D; --g4:#475569; --g5:#A16207;
+}
+:root[data-theme="dark"]{
+  --bg:#111716; --surface:#18201F; --ink:#E8EEEC; --ink-2:#B4C0BD; --ink-3:#8D9A97; --line:#2A3533;
+  --teal:#2DD4BF; --teal-soft:#14302C; --teal-ink:#5EEAD4;
+  --exam:#FBBF24; --exam-soft:#2E2512; --exam-line:#6B5220;
+  --mark:#6B5A1E; --mark-ink:#FDE68A;
+  --ok:#4ADE80; --ok-soft:#14291B; --no:#F87171; --no-soft:#2E1616;
+  --g0:#2DD4BF; --g1:#FB923C; --g2:#60A5FA; --g3:#F472B6; --g4:#CBD5E1; --g5:#FACC15;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--teal-ink)}
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.top .home{text-decoration:none;font-weight:600;white-space:nowrap;font-size:15px}
+.top .ttl{flex:1;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-theme{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:14px;white-space:nowrap}
+.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:thin}
+.tab{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:5px 10px;cursor:pointer;font-size:14px;white-space:nowrap;min-height:36px}
+.tab b{color:var(--teal-ink);margin-right:4px}
+.tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab[aria-selected="true"] b{color:#fff}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:#0B1110}
+:root[data-theme="dark"] .tab[aria-selected="true"] b{color:#0B1110}
+main{max-width:960px;margin:0 auto;padding:16px 16px 80px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 16px}
+h1{font-size:22px;margin:0 0 6px}
+h2{font-size:20px;margin:0}
+h3{font-size:16px;margin:14px 0 6px}
+.how{margin:6px 0 0;padding-left:22px}
+.how li{margin:2px 0}
+.mk{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:3px}
+.exam{background:var(--exam-soft);border:1px solid var(--exam-line);border-radius:10px;padding:10px 14px;margin:10px 0}
+.exam b.tag{color:var(--exam);margin-right:6px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.stat{border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:14px;background:var(--bg)}
+.stat.weak{border-color:var(--exam-line);background:var(--exam-soft)}
+.stat .bar{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:3px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:var(--teal)}
+.big{font-size:18px;font-weight:700}
+.muted{color:var(--ink-3);font-size:14px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 14px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+:root[data-theme="dark"] .btn.primary{color:#0B1110}
+.btn.small{min-height:32px;padding:3px 10px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.dhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.chap{font-size:13px;font-weight:700;color:var(--teal-ink);background:var(--teal-soft);border-radius:6px;padding:2px 8px}
+details.tips{background:var(--teal-soft);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+details.tips summary{cursor:pointer;font-weight:700;color:var(--teal-ink)}
+details.tips ol{margin:8px 0 4px;padding-left:22px}
+details.tips li{margin:3px 0}
+details.tips .ex{margin-top:6px;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--surface);padding:5px 11px;cursor:pointer;font-size:14px;min-height:36px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--teal-soft);color:var(--teal-ink);font-weight:700}
+.optlbl{font-size:13px;color:var(--ink-3);margin-right:4px}
+.streak{margin-left:auto;font-size:14px;color:var(--ink-2)}
+.streak b{color:var(--teal-ink);font-size:16px}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.qnum{font-size:13px;color:var(--ink-3);margin-bottom:4px;display:flex;gap:8px;flex-wrap:wrap}
+.qnum .ty{color:var(--teal-ink);font-weight:700}
+.qt{font-size:17px;margin:2px 0 10px}
+.expr{font-family:var(--font);font-weight:600;font-size:19px;letter-spacing:.5px;white-space:normal}
+.ov{display:inline-block;border-top:1.6px solid currentColor;padding-top:2px;line-height:1.15;margin:0 1.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btns .b-next{margin-left:auto}
+.ansrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0 0}
+.ansrow label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.in{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-family:var(--mono);font-size:17px;min-height:44px;width:100%;max-width:420px}
+.in:focus{outline:none;border-color:var(--teal)}
+.in.num{width:90px}
+.in.wide{flex:1;min-width:0}
+.fb{margin-top:12px;border-radius:10px;padding:10px 14px;font-size:15px}
+.fb.ok{background:var(--ok-soft);border:1px solid var(--ok);}
+.fb.no{background:var(--no-soft);border:1px solid var(--no);}
+.fb.info{background:var(--bg);border:1px solid var(--line)}
+.fb .h{font-weight:800;margin-right:6px}
+.fb.ok .h{color:var(--ok)} .fb.no .h{color:var(--no)}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.hints{margin-top:8px}
+.hint{border-left:3px solid var(--teal);background:var(--teal-soft);border-radius:0 8px 8px 0;padding:6px 12px;margin:6px 0;font-size:15px}
+.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sol h4{margin:12px 0 6px;font-size:15px;color:var(--teal-ink)}
+.sol ol{padding-left:22px;margin:6px 0}
+.sol li{margin:4px 0}
+.typed{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;white-space:nowrap}
+.law{display:inline-block;font-size:13px;font-weight:700;color:var(--teal-ink);background:var(--teal-soft);border-radius:6px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.scroll{overflow-x:auto;max-width:100%}
+/* 카르노 맵 */
+.kmwrap{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.km{display:inline-grid;gap:0;border-radius:8px;margin:6px 0;user-select:none;-webkit-user-select:none}
+.km-corner{position:relative;width:52px;height:40px;font-size:13px;font-weight:700;color:var(--teal-ink);
+  background:linear-gradient(to top right,transparent calc(50% - .7px),var(--line) 50%,transparent calc(50% + .7px))}
+.km-corner .cv{position:absolute;right:3px;top:0}
+.km-corner .rv{position:absolute;left:3px;bottom:0}
+.km-h{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;color:var(--ink-2);min-height:28px;padding:0 6px}
+.km-c{position:relative;width:var(--kc);height:var(--kc);border:1px solid var(--line);margin:-.5px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:21px;font-weight:700;background:var(--surface)}
+.km-c i{position:absolute;left:3px;top:1px;font-style:normal;font-size:11px;font-weight:400;color:var(--ink-3);font-family:var(--font)}
+.km-c.z{color:var(--ink-3);font-weight:400}
+.km-c.x{color:var(--exam)}
+.km-c.hl{background:var(--mark);color:var(--mark-ink)}
+.km-c.sel{background:var(--teal-soft);box-shadow:inset 0 0 0 3px var(--teal)}
+.km-c.pick{background:var(--teal-soft)}
+.km-c.good{background:var(--ok-soft);box-shadow:inset 0 0 0 3px var(--ok)}
+.km-c.bad{background:var(--no-soft);box-shadow:inset 0 0 0 3px var(--no)}
+.km.click .km-c{cursor:pointer}
+.km.click .km-c:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+.km-g{pointer-events:none;border:3px solid;border-radius:12px;z-index:2}
+.km-lbl{font-size:13px;color:var(--ink-3);margin:2px 0 0}
+.selbox{font-size:14px;margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);max-width:520px}
+.grp-line{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.sw{flex:none;width:16px;height:16px;border:3px solid;border-radius:5px;margin-top:4px}
+/* 표 */
+table.tt{border-collapse:collapse;font-family:var(--mono);font-size:15px;margin:6px 0}
+table.tt th,table.tt td{border:1px solid var(--line);padding:3px 10px;text-align:center;min-width:34px}
+table.tt th{background:var(--bg);white-space:nowrap;font-family:var(--font);font-size:14px}
+table.tt td.idx{color:var(--ink-3);font-size:13px}
+table.tt tr.hl td{background:var(--mark);color:var(--mark-ink)}
+table.tt td.f{font-weight:700}
+.tg{min-width:44px;min-height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-family:var(--mono);font-size:17px;font-weight:700;cursor:pointer;padding:0 8px}
+.tg[data-v=""]{color:var(--ink-3)}
+.tg.v1{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-ink)}
+.tg.vX{border-color:var(--exam-line);background:var(--exam-soft);color:var(--exam)}
+.tg.good{box-shadow:0 0 0 2px var(--ok)} .tg.bad{box-shadow:0 0 0 2px var(--no)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.choice{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 14px;cursor:pointer}
+.choice[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);font-weight:700}
+.choice.good{border-color:var(--ok);background:var(--ok-soft)} .choice.bad{border-color:var(--no);background:var(--no-soft)}
+.fbits{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:8px}
+.fbits label{display:flex;align-items:center;gap:6px;font-weight:600}
+svg.circ, svg.tim{max-width:100%;height:auto;display:block;color:var(--ink)}
+svg text{font-family:var(--font);fill:currentColor}
+.svgcap{font-size:14px;color:var(--ink-2);margin:2px 0 10px}
+.mockbar{display:flex;gap:4px;margin:0 0 10px}
+.mockbar i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.mockbar i.ok{background:var(--ok)} .mockbar i.no{background:var(--no)} .mockbar i.cur{background:var(--teal)}
+.summary li{margin:3px 0}
+.kbd{font-family:var(--mono);font-size:13px;border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--bg)}
+@media (max-width:600px){
+  :root{--kc:44px}
+  body{font-size:15.5px}
+  .card{padding:14px 14px}
+  main{padding:12px 10px 80px}
+  .pcard{padding:12px 12px}
+  .top-in{padding:8px 10px;gap:8px}
+  .top .ttl{font-size:15px}
+  .tabs{padding:0 10px 8px}
+  .streak{margin-left:0}
+  .btns .b-next{margin-left:0}
+  .expr{font-size:18px}
+  .km-corner{width:42px}
+  .km-h{padding:0 3px;font-size:13px}
+  table.tt th,table.tt td{padding:3px 6px;min-width:28px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in"><a class="home" href="../index.html">← 논리회로 홈</a><span class="ttl">기말 문제풀이 드릴</span><button type="button" class="btn-theme" id="themeBtn">다크</button></div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="드릴 목록"></nav>
+</header>
+<main>
+  <section class="card intro">
+    <h1>논리회로 기말 문제풀이 드릴</h1>
+    <p style="margin:0">5장 불 대수 ~ 8장 플립플롭. 카르노 맵을 하나도 몰라도 괜찮아요. 문제는 끝없이 새로 나오고, 답을 넣으면 바로 채점하고, 틀리면 풀이를 한 단계씩 보여 줘요.</p>
+    <ol class="how">
+      <li>드릴 맨 위 <b>3분 요령</b>을 먼저 읽어요.</li>
+      <li>문제를 <span class="mk">10개 연속</span>으로 풀어요. 막히면 힌트, 그래도 모르면 풀이 보기.</li>
+      <li>아래 정답률에서 <b>주황</b>으로 뜬 유형만 다시 풀고, 마지막에 <b>J. 모의 10문제</b>로 확인해요.</li>
+    </ol>
+    <p class="muted" style="margin:8px 0 0">식 입력: <span class="kbd">A'</span> = A의 NOT(바) · 곱은 붙여 쓰기 <span class="kbd">AB</span> · 합은 <span class="kbd">+</span> · 괄호 OK <span class="kbd">(A+B)'</span> · 소문자 · 띄어쓰기 · <span class="kbd">*</span> 도 OK · 엔터 = 채점</p>
+    <div class="exam"><b class="tag">시험</b>카르노 맵(B · C)과 플립플롭(I)이 핵심이고, 드모르간(F)은 시험에 꼭 나왔던 유형이에요.</div>
+    <div class="stats" id="stats"></div>
+  </section>
+  <div id="drills"></div>
+</main>
+<script id="core">
+/* ===== 채점·풀이 핵심 로직 (DOM 없음, node로 단위 테스트함) ===== */
+var Core = (function () {
+  'use strict';
+  var VARS = ['A', 'B', 'C', 'D'];
+  function popc(x) { var c = 0; while (x) { c += x & 1; x >>>= 1; } return c; }
+  function mkRng(seed) { // 테스트용 재현 가능한 난수
+    var s = seed >>> 0 || 1;
+    return function () { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return (s % 1000000) / 1000000; };
+  }
+  function ri(rng, a, b) { return a + Math.floor(rng() * (b - a + 1)); }
+  function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+  function shuffle(rng, arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* ---------- AST ---------- */
+  function V(n) { return { t: 'v', n: n }; }
+  function K(v) { return { t: 'c', v: v }; }
+  function N(a) { return { t: 'not', a: a }; }
+  function flat(t, xs) { var r = []; xs.forEach(function (x) { if (x.t === t) r = r.concat(x.xs); else r.push(x); }); return r; }
+  function AND(xs) { xs = flat('and', xs); return xs.length === 1 ? xs[0] : { t: 'and', xs: xs }; }
+  function OR(xs) { xs = flat('or', xs); return xs.length === 1 ? xs[0] : { t: 'or', xs: xs }; }
+  function XOR(xs) { xs = flat('xor', xs); return xs.length === 1 ? xs[0] : { t: 'xor', xs: xs }; }
+
+  /* ---------- 파서 ---------- */
+  function PErr(msg) { var e = new Error(msg); e.userMsg = true; return e; }
+  function tokenize(src) {
+    var s = String(src)
+      .replace(/[’‘`´′＇]/g, "'").replace(/̅/g, "'")
+      .replace(/[·∙•×⋅‧]/g, '*').replace(/＋/g, '+').replace(/⊕/g, '^')
+      .replace(/（/g, '(').replace(/）/g, ')').replace(/¬/g, '!');
+    var t = [];
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (/\s/.test(ch)) continue;
+      if (/[a-zA-Z]/.test(ch)) { t.push({ t: 'v', v: ch.toUpperCase() }); continue; }
+      if (ch === '0' || ch === '1') { t.push({ t: 'c', v: +ch }); continue; }
+      if (ch === '+' || ch === '|') { t.push({ t: '+' }); continue; }
+      if (ch === '*' || ch === '.' || ch === '&') { t.push({ t: '*' }); continue; }
+      if (ch === "'") { t.push({ t: "'" }); continue; }
+      if (ch === '(' || ch === '[' || ch === '{') { t.push({ t: '(' }); continue; }
+      if (ch === ')' || ch === ']' || ch === '}') { t.push({ t: ')' }); continue; }
+      if (ch === '!' || ch === '~') { t.push({ t: '!' }); continue; }
+      if (ch === '^') { t.push({ t: '^' }); continue; }
+      throw PErr('"' + ch + '" 은(는) 식에 쓸 수 없는 글자예요');
+    }
+    return t;
+  }
+  function parse(src, allowed) {
+    if (!String(src).trim()) throw PErr('식을 먼저 입력해 주세요');
+    var toks = tokenize(src), i = 0;
+    function pk() { return toks[i]; }
+    function pOr() { var xs = [pXor()]; while (pk() && pk().t === '+') { i++; xs.push(pXor()); } return xs.length === 1 ? xs[0] : OR(xs); }
+    function pXor() { var xs = [pAnd()]; while (pk() && pk().t === '^') { i++; xs.push(pAnd()); } return xs.length === 1 ? xs[0] : XOR(xs); }
+    function pAnd() {
+      var xs = [pNot()];
+      for (;;) {
+        var p = pk(); if (!p) break;
+        if (p.t === '*') { i++; xs.push(pNot()); continue; }
+        if (p.t === 'v' || p.t === 'c' || p.t === '(' || p.t === '!') { xs.push(pNot()); continue; }
+        break;
+      }
+      return xs.length === 1 ? xs[0] : AND(xs);
+    }
+    function pNot() {
+      if (pk() && pk().t === '!') { i++; return N(pNot()); }
+      var a = pPrim();
+      while (pk() && pk().t === "'") { i++; a = N(a); }
+      return a;
+    }
+    function pPrim() {
+      var p = pk();
+      if (!p) throw PErr('식이 중간에 끝났어요 (+ 나 ( 뒤에 뭔가 빠졌어요)');
+      if (p.t === 'v') { i++; return V(p.v); }
+      if (p.t === 'c') { i++; return K(p.v); }
+      if (p.t === '(') {
+        i++; var e = pOr();
+        if (!pk() || pk().t !== ')') throw PErr('닫는 괄호 ) 가 모자라요');
+        i++; return e;
+      }
+      if (p.t === "'") throw PErr("' 는 변수나 괄호 바로 뒤에 붙여요 (예: A', (A+B)')");
+      if (p.t === ')') throw PErr('여는 괄호 없이 ) 가 나왔어요');
+      throw PErr('"' + (p.t === '*' ? '·' : p.t) + '" 앞에 변수가 빠졌어요');
+    }
+    var e = pOr();
+    if (i < toks.length) throw PErr(toks[i].t === ')' ? '여는 괄호 없이 ) 가 나왔어요' : '식을 끝까지 읽지 못했어요. 기호를 확인해 주세요');
+    if (allowed) {
+      var bad = varsIn(e).filter(function (v) { return allowed.indexOf(v) < 0; });
+      if (bad.length) throw PErr('이 문제에는 ' + allowed.join(', ') + ' 만 나와요 (' + bad.join(', ') + ' 가 들어 있어요)');
+    }
+    return e;
+  }
+  function varsIn(e) {
+    var s = {};
+    (function w(x) { if (x.t === 'v') s[x.n] = 1; else if (x.t === 'not') w(x.a); else if (x.xs) x.xs.forEach(w); })(e);
+    return VARS.filter(function (v) { return s[v]; }).concat(Object.keys(s).filter(function (v) { return VARS.indexOf(v) < 0; }));
+  }
+  function ev(e, env) {
+    switch (e.t) {
+      case 'v': return env[e.n] | 0;
+      case 'c': return e.v;
+      case 'not': return 1 - ev(e.a, env);
+      case 'and': for (var i = 0; i < e.xs.length; i++) if (!ev(e.xs[i], env)) return 0; return 1;
+      case 'or': for (var j = 0; j < e.xs.length; j++) if (ev(e.xs[j], env)) return 1; return 0;
+      case 'xor': var r = 0; e.xs.forEach(function (x) { r ^= ev(x, env); }); return r;
+    }
+  }
+  function envOf(vars, m) { var n = vars.length, env = {}; for (var j = 0; j < n; j++) env[vars[j]] = (m >> (n - 1 - j)) & 1; return env; }
+  function tt(e, vars) { var r = []; for (var m = 0; m < (1 << vars.length); m++) r.push(ev(e, envOf(vars, m))); return r; }
+  function sameTT(a, b, vars) { var x = tt(a, vars), y = tt(b, vars); for (var i = 0; i < x.length; i++) if (x[i] !== y[i]) return false; return true; }
+  function countLits(e) { if (e.t === 'v') return 1; if (e.t === 'c') return 0; if (e.t === 'not') return countLits(e.a); return e.xs.reduce(function (s, x) { return s + countLits(x); }, 0); }
+  function groupBars(e) { if (e.t === 'v' || e.t === 'c') return 0; if (e.t === 'not') return (e.a.t === 'v' ? 0 : 1) + groupBars(e.a); return e.xs.reduce(function (s, x) { return s + groupBars(x); }, 0); }
+  function cost(e) { return countLits(e) + groupBars(e); }
+  function onlyVarBars(e) { if (e.t === 'v' || e.t === 'c') return true; if (e.t === 'not') return e.a.t === 'v'; return e.xs.every(onlyVarBars); }
+
+  /* ---------- 출력 ---------- */
+  function prec(e) { return e.t === 'or' ? 1 : e.t === 'xor' ? 2 : e.t === 'and' ? 3 : 4; }
+  function toStr(e) {
+    switch (e.t) {
+      case 'v': return e.n;
+      case 'c': return String(e.v);
+      case 'not': var a = e.a, s = toStr(a); return (a.t === 'v' || a.t === 'c' || a.t === 'not') ? s + "'" : '(' + s + ")'";
+      case 'and': return e.xs.map(function (x) { var s = toStr(x); return prec(x) < 3 || (x.t === 'c') ? '(' + s + ')' : s; }).join('');
+      case 'or': return e.xs.map(toStr).join(' + ');
+      case 'xor': return e.xs.map(function (x) { var s = toStr(x); return prec(x) <= 2 ? '(' + s + ')' : s; }).join(' ⊕ ');
+    }
+  }
+  function toHTML(e) {
+    switch (e.t) {
+      case 'v': return e.n;
+      case 'c': return String(e.v);
+      case 'not': return '<span class="ov">' + toHTML(e.a) + '</span>';
+      case 'and': return e.xs.map(function (x) { var s = toHTML(x); return (prec(x) < 3 || x.t === 'c') ? '(' + s + ')' : s; }).join(e.xs.some(function (x) { return x.t === 'c'; }) ? '·' : '');
+      case 'or': return e.xs.map(toHTML).join(' + ');
+      case 'xor': return e.xs.map(function (x) { var s = toHTML(x); return prec(x) <= 2 ? '(' + s + ')' : s; }).join(' ⊕ ');
+    }
+  }
+
+  /* ---------- 큐브(묶음) ---------- */
+  function cubeHas(c, m) { return (m & c.mask) === c.val; }
+  function cubeCells(c, n) { var r = []; for (var m = 0; m < (1 << n); m++) if (cubeHas(c, m)) r.push(m); return r; }
+  function cubeLits(c) { return popc(c.mask); }
+  function cubeKey(c) { return c.mask + ':' + c.val; }
+  function cubeIn(small, big) { return (small.mask & big.mask) === big.mask && (small.val & big.mask) === big.val; }
+  function cubeToAst(c, n, kind) {
+    var lits = [];
+    for (var j = 0; j < n; j++) {
+      var b = 1 << (n - 1 - j);
+      if (c.mask & b) { var one = !!(c.val & b); var neg = kind === 'pos' ? one : !one; lits.push(neg ? N(V(VARS[j])) : V(VARS[j])); }
+    }
+    if (!lits.length) return K(kind === 'pos' ? 0 : 1);
+    return lits.length === 1 ? lits[0] : (kind === 'pos' ? OR(lits) : AND(lits));
+  }
+  function coverToAst(cubes, n, kind) {
+    if (!cubes.length) return K(kind === 'pos' ? 1 : 0);
+    var ts = cubes.map(function (c) { return cubeToAst(c, n, kind); });
+    return ts.length === 1 ? ts[0] : (kind === 'pos' ? AND(ts) : OR(ts));
+  }
+  function setToCube(n, cells) { // 선택한 칸들이 올바른 묶음인가
+    if (!cells.length) return null;
+    var size = cells.length; if (size & (size - 1)) return null;
+    var full = (1 << n) - 1, a = full, o = 0, seen = {};
+    cells.forEach(function (m) { a &= m; o |= m; seen[m] = 1; });
+    if (Object.keys(seen).length !== size) return null;
+    var fixed = full & ~(a ^ o);
+    if ((1 << (n - popc(fixed))) !== size) return null;
+    return { mask: fixed, val: a & fixed };
+  }
+
+  /* ---------- Quine-McCluskey + 최소 커버 ---------- */
+  function primeImplicants(n, on, dc) {
+    var full = (1 << n) - 1, cur = {}, primes = [];
+    on.concat(dc).forEach(function (m) { cur[full + ':' + m] = { mask: full, val: m }; });
+    var list = Object.keys(cur).map(function (k) { return cur[k]; });
+    while (list.length) {
+      var used = {}, next = {};
+      for (var i = 0; i < list.length; i++) for (var j = i + 1; j < list.length; j++) {
+        var a = list[i], b = list[j];
+        if (a.mask !== b.mask) continue;
+        var d = a.val ^ b.val; if (popc(d) !== 1) continue;
+        var c = { mask: a.mask & ~d, val: a.val & ~d };
+        next[cubeKey(c)] = c; used[cubeKey(a)] = 1; used[cubeKey(b)] = 1;
+      }
+      list.forEach(function (a) { if (!used[cubeKey(a)]) primes.push(a); });
+      list = Object.keys(next).map(function (k) { return next[k]; });
+    }
+    return primes;
+  }
+  function sortCubes(cs, n) {
+    return cs.slice().sort(function (x, y) { return cubeLits(x) - cubeLits(y) || Math.min.apply(null, cubeCells(x, n)) - Math.min.apply(null, cubeCells(y, n)); });
+  }
+  function minimize(n, on, dc) {
+    dc = dc || [];
+    var primes = primeImplicants(n, on, dc).filter(function (p) { return on.some(function (m) { return cubeHas(p, m); }); });
+    primes = sortCubes(primes, n);
+    if (!on.length) return { primes: [], sols: [[]], terms: 0, lits: 0, essential: [] };
+    var fullMask = (1 << on.length) - 1;
+    var pcov = primes.map(function (p) { var b = 0; on.forEach(function (m, k) { if (cubeHas(p, m)) b |= 1 << k; }); return b; });
+    var best = { t: Infinity, l: Infinity }, sols = {}, chosen = [];
+    function dfs(cov, t, l) {
+      if (t > best.t || (t === best.t && l > best.l)) return;
+      if (cov === fullMask) {
+        if (t < best.t || l < best.l) { best = { t: t, l: l }; sols = {}; }
+        var key = chosen.slice().sort(function (a, b) { return a - b; }).join(',');
+        sols[key] = chosen.slice(); return;
+      }
+      if (t === best.t) return;
+      var bestK = -1, bestCnt = Infinity;
+      for (var k = 0; k < on.length; k++) {
+        if (cov & (1 << k)) continue;
+        var cnt = 0; for (var p = 0; p < primes.length; p++) if (pcov[p] & (1 << k)) cnt++;
+        if (cnt < bestCnt) { bestCnt = cnt; bestK = k; }
+      }
+      for (var q = 0; q < primes.length; q++) if (pcov[q] & (1 << bestK)) {
+        chosen.push(q); dfs(cov | pcov[q], t + 1, l + cubeLits(primes[q])); chosen.pop();
+      }
+    }
+    dfs(0, 0, 0);
+    var solList = Object.keys(sols).map(function (k) { return sortCubes(sols[k].map(function (q) { return primes[q]; }), n); });
+    var essential = [];
+    on.forEach(function (m, k) {
+      var who = []; for (var p = 0; p < primes.length; p++) if (pcov[p] & (1 << k)) who.push(p);
+      if (who.length === 1 && essential.indexOf(primes[who[0]]) < 0) essential.push(primes[who[0]]);
+    });
+    return { primes: primes, sols: solList, terms: best.t, lits: best.l, essential: sortCubes(essential, n) };
+  }
+
+  /* ---------- 카르노 맵 배치 ---------- */
+  var GRAY2 = [0, 1, 3, 2];
+  function kmapLayout(n) {
+    if (n === 2) return { rows: [0, 1], cols: [0, 1], rv: 'A', cv: 'B', rbits: 1, cbits: 1 };
+    if (n === 3) return { rows: [0, 1], cols: GRAY2, rv: 'A', cv: 'BC', rbits: 1, cbits: 2 };
+    return { rows: GRAY2, cols: GRAY2, rv: 'AB', cv: 'CD', rbits: 2, cbits: 2 };
+  }
+  function cellAt(n, r, c) { var L = kmapLayout(n); return (L.rows[r] << L.cbits) | L.cols[c]; }
+  function cellPos(n, m) { var L = kmapLayout(n); return { r: L.rows.indexOf(m >> L.cbits), c: L.cols.indexOf(m & ((1 << L.cbits) - 1)) }; }
+  function segments(idx, len) { // 칸 위치 집합 → 이어진 구간들 (끝-끝 감싸면 2개)
+    var s = idx.slice().sort(function (a, b) { return a - b; }).filter(function (v, i, a) { return i === 0 || a[i - 1] !== v; });
+    var segs = [], st = s[0], pv = s[0];
+    for (var i = 1; i < s.length; i++) { if (s[i] === pv + 1) { pv = s[i]; continue; } segs.push([st, pv]); st = pv = s[i]; }
+    segs.push([st, pv]);
+    return { segs: segs, wrap: segs.length > 1 };
+  }
+  function cubeRects(c, n) {
+    var cells = cubeCells(c, n), L = kmapLayout(n);
+    var pos = cells.map(function (m) { return cellPos(n, m); });
+    var R = segments(pos.map(function (p) { return p.r; }), L.rows.length);
+    var C = segments(pos.map(function (p) { return p.c; }), L.cols.length);
+    var rects = [];
+    R.segs.forEach(function (rs) {
+      C.segs.forEach(function (cs) {
+        rects.push({ r0: rs[0], r1: rs[1], c0: cs[0], c1: cs[1],
+          openTop: R.wrap && rs[0] === 0, openBottom: R.wrap && rs[1] === L.rows.length - 1,
+          openLeft: C.wrap && cs[0] === 0, openRight: C.wrap && cs[1] === L.cols.length - 1 });
+      });
+    });
+    return { rects: rects, wrapR: R.wrap, wrapC: C.wrap };
+  }
+
+  /* ---------- 카르노 맵 문제 생성 ---------- */
+  function randCube(rng, n, fixedCnt) {
+    var vs = shuffle(rng, [0, 1, 2, 3].slice(0, n)).slice(0, fixedCnt), mask = 0, val = 0;
+    vs.forEach(function (j) { var b = 1 << (n - 1 - j); mask |= b; if (rng() < 0.5) val |= b; });
+    return { mask: mask, val: val };
+  }
+  function genKmap(level, kind, rng) {
+    rng = rng || Math.random;
+    var want = rng();
+    for (var tries = 0; tries < 3000; tries++) {
+      var n = level === 0 ? (rng() < 0.35 ? 2 : 3) : level === 1 ? (rng() < 0.45 ? 3 : 4) : 4;
+      var set = {}, k = n === 2 ? ri(rng, 1, 2) : ri(rng, 2, n === 4 ? 4 : 3);
+      for (var q = 0; q < k; q++) {
+        var fc = n === 2 ? ri(rng, 1, 2) : n === 3 ? ri(rng, 1, 3) : (rng() < 0.15 ? 1 : rng() < 0.65 ? 2 : 3);
+        if (n === 3 && fc === 1 && rng() < 0.5) fc = 2;
+        cubeCells(randCube(rng, n, fc), n).forEach(function (m) { set[m] = 1; });
+      }
+      if (level >= 1 && rng() < 0.4) set[ri(rng, 0, (1 << n) - 1)] = 1;
+      var tgt = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+      var dc = [];
+      if (level === 2) {
+        var rest = shuffle(rng, range(1 << n).filter(function (m) { return !set[m]; }));
+        dc = rest.slice(0, ri(rng, 1, 3)).sort(function (a, b) { return a - b; });
+      }
+      var total = 1 << n;
+      if (tgt.length < 2 || tgt.length + dc.length >= total) continue;
+      if (total - tgt.length - dc.length < 2) continue;
+      var res = minimize(n, tgt, dc);
+      if (res.terms > 5 || (level >= 1 && res.terms < 2) || res.lits === 0) continue;
+      if (level === 2) {
+        var wraps = res.sols[0].map(function (c) { return cubeRects(c, n); });
+        var anyWrap = wraps.some(function (w) { return w.wrapR || w.wrapC; });
+        var corner = wraps.some(function (w) { return w.wrapR && w.wrapC; });
+        if (want < 0.3 && !corner) continue;
+        if (want < 0.7 && !anyWrap) continue;
+      }
+      var other = range(total).filter(function (m) { return tgt.indexOf(m) < 0 && dc.indexOf(m) < 0; });
+      return kind === 'pos'
+        ? { n: n, kind: 'pos', on: other, zeros: tgt, dc: dc, res: res }
+        : { n: n, kind: 'sop', on: tgt, zeros: other, dc: dc, res: res };
+    }
+    return null;
+  }
+  function range(k) { var r = []; for (var i = 0; i < k; i++) r.push(i); return r; }
+
+  /* ---------- SOP/POS 꼴 판정 ---------- */
+  function isLit(e) { return e.t === 'v' || (e.t === 'not' && e.a.t === 'v'); }
+  function isProd(e) { return isLit(e) || (e.t === 'and' && e.xs.every(isLit)); }
+  function isSum(e) { return isLit(e) || (e.t === 'or' && e.xs.every(isLit)); }
+  function isSOP(e) { return isProd(e) || (e.t === 'or' && e.xs.every(isProd)); }
+  function isPOS(e) { return isSum(e) || (e.t === 'and' && e.xs.every(isSum)); }
+  function termCubes(e, n, kind) { // 항 → 큐브 (항상 0인 곱/항상 1인 합은 null)
+    var terms = kind === 'pos' ? (e.t === 'and' ? e.xs : [e]) : (e.t === 'or' ? e.xs : [e]);
+    return terms.map(function (t) {
+      var lits = isLit(t) ? [t] : t.xs, mask = 0, val = 0, bad = false;
+      lits.forEach(function (l) {
+        var nm = l.t === 'v' ? l.n : l.a.n, neg = l.t === 'not';
+        var j = VARS.indexOf(nm), b = 1 << (n - 1 - j);
+        var bit = kind === 'pos' ? (neg ? 1 : 0) : (neg ? 0 : 1);
+        if (mask & b) { if (((val & b) ? 1 : 0) !== bit) bad = true; }
+        else { mask |= b; if (bit) val |= b; }
+      });
+      return bad ? null : { mask: mask, val: val, src: t };
+    });
+  }
+
+  /* 카르노 맵 SOP/POS 채점 */
+  function gradeKmap(P, src) {
+    var n = P.n, vars = VARS.slice(0, n), kind = P.kind, e;
+    try { e = parse(src, vars); } catch (err) { return { status: 'invalid', msg: err.message }; }
+    var f = tt(e, vars), wrong = [];
+    for (var m = 0; m < (1 << n); m++) {
+      if (P.dc.indexOf(m) >= 0) continue;
+      var want = P.on.indexOf(m) >= 0 ? 1 : 0;
+      if (f[m] !== want) wrong.push({ m: m, got: f[m], want: want });
+    }
+    if (wrong.length) return { status: 'wrong', wrong: wrong, e: e };
+    var formOk = kind === 'pos' ? isPOS(e) : isSOP(e);
+    if (!formOk) return { status: 'form', e: e };
+    var cubes = termCubes(e, n, kind), res = P.res;
+    var t = cubes.length, l = countLits(e);
+    if ((t <= res.terms && l <= res.lits) || l < res.lits) return { status: 'ok', e: e, t: t, l: l };
+    // 더 줄일 곳 찾기
+    var tips = [], live = cubes.filter(function (c) { return c; });
+    cubes.forEach(function (c, i) {
+      if (!c) { tips.push({ type: 'zero', src: cubes[i] }); return; }
+    });
+    if (cubes.some(function (c) { return !c; })) tips.push({ type: 'nullterm' });
+    var tgt = kind === 'pos' ? P.zeros : P.on;
+    live.forEach(function (c) {
+      var bigger = res.primes.filter(function (p) { return cubeIn(c, p) && cubeKey(p) !== cubeKey(c); });
+      if (bigger.length) {
+        bigger.sort(function (a, b) { return cubeLits(a) - cubeLits(b); });
+        tips.push({ type: 'grow', from: c, to: bigger[0] });
+      }
+    });
+    live.forEach(function (c, i) {
+      var others = live.filter(function (_, j) { return j !== i; });
+      var red = tgt.every(function (m) { return !cubeHas(c, m) || others.some(function (o) { return cubeHas(o, m); }); });
+      if (red) tips.push({ type: 'redundant', c: c });
+    });
+    return { status: 'long', e: e, t: t, l: l, tips: tips };
+  }
+
+  /* ---------- 드모르간 ---------- */
+  function pushNot(e, neg) {
+    switch (e.t) {
+      case 'v': return neg ? N(e) : e;
+      case 'c': return neg ? K(1 - e.v) : e;
+      case 'not': return pushNot(e.a, !neg);
+      case 'and': var a = e.xs.map(function (x) { return pushNot(x, neg); }); return neg ? OR(a) : AND(a);
+      case 'or': var o = e.xs.map(function (x) { return pushNot(x, neg); }); return neg ? AND(o) : OR(o);
+      case 'xor': throw new Error('xor 미지원');
+    }
+  }
+  function pushOneLevel(e) { // 바를 한 겹만 안으로
+    switch (e.t) {
+      case 'v': case 'c': return e;
+      case 'not':
+        var a = e.a;
+        if (a.t === 'not') return pushOneLevel(a.a);
+        if (a.t === 'and') return OR(a.xs.map(function (x) { return N(x); }));
+        if (a.t === 'or') return AND(a.xs.map(function (x) { return N(x); }));
+        return e;
+      case 'and': return AND(e.xs.map(pushOneLevel));
+      case 'or': return OR(e.xs.map(pushOneLevel));
+    }
+    return e;
+  }
+  function deMorganSteps(e) {
+    var steps = [], cur = e, guard = 0;
+    while (!onlyVarBars(cur) && guard++ < 10) { cur = pushOneLevel(cur); steps.push(cur); }
+    return steps;
+  }
+  function genDeMorgan(level, rng) {
+    rng = rng || Math.random;
+    var n = level === 0 ? 3 : (rng() < 0.5 ? 3 : 4), vars = VARS.slice(0, n);
+    function lit(pool) { var v = pool.length ? pool.shift() : pick(rng, vars); return rng() < 0.4 ? N(V(v)) : V(v); }
+    for (var tries = 0; tries < 200; tries++) {
+      var pool = shuffle(rng, vars).concat(shuffle(rng, vars));
+      var top = rng() < 0.6 ? 'or' : 'and', kids = [], cnt = level === 0 ? 2 : ri(rng, 2, 3);
+      var groupAt = ri(rng, 0, cnt - 1);
+      for (var k = 0; k < cnt; k++) {
+        if (k === groupAt || rng() < 0.4) {
+          var inner = [lit(pool), lit(pool)];
+          if (level === 2 && rng() < 0.6) {
+            var deep = [lit(pool), lit(pool)];
+            inner[1] = top === 'or' ? OR(deep) : AND(deep);
+          }
+          kids.push(top === 'or' ? AND(inner) : OR(inner));
+        } else kids.push(lit(pool));
+      }
+      var body = top === 'or' ? OR(kids) : AND(kids);
+      var ex = varsIn(body);
+      if (ex.length < Math.min(3, n)) continue;
+      var tbl = tt(body, vars), ones = tbl.filter(function (x) { return x; }).length;
+      if (ones === 0 || ones === tbl.length) continue;
+      var q = N(body), ans = pushNot(body, true);
+      return { n: n, vars: vars, q: q, body: body, ans: ans, steps: deMorganSteps(q) };
+    }
+  }
+
+  /* ---------- NAND / NOR ---------- */
+  function isNandForm(e) {
+    function ok(x, parentNot) {
+      if (x.t === 'v') return true;
+      if (x.t === 'c') return false;
+      if (x.t === 'not') return x.a.t === 'v' || ok(x.a, true);
+      if (x.t === 'and') return parentNot && x.xs.every(function (y) { return ok(y, false); });
+      return false;
+    }
+    return ok(e, false);
+  }
+  function isNorForm(e) {
+    function ok(x, parentNot) {
+      if (x.t === 'v') return true;
+      if (x.t === 'c') return false;
+      if (x.t === 'not') return x.a.t === 'v' || ok(x.a, true);
+      if (x.t === 'or') return parentNot && x.xs.every(function (y) { return ok(y, false); });
+      return false;
+    }
+    return ok(e, false);
+  }
+  function genNand(kind, rng) {
+    rng = rng || Math.random;
+    for (var tries = 0; tries < 3000; tries++) {
+      var n = rng() < 0.5 ? 3 : 4, set = {}, k = ri(rng, 2, 3);
+      for (var q = 0; q < k; q++) cubeCells(randCube(rng, n, rng() < 0.7 ? 2 : Math.min(3, n)), n).forEach(function (m) { set[m] = 1; });
+      var tgt = Object.keys(set).map(Number);
+      if (tgt.length >= (1 << n) - 1) continue;
+      var res = minimize(n, tgt, []);
+      if (res.terms < 2 || res.terms > 3) continue;
+      var sol = res.sols[0];
+      if (sol.some(function (c) { return cubeLits(c) < 2; })) continue;
+      var terms = sol.map(function (c) { return cubeToAst(c, n, kind); });
+      var expr = kind === 'pos' ? AND(terms) : OR(terms);
+      var gate = kind === 'pos'
+        ? N(OR(terms.map(function (t) { return N(t); })))
+        : N(AND(terms.map(function (t) { return N(t); })));
+      var other = range(1 << n).filter(function (m) { return tgt.indexOf(m) < 0; });
+      return { n: n, vars: VARS.slice(0, n), kind: kind, terms: terms, expr: expr, gate: gate, count: terms.length + 1,
+        on: kind === 'pos' ? other : tgt };
+    }
+  }
+
+  /* ---------- 조합회로 (식으로 계산) ---------- */
+  var Circ = {
+    halfAdd: function (a, b) { return { S: a ^ b, C: a & b }; },
+    fullAdd: function (a, b, c) { var x = a ^ b; return { S: x ^ c, Cout: (a & b) | (c & x) }; },
+    halfSub: function (a, b) { return { D: a ^ b, Bo: (1 - a) & b }; },
+    fullSub: function (a, b, bi) { var x = a ^ b; return { D: x ^ bi, Bout: ((1 - a) & b) | (bi & (1 - x)) }; },
+    decode: function (bits) { // bits: [MSB..LSB] → 출력 배열(최소항 곱으로 계산)
+      var n = bits.length, out = [];
+      for (var i = 0; i < (1 << n); i++) {
+        var v = 1;
+        for (var j = 0; j < n; j++) { var want = (i >> (n - 1 - j)) & 1; v &= want ? bits[j] : 1 - bits[j]; }
+        out.push(v);
+      }
+      return out;
+    },
+    mux4: function (s1, s0, I) {
+      var n1 = 1 - s1, n0 = 1 - s0;
+      return (n1 & n0 & I[0]) | (n1 & s0 & I[1]) | (s1 & n0 & I[2]) | (s1 & s0 & I[3]);
+    },
+    demux4: function (d, s1, s0) { var n1 = 1 - s1, n0 = 1 - s0; return [n1 & n0 & d, n1 & s0 & d, s1 & n0 & d, s1 & s0 & d]; },
+    cmp2: function (a1, a0, b1, b0) {
+      var e1 = 1 - (a1 ^ b1), e0 = 1 - (a0 ^ b0);
+      return { GT: (a1 & (1 - b1)) | (e1 & a0 & (1 - b0)), EQ: e1 & e0, LT: ((1 - a1) & b1) | (e1 & (1 - a0) & b0) };
+    },
+    parity: function (bits, even) { var x = 0; bits.forEach(function (b) { x ^= b; }); return even ? x : 1 - x; }
+  };
+
+  /* ---------- 플립플롭 ---------- */
+  var FF = {
+    inputs: { SR: ['S', 'R'], D: ['D'], JK: ['J', 'K'], T: ['T'] },
+    next: function (type, q, i) {
+      switch (type) {
+        case 'D': return i.D;
+        case 'T': return i.T ? 1 - q : q;
+        case 'JK': if (!i.J && !i.K) return q; if (!i.J && i.K) return 0; if (i.J && !i.K) return 1; return 1 - q;
+        case 'SR': if (i.S && i.R) return 'X'; if (i.S) return 1; if (i.R) return 0; return q;
+      }
+    },
+    eq: function (type, q, i) { // 특성 방정식
+      switch (type) {
+        case 'D': return i.D;
+        case 'T': return i.T ^ q;
+        case 'JK': return (i.J & (1 - q)) | ((1 - i.K) & q);
+        case 'SR': return i.S | ((1 - i.R) & q);
+      }
+    },
+    excite: {
+      D: { '00': { D: 0 }, '01': { D: 1 }, '10': { D: 0 }, '11': { D: 1 } },
+      T: { '00': { T: 0 }, '01': { T: 1 }, '10': { T: 1 }, '11': { T: 0 } },
+      JK: { '00': { J: 0, K: 'X' }, '01': { J: 1, K: 'X' }, '10': { J: 'X', K: 1 }, '11': { J: 'X', K: 0 } },
+      SR: { '00': { S: 0, R: 'X' }, '01': { S: 1, R: 0 }, '10': { S: 0, R: 1 }, '11': { S: 'X', R: 0 } }
+    },
+    works: function (type, q, q1, inp) { var r = FF.next(type, q, inp); return r === q1; },
+    deriveExcite: function (type, q, q1) { // 특성표에서 거꾸로 구하기
+      var names = FF.inputs[type], ok = [];
+      for (var m = 0; m < (1 << names.length); m++) {
+        var inp = {}; names.forEach(function (nm, j) { inp[nm] = (m >> (names.length - 1 - j)) & 1; });
+        if (FF.next(type, q, inp) === q1) ok.push(inp);
+      }
+      var res = {};
+      names.forEach(function (nm) {
+        var vals = {}; ok.forEach(function (o) { vals[o[nm]] = 1; });
+        var ks = Object.keys(vals);
+        res[nm] = ks.length === 2 ? 'X' : +ks[0];
+      });
+      // X 조합이 실제로 모두 되는지 확인
+      var prod = 1; names.forEach(function (nm) { prod *= res[nm] === 'X' ? 2 : 1; });
+      if (prod !== ok.length) return null;
+      return res;
+    }
+  };
+
+  /* ---------- 불 대수 문제은행 ---------- */
+  var LAWS = ['흡수 법칙', '분배 법칙', '드모르간 정리', '보원 법칙', '합의 정리', '항등 법칙', '지배 법칙', '멱등 법칙', '이중 부정 법칙', '교환 법칙'];
+  var LAW_DESC = {
+    '흡수 법칙': "A + AB = A,  A(A + B) = A,  A + A'B = A + B",
+    '분배 법칙': 'A(B + C) = AB + AC,  A + BC = (A + B)(A + C)',
+    '드모르간 정리': "(A + B)' = A'B',  (AB)' = A' + B'",
+    '보원 법칙': "A + A' = 1,  AA' = 0",
+    '합의 정리': "AB + A'C + BC = AB + A'C",
+    '항등 법칙': 'A + 0 = A,  A·1 = A',
+    '지배 법칙': 'A + 1 = 1,  A·0 = 0',
+    '멱등 법칙': 'A + A = A,  AA = A',
+    '이중 부정 법칙': "A'' = A",
+    '교환 법칙': 'A + B = B + A,  AB = BA'
+  };
+  function S(e, laws, note) { return { e: e, laws: laws, note: note || '' }; }
+  var BANK = [
+    { q: 'A + AB', a: 'A', steps: [S('A(1 + B)', ['분배 법칙'], 'A를 밖으로 빼요'), S('A·1', ['지배 법칙'], '1 + B = 1'), S('A', ['항등 법칙'], 'A·1 = A')] },
+    { q: 'A(A + B)', a: 'A', steps: [S('AA + AB', ['분배 법칙']), S('A + AB', ['멱등 법칙'], 'AA = A'), S('A', ['흡수 법칙'], 'A + AB = A')] },
+    { q: "A + A'B", a: 'A + B', steps: [S("(A + A')(A + B)", ['분배 법칙'], 'X + YZ = (X + Y)(X + Z)'), S('1(A + B)', ['보원 법칙'], "A + A' = 1"), S('A + B', ['항등 법칙'])] },
+    { q: "AB + AB'", a: 'A', steps: [S("A(B + B')", ['분배 법칙']), S('A·1', ['보원 법칙']), S('A', ['항등 법칙'])] },
+    { q: '(A + B)(A + C)', a: 'A + BC', steps: [S('A + BC', ['분배 법칙'], 'X + YZ = (X + Y)(X + Z) 를 거꾸로')] },
+    { q: "AB + A'C + BC", a: "AB + A'C", steps: [S("AB + A'C", ['합의 정리'], 'A, A′ 짝의 나머지 B·C = BC 는 빼도 돼요')] },
+    { q: "(A + B)'", a: "A'B'", steps: [S("A'B'", ['드모르간 정리'], '+ 가 곱으로, 변수마다 바')] },
+    { q: "A'B'C + A'BC + AB'C", a: "A'C + B'C", steps: [S("A'C(B' + B) + AB'C", ['분배 법칙']), S("A'C·1 + AB'C", ['보원 법칙']), S("A'C + AB'C", ['항등 법칙']), S("C(A' + AB')", ['분배 법칙']), S("C(A' + B')", ['흡수 법칙'], "A' + AB' = A' + B'"), S("A'C + B'C", ['분배 법칙'])], note: "C(A' + B') 로 묶어 둬도 정답이에요" },
+    { q: "(AB)'", a: "A' + B'", steps: [S("A' + B'", ['드모르간 정리'])] },
+    { q: "(A'B)'", a: "A + B'", steps: [S("A'' + B'", ['드모르간 정리']), S("A + B'", ['이중 부정 법칙'])] },
+    { q: "(A + B'C)'", a: "A'(B + C')", steps: [S("A'(B'C)'", ['드모르간 정리']), S("A'(B'' + C')", ['드모르간 정리']), S("A'(B + C')", ['이중 부정 법칙'])] },
+    { q: "AB + AB' + A'B + A'B'", a: '1', steps: [S("A(B + B') + A'(B + B')", ['분배 법칙']), S("A·1 + A'·1", ['보원 법칙']), S("A + A'", ['항등 법칙']), S('1', ['보원 법칙'])] },
+    { q: "AB + AB' + A'B'", a: "A + B'", steps: [S("A(B + B') + A'B'", ['분배 법칙']), S("A·1 + A'B'", ['보원 법칙']), S("A + A'B'", ['항등 법칙']), S("A + B'", ['흡수 법칙'], "A + A'B' = A + B'")] },
+    { q: "A(A' + B)", a: 'AB', steps: [S("AA' + AB", ['분배 법칙']), S('0 + AB', ['보원 법칙']), S('AB', ['항등 법칙'])] },
+    { q: "(A + B)(A + B')", a: 'A', steps: [S("A + BB'", ['분배 법칙']), S('A + 0', ['보원 법칙']), S('A', ['항등 법칙'])] },
+    { q: 'AB + A(B + C) + B(B + C)', a: 'B + AC', steps: [S('AB + AB + AC + BB + BC', ['분배 법칙']), S('AB + AC + BB + BC', ['멱등 법칙'], 'AB + AB = AB'), S('AB + AC + B + BC', ['멱등 법칙'], 'BB = B'), S('AB + AC + B', ['흡수 법칙'], 'B + BC = B'), S('B + AC', ['흡수 법칙'], 'B + AB = B')] },
+    { q: "A'B'C' + A'BC'", a: "A'C'", steps: [S("A'C'(B' + B)", ['분배 법칙']), S("A'C'·1", ['보원 법칙']), S("A'C'", ['항등 법칙'])] },
+    { q: "ABC + ABC' + AB'C", a: 'AB + AC', steps: [S("AB(C + C') + AB'C", ['분배 법칙']), S("AB·1 + AB'C", ['보원 법칙']), S("AB + AB'C", ['항등 법칙']), S("A(B + B'C)", ['분배 법칙']), S('A(B + C)', ['흡수 법칙'], "B + B'C = B + C"), S('AB + AC', ['분배 법칙'])], note: 'A(B + C) 로 묶어 둬도 정답이에요' },
+    { q: "(A + B)(A' + C)(B + C)", a: "(A + B)(A' + C)", steps: [S("(A + B)(A' + C)", ['합의 정리'], '곱의 합 꼴 합의 정리를 거꾸로(쌍대) 쓴 것')], note: "AC + A'B 로 써도 같은 식이에요" },
+    { q: "A'BC + AC", a: 'AC + BC', steps: [S("C(A'B + A)", ['분배 법칙']), S('C(A + B)', ['흡수 법칙'], "A + A'B = A + B"), S('AC + BC', ['분배 법칙'])], note: 'C(A + B) 로 묶어 둬도 정답이에요' },
+    { q: "(A + B + C)'", a: "A'B'C'", steps: [S("A'B'C'", ['드모르간 정리'])] },
+    { q: "(ABC)'", a: "A' + B' + C'", steps: [S("A' + B' + C'", ['드모르간 정리'])] },
+    { q: "((A + B)C)'", a: "A'B' + C'", steps: [S("(A + B)' + C'", ['드모르간 정리']), S("A'B' + C'", ['드모르간 정리'])] },
+    { q: "(A' + B')'", a: 'AB', steps: [S("A''B''", ['드모르간 정리']), S('AB', ['이중 부정 법칙'])] },
+    { q: "AA' + B", a: 'B', steps: [S('0 + B', ['보원 법칙']), S('B', ['항등 법칙'])] },
+    { q: "(A + A'B)(A' + B)", a: 'B', steps: [S("(A + B)(A' + B)", ['흡수 법칙'], "A + A'B = A + B"), S("B + AA'", ['분배 법칙'], '(B + A)(B + A′) = B + AA′'), S('B + 0', ['보원 법칙']), S('B', ['항등 법칙'])] },
+    { q: "AB'C + AB'C' + ABC", a: "AB' + AC", steps: [S("AB'(C + C') + ABC", ['분배 법칙']), S("AB'·1 + ABC", ['보원 법칙']), S("AB' + ABC", ['항등 법칙']), S("A(B' + BC)", ['분배 법칙']), S("A(B' + C)", ['흡수 법칙'], "B' + BC = B' + C"), S("AB' + AC", ['분배 법칙'])], note: "A(B' + C) 로 묶어 둬도 정답이에요" },
+    { q: "ABCD + ABCD' + ABC'D + ABC'D'", a: 'AB', steps: [S("ABC(D + D') + ABC'(D + D')", ['분배 법칙']), S("ABC·1 + ABC'·1", ['보원 법칙']), S("ABC + ABC'", ['항등 법칙']), S("AB(C + C')", ['분배 법칙']), S('AB·1', ['보원 법칙']), S('AB', ['항등 법칙'])] },
+    { q: "AB + BC + B'C", a: 'AB + C', steps: [S("AB + C(B + B')", ['분배 법칙']), S('AB + C·1', ['보원 법칙']), S('AB + C', ['항등 법칙'])] },
+    { q: "(A + B')(A + C)", a: "A + B'C", steps: [S("A + B'C", ['분배 법칙'])] },
+    { q: "A'B + AB + A'B'", a: "A' + B", steps: [S("B(A' + A) + A'B'", ['분배 법칙']), S("B·1 + A'B'", ['보원 법칙']), S("B + A'B'", ['항등 법칙']), S("A' + B", ['흡수 법칙'], "B + B'A' = B + A'")] },
+    { q: "AA' + AC + A'B + BC", a: "AC + A'B", steps: [S("0 + AC + A'B + BC", ['보원 법칙']), S("AC + A'B + BC", ['항등 법칙']), S("AC + A'B", ['합의 정리'])] },
+    { q: "((AB)' + C)'", a: "ABC'", steps: [S("(AB)''C'", ['드모르간 정리']), S("ABC'", ['이중 부정 법칙'])] },
+    { q: "A + B + (A + B)'", a: '1', steps: [S('1', ['보원 법칙'], "X + X' = 1 (X = A + B)")] },
+    { q: "AB' + AB + A'B", a: 'A + B', steps: [S("AB' + AB + AB + A'B", ['멱등 법칙'], 'AB = AB + AB'), S("A(B' + B) + B(A + A')", ['분배 법칙']), S("A·1 + B·1", ['보원 법칙']), S('A + B', ['항등 법칙'])] },
+    { q: "A + A'B + AB'", a: 'A + B', steps: [S("A + AB' + A'B", ['교환 법칙']), S("A + A'B", ['흡수 법칙'], "A + AB' = A"), S('A + B', ['흡수 법칙'], "A + A'B = A + B")] },
+    { q: "(A' + B)(A + B)", a: 'B', steps: [S("B + A'A", ['분배 법칙']), S('B + 0', ['보원 법칙']), S('B', ['항등 법칙'])] },
+    { q: "A'BC + ABC + A'BC'", a: "A'B + BC", steps: [S("BC(A' + A) + A'BC'", ['분배 법칙']), S("BC·1 + A'BC'", ['보원 법칙']), S("BC + A'BC'", ['항등 법칙']), S("B(C + A'C')", ['분배 법칙']), S("B(C + A')", ['흡수 법칙'], "C + C'A' = C + A'"), S("A'B + BC", ['분배 법칙'])], note: "B(A' + C) 로 묶어 둬도 정답이에요" }
+  ];
+
+  return {
+    VARS: VARS, popc: popc, mkRng: mkRng, ri: ri, pick: pick, shuffle: shuffle, range: range,
+    V: V, K: K, N: N, AND: AND, OR: OR, XOR: XOR,
+    parse: parse, varsIn: varsIn, ev: ev, envOf: envOf, tt: tt, sameTT: sameTT, countLits: countLits, groupBars: groupBars, cost: cost, onlyVarBars: onlyVarBars,
+    toStr: toStr, toHTML: toHTML,
+    cubeHas: cubeHas, cubeCells: cubeCells, cubeLits: cubeLits, cubeKey: cubeKey, cubeIn: cubeIn, cubeToAst: cubeToAst, coverToAst: coverToAst, setToCube: setToCube,
+    primeImplicants: primeImplicants, minimize: minimize,
+    kmapLayout: kmapLayout, cellAt: cellAt, cellPos: cellPos, cubeRects: cubeRects, genKmap: genKmap,
+    isLit: isLit, isSOP: isSOP, isPOS: isPOS, termCubes: termCubes, gradeKmap: gradeKmap,
+    pushNot: pushNot, deMorganSteps: deMorganSteps, genDeMorgan: genDeMorgan,
+    isNandForm: isNandForm, isNorForm: isNorForm, genNand: genNand,
+    Circ: Circ, FF: FF, BANK: BANK, LAWS: LAWS, LAW_DESC: LAW_DESC
+  };
+})();
+if (typeof module !== 'undefined') module.exports = Core;
+</script>
+<script>
+(function () {
+  'use strict';
+  var C = Core, VARS = C.VARS;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function rnd() { return Math.random(); }
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function shuffle(a) { return C.shuffle(Math.random, a); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function X(ast) { return '<span class="expr">' + C.toHTML(ast) + '</span>'; }
+  function XS(src) { return X(C.parse(src)); }
+  function typed(a) { return '<span class="typed">' + esc(typeof a === 'string' ? a : C.toStr(a)) + '</span>'; }
+  function bin(v, k) { var s = v.toString(2); while (s.length < k) s = '0' + s; return s; }
+  function ov(s) { return '<span class="ov">' + s + '</span>'; }
+  function mlist(a) { return a.map(function (m) { return 'm' + m; }).join(', '); }
+  var GC = ['var(--g0)', 'var(--g1)', 'var(--g2)', 'var(--g3)', 'var(--g4)', 'var(--g5)'];
+
+  /* ---------- 저장 (localStorage 키 접두사 drill:logic:) ---------- */
+  var PFX = 'drill:logic:';
+  function lsGet(k, d) { try { var v = localStorage.getItem(PFX + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch (e) { } }
+  function dayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  var Stats = {
+    get: function () {
+      var s = lsGet('stats', null) || { day: dayKey(), n: 0, ok: 0, per: {} };
+      if (s.day !== dayKey()) { s.day = dayKey(); s.n = 0; s.ok = 0; }
+      return s;
+    },
+    rec: function (id, ok) {
+      var s = this.get(); s.n++; if (ok) s.ok++;
+      var p = s.per[id] || (s.per[id] = { n: 0, ok: 0 }); p.n++; if (ok) p.ok++;
+      lsSet('stats', s); renderStats();
+    },
+    reset: function () {
+      try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(PFX) === 0 && k !== PFX + 'theme') localStorage.removeItem(k); }); } catch (e) { }
+      renderStats();
+    }
+  };
+
+  /* ---------- 공통 그리기 ---------- */
+  function kmapHTML(n, o) {
+    o = o || {};
+    var L = C.kmapLayout(n), R = L.rows.length, CC = L.cols.length;
+    var s = '<div class="km' + (o.click ? ' click' : '') + '" style="grid-template-columns:auto repeat(' + CC + ',var(--kc));grid-template-rows:auto repeat(' + R + ',var(--kc))">';
+    s += '<div class="km-corner" style="grid-row:1;grid-column:1"><span class="cv">' + L.cv + '</span><span class="rv">' + L.rv + '</span></div>';
+    for (var c = 0; c < CC; c++) s += '<div class="km-h" style="grid-row:1;grid-column:' + (c + 2) + '">' + bin(L.cols[c], L.cbits) + '</div>';
+    for (var r = 0; r < R; r++) {
+      s += '<div class="km-h" style="grid-row:' + (r + 2) + ';grid-column:1">' + bin(L.rows[r], L.rbits) + '</div>';
+      for (c = 0; c < CC; c++) {
+        var m = C.cellAt(n, r, c), v = o.val ? o.val(m) : '';
+        var cls = v === '0' ? ' z' : v === 'X' ? ' x' : '';
+        if (o.cls) cls += o.cls(m);
+        s += '<div class="km-c' + cls + '" data-m="' + m + '" style="grid-row:' + (r + 2) + ';grid-column:' + (c + 2) + '">' + (o.nums !== false ? '<i>' + m + '</i>' : '') + v + '</div>';
+      }
+    }
+    (o.groups || []).forEach(function (g, k) {
+      var rr = C.cubeRects(g.cube, n), ins = 3 + (k % 4) * 4;
+      rr.rects.forEach(function (q) {
+        var st = 'grid-row:' + (q.r0 + 2) + ' / ' + (q.r1 + 3) + ';grid-column:' + (q.c0 + 2) + ' / ' + (q.c1 + 3) + ';border-color:' + g.color + ';margin:' + ins + 'px;';
+        if (q.openTop) st += 'border-top:0;border-top-left-radius:0;border-top-right-radius:0;margin-top:0;';
+        if (q.openBottom) st += 'border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0;';
+        if (q.openLeft) st += 'border-left:0;border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0;';
+        if (q.openRight) st += 'border-right:0;border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0;';
+        s += '<div class="km-g" style="' + st + '"></div>';
+      });
+    });
+    return s + '</div>';
+  }
+  function ttHTML(heads, rows, hlFn) { // rows: [[cells...]], heads: [html]
+    var s = '<div class="scroll"><table class="tt"><tr>' + heads.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr>';
+    rows.forEach(function (r, i) { s += '<tr' + (hlFn && hlFn(i) ? ' class="hl"' : '') + '>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; });
+    return s + '</table></div>';
+  }
+  function tgHTML(name, opts) { return '<button type="button" class="tg" data-name="' + esc(name) + '" data-opts="' + (opts || '01') + '" data-v="">?</button>'; }
+  function setTg(b, v) { b.setAttribute('data-v', v); b.textContent = v === '' ? '?' : v; b.className = 'tg' + (v === '1' ? ' v1' : v === 'X' ? ' vX' : ''); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.tg');
+    if (!b || b.disabled) return;
+    var opts = b.getAttribute('data-opts'), v = b.getAttribute('data-v');
+    var i = opts.indexOf(v); setTg(b, opts[(i + 1) % opts.length]);
+  });
+  function inputVal(el, sel) { var i = $(sel || '.in', el); return i ? i.value : ''; }
+  function counterEx(a, b, vars) { // 값이 다른 첫 입력
+    var x = C.tt(a, vars), y = C.tt(b, vars);
+    for (var m = 0; m < x.length; m++) if (x[m] !== y[m]) {
+      var env = C.envOf(vars, m);
+      return vars.map(function (v) { return v + '=' + env[v]; }).join(', ') + ' 일 때 정답은 ' + y[m] + '인데 입력한 식은 ' + x[m] + '이에요';
+    }
+    return '';
+  }
+
+  /* ---------- 문제 진행 틀 (채점·힌트·풀이·다음) ---------- */
+  function Runner(el, cfg) {
+    var me = this; this.el = el; this.cfg = cfg; this.num = 0;
+    el.innerHTML = '<div class="pcard"><div class="qnum"></div><div class="pbody"></div>' +
+      '<div class="btns"><button type="button" class="btn primary b-chk">채점</button><button type="button" class="btn b-hint">힌트</button>' +
+      '<button type="button" class="btn b-sol">풀이 보기</button><button type="button" class="btn b-next">다음 문제 →</button></div>' +
+      '<div class="fb" hidden></div><div class="hints"></div><div class="sol" hidden></div></div>';
+    this.body = $('.pbody', el); this.fb = $('.fb', el); this.hintsEl = $('.hints', el); this.solEl = $('.sol', el);
+    $('.b-chk', el).onclick = function () { me.check(); };
+    $('.b-hint', el).onclick = function () { me.hint(); };
+    $('.b-sol', el).onclick = function () { me.sol(); };
+    $('.b-next', el).onclick = function () { me.next(); };
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.classList.contains('in')) { e.preventDefault(); me.check(); } });
+  }
+  Runner.prototype.load = function () {
+    var p;
+    try { p = this.cfg.gen(); } catch (err) { console.error(err); p = null; }
+    if (!p) { this.body.innerHTML = '<p>문제를 만들지 못했어요. 다음 문제를 눌러 주세요.</p>'; return; }
+    this.p = p; this.num++; p.done = false; p.hi = 0;
+    $('.qnum', this.el).innerHTML = (this.cfg.label ? this.cfg.label(p, this.num) : '<span>문제 ' + this.num + '</span>') + (p.sub ? '<span class="ty">' + p.sub + '</span>' : '');
+    this.body.innerHTML = p.html;
+    this.fb.hidden = true; this.hintsEl.innerHTML = ''; this.solEl.hidden = true; this.solEl.innerHTML = '';
+    var hb = $('.b-hint', this.el); hb.disabled = !(p.hints && p.hints.length); hb.textContent = '힌트' + (p.hints && p.hints.length ? ' (0/' + p.hints.length + ')' : '');
+    $('.b-chk', this.el).hidden = !!p.noCheckBtn;
+    if (p.bind) p.bind(this.body, this);
+    var inp = $('.in', this.body);
+    if (inp && window.innerWidth > 700 && this.cfg.autofocus !== false) try { inp.focus({ preventScroll: true }); } catch (e) { }
+  };
+  Runner.prototype.show = function (cls, html) { this.fb.className = 'fb ' + cls; this.fb.innerHTML = html; this.fb.hidden = false; };
+  Runner.prototype.check = function () {
+    var p = this.p; if (!p) return;
+    var r;
+    try { r = p.check(this.body); } catch (err) { r = { invalid: true, msg: err.userMsg ? err.message : '입력을 읽지 못했어요: ' + err.message }; }
+    if (r.invalid) { this.show('info', esc(r.msg)); return; }
+    this.show(r.ok ? 'ok' : 'no', '<span class="h">' + (r.ok ? '정답!' : '아쉬워요') + '</span>' + r.msg + (r.ok ? '' : '<div class="muted" style="margin-top:4px">다시 고쳐서 채점해도 되고, 힌트나 풀이를 봐도 돼요.</div>'));
+    if (!p.done) { p.done = true; p.first = r.ok; this.cfg.onResult(p, r.ok); }
+  };
+  Runner.prototype.hint = function () {
+    var p = this.p; if (!p || !p.hints || p.hi >= p.hints.length) return;
+    this.hintsEl.insertAdjacentHTML('beforeend', '<div class="hint"><b>힌트 ' + (p.hi + 1) + '</b> · ' + p.hints[p.hi] + '</div>');
+    p.hi++;
+    var hb = $('.b-hint', this.el); hb.textContent = '힌트 (' + p.hi + '/' + p.hints.length + ')'; hb.disabled = p.hi >= p.hints.length;
+  };
+  Runner.prototype.sol = function () {
+    var p = this.p; if (!p) return;
+    this.solEl.innerHTML = '<b>풀이</b>' + p.solution(); this.solEl.hidden = false;
+    if (!p.done) { p.done = true; p.first = false; this.cfg.onResult(p, false); this.show('info', '풀이를 먼저 봤으니 이번 문제는 틀린 걸로 셀게요. 풀이를 읽고 <b>다음 문제</b>로 바로 다시 연습해요.'); }
+  };
+  Runner.prototype.next = function () { if (this.cfg.onNext && this.cfg.onNext(this.p) === false) return; this.load(); };
+
+  /* =========================================================
+     A. 카르노 맵 읽기 기초
+     ========================================================= */
+  var WHY_GRAY = '<div class="exam"><b class="tag">시험</b>머리 칸이 00 01 <span class="mk">11</span> 10 순서인 이유: <span class="mk">옆 칸끼리 딱 한 비트만 다르게</span> 하려고예요(그레이 코드). 01 다음에 10을 두면 두 비트가 한꺼번에 바뀌어서, 이웃한 칸을 묶어 변수 하나를 지울 수가 없어요. 그래서 셋째 칸이 11, 넷째 칸이 10이에요. 같은 이유로 맨 왼쪽 칸과 맨 오른쪽 칸(00과 10)도 한 비트만 달라서 서로 붙어 있는 이웃이에요.</div>';
+  var DA = {
+    id: 'A', title: '카르노 맵 읽기 기초', short: '맵 읽기', chap: '6장',
+    levels: ['3변수', '섞기', '4변수'], modes: [['mix', '섞기'], ['a', '칸 → 번호'], ['b', '번호 → 칸']],
+    tips: '<ol><li>머리 칸의 숫자는 <span class="mk">변수 값</span>이에요. 3변수는 왼쪽이 A, 위가 BC. 4변수는 왼쪽이 AB, 위가 CD.</li>' +
+      '<li>칸 하나를 고르면 <b>왼쪽 값 + 위쪽 값</b>을 이어 붙여요. 예: A=1, BC=01 → 101.</li>' +
+      '<li>그 2진수를 10진수로 바꾸면 칸 번호(최소항 번호)예요. 101 → 5 → m5.</li>' +
+      '<li>머리 순서는 0, 1, 2, 3이 아니라 <span class="mk">00 01 11 10</span>이에요. 그래서 셋째 칸과 넷째 칸 번호가 뒤바뀌어 보여요.</li></ol>' +
+      '<div class="ex">외워 두면 빠른 4변수 번호 배치: 1행 <b>0 1 3 2</b> · 2행 <b>4 5 7 6</b> · 3행(AB=11) <b>12 13 15 14</b> · 4행(AB=10) <b>8 9 11 10</b></div>',
+    gen: function (lv, mode) {
+      var n = lv === 0 ? 3 : lv === 2 ? 4 : pick([3, 4]), m = ri(0, (1 << n) - 1), sub = mode === 'mix' ? pick(['a', 'b']) : mode;
+      var L = C.kmapLayout(n), pos = C.cellPos(n, m), rb = bin(L.rows[pos.r], L.rbits), cb = bin(L.cols[pos.c], L.cbits), mb = bin(m, n);
+      var vn = VARS.slice(0, n).join('');
+      var explain = '왼쪽 ' + L.rv + ' = ' + rb + ', 위 ' + L.cv + ' = ' + cb + ' → 이어 붙이면 ' + vn + ' = ' + mb + ' → 10진수 <b>' + m + '</b> → m' + m;
+      var solMap = kmapHTML(n, { cls: function (x) { return x === m ? ' hl' : ''; } });
+      var sol = function () { return '<p>' + explain + '</p>' + solMap + '<p class="muted">칸 왼쪽 위의 작은 숫자가 칸 번호예요.</p>' + WHY_GRAY; };
+      if (sub === 'a') return {
+        sub: '칸 → 번호',
+        html: '<p class="qt">노란 칸은 몇 번 최소항일까요? <b>m</b> 뒤의 숫자만 넣으세요.</p>' + kmapHTML(n, { nums: false, cls: function (x) { return x === m ? ' hl' : ''; } }) +
+          '<div class="ansrow"><label>m <input class="in num" inputmode="numeric" autocomplete="off" aria-label="최소항 번호"></label></div>',
+        check: function (el) {
+          var v = inputVal(el).trim().replace(/^m/i, '');
+          if (!/^\d+$/.test(v)) return { invalid: true, msg: '숫자를 넣어 주세요 (예: 5)' };
+          return { ok: +v === m, msg: (+v === m ? '' : '정답은 m' + m + '이에요. ') + explain };
+        },
+        hints: ['왼쪽 머리(' + L.rv + ')와 위 머리(' + L.cv + ')에서 이 칸의 값을 읽어요.', '이 칸은 ' + L.rv + ' = ' + rb + ', ' + L.cv + ' = ' + cb + '이에요.', '이어 붙이면 ' + mb + ' (2진수). 10진수로 바꿔요.'],
+        solution: sol
+      };
+      return {
+        sub: '번호 → 칸', noCheckBtn: false,
+        html: '<p class="qt"><b>m' + m + '</b> 칸을 눌러 보세요.</p>' + kmapHTML(n, { nums: false, click: true }),
+        bind: function (el, R) {
+          $$('.km-c', el).forEach(function (c) { c.onclick = function () { $$('.km-c', el).forEach(function (x) { x.classList.remove('pick', 'good', 'bad'); }); c.classList.add('pick'); R.check(); }; });
+        },
+        check: function (el) {
+          var c = $('.km-c.pick', el);
+          if (!c) return { invalid: true, msg: '맵에서 칸을 하나 눌러 주세요' };
+          var x = +c.getAttribute('data-m'); c.classList.add(x === m ? 'good' : 'bad');
+          var p2 = C.cellPos(n, x);
+          return { ok: x === m, msg: (x === m ? '' : '누른 칸은 m' + x + '(' + L.rv + '=' + bin(L.rows[p2.r], L.rbits) + ', ' + L.cv + '=' + bin(L.cols[p2.c], L.cbits) + ')이에요. ') + 'm' + m + ' = ' + mb + ' → ' + L.rv + ' = ' + rb + ' 인 줄, ' + L.cv + ' = ' + cb + ' 인 칸이에요.' };
+        },
+        hints: ['m' + m + '을 ' + n + '자리 2진수로 바꿔요: ' + mb + '.', '앞 ' + L.rbits + '자리(' + rb + ')는 왼쪽 ' + L.rv + ' 줄, 뒤 ' + L.cbits + '자리(' + cb + ')는 위 ' + L.cv + ' 칸이에요.', '위 머리 순서가 00 01 11 10이라는 걸 잊지 마세요.'],
+        solution: sol
+      };
+    }
+  };
+
+  /* =========================================================
+     B·C. 카르노 맵 SOP / POS
+     ========================================================= */
+  function wrapNote(c, n) {
+    var r = C.cubeRects(c, n);
+    if (r.wrapR && r.wrapC) return ' · <span class="mk">네 모서리</span>가 서로 붙어 있어서 한 묶음';
+    if (r.wrapR || r.wrapC) return ' · 맵 <span class="mk">끝과 끝이 붙어</span> 있어서 한 묶음';
+    return '';
+  }
+  function groupLine(c, n, kind, color) {
+    var cells = C.cubeCells(c, n), parts = [];
+    for (var j = 0; j < n; j++) {
+      var b = 1 << (n - 1 - j), nm = VARS[j];
+      if (c.mask & b) {
+        var one = (c.val & b) ? 1 : 0, neg = kind === 'pos' ? one : !one;
+        parts.push('<span style="white-space:nowrap">' + nm + ' = ' + one + ' 그대로 → <b>' + (neg ? ov(nm) : nm) + '</b></span>');
+      } else parts.push('<span class="muted" style="white-space:nowrap">' + nm + ' 0·1 섞임 → 지움</span>');
+    }
+    return '<div class="grp-line"><span class="sw" style="border-color:' + color + '"></span><div>칸 ' + mlist(cells) + ' (' + cells.length + '칸)' + wrapNote(c, n) +
+      '<br>' + parts.join(' · ') + ' ⇒ ' + X(C.cubeToAst(c, n, kind)) + '</div></div>';
+  }
+  function kmapDrill(kind) {
+    var sop = kind === 'sop';
+    return function (lv) {
+      var P = C.genKmap(lv, kind); if (!P) return null;
+      var n = P.n, vars = VARS.slice(0, n), res = P.res, tgt = sop ? P.on : P.zeros;
+      var val = function (m) { return P.dc.indexOf(m) >= 0 ? 'X' : P.on.indexOf(m) >= 0 ? '1' : '0'; };
+      var fn = 'F(' + vars.join(', ') + ')';
+      var formula = (sop ? fn + ' = Σm(' + P.on.join(', ') + ')' : fn + ' = ΠM(' + P.zeros.join(', ') + ')') + (P.dc.length ? ' + d(' + P.dc.join(', ') + ')' : '');
+      var ph = sop ? "예: AB' + C" : "예: (A + B')(C + D)";
+      var html = '<p class="qt">' + (sop ? '맵의 <b>1</b>을 묶어서 <span class="mk">최소 SOP</span>(곱의 합)를 쓰세요.' : '맵의 <b>0</b>을 묶어서 <span class="mk">최소 POS</span>(합의 곱)를 쓰세요.') + '</p>' +
+        '<div class="muted">' + formula + (P.dc.length ? ' · X = 상관없음(don\'t care): 묶음을 키울 때만 써요' : '') + '</div>' +
+        '<div>' + kmapHTML(n, { val: val, click: true }) + '</div>' +
+        '<div class="km-lbl">칸을 눌러 묶음을 연습해 볼 수 있어요 (채점과는 상관없어요)</div><div class="selbox">아직 고른 칸이 없어요.</div>' +
+        '<div class="ansrow"><label style="flex:1">F = <input class="in wide" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + ph + '"></label></div>';
+      function bind(el) {
+        var box = $('.selbox', el);
+        function upd() {
+          var cells = $$('.km-c.sel', el).map(function (c) { return +c.getAttribute('data-m'); });
+          if (!cells.length) { box.innerHTML = '아직 고른 칸이 없어요.'; return; }
+          var cube = C.setToCube(n, cells), s = '고른 칸: ' + mlist(cells.sort(function (a, b) { return a - b; })) + ' → ';
+          if (!cube) s += '<b>묶음이 안 돼요.</b> 묶음은 1·2·4·8칸 직사각형이고, 옆 칸끼리 이어져야 해요(끝과 끝은 붙어 있음).';
+          else {
+            var badCell = cells.filter(function (m) { return val(m) === (sop ? '0' : '1'); });
+            if (badCell.length) s += '모양은 묶음이지만 ' + mlist(badCell) + ' 칸이 ' + (sop ? '0' : '1') + '이라 묶을 수 없어요.';
+            else {
+              var term = C.cubeToAst(cube, n, kind);
+              var bigger = res.primes.some(function (p) { return C.cubeIn(cube, p) && C.cubeKey(p) !== C.cubeKey(cube); });
+              s += '올바른 묶음 → 항 ' + X(term) + (bigger ? ' <span class="muted">(더 크게 묶을 수 있어요)</span>' : '') +
+                ' <button type="button" class="btn small b-add">식에 넣기</button>';
+            }
+          }
+          s += ' <button type="button" class="btn small b-clr">지우기</button>';
+          box.innerHTML = s;
+          var add = $('.b-add', box);
+          if (add) add.onclick = function () {
+            var inp = $('.in', el), t = C.toStr(C.cubeToAst(cube, n, kind));
+            if (!sop) t = '(' + t + ')';
+            inp.value = inp.value.trim() ? inp.value.trim() + (sop ? ' + ' : '') + t : t;
+            $$('.km-c.sel', el).forEach(function (c) { c.classList.remove('sel'); }); upd();
+          };
+          $('.b-clr', box).onclick = function () { $$('.km-c.sel', el).forEach(function (c) { c.classList.remove('sel'); }); upd(); };
+        }
+        $$('.km-c', el).forEach(function (c) { c.onclick = function () { c.classList.toggle('sel'); upd(); }; });
+      }
+      function check(el) {
+        $$('.km-c', el).forEach(function (c) { c.classList.remove('bad'); });
+        var g = C.gradeKmap(P, inputVal(el));
+        if (g.status === 'invalid') return { invalid: true, msg: g.msg };
+        if (g.status === 'wrong') {
+          g.wrong.forEach(function (w) { var c = $('.km-c[data-m="' + w.m + '"]', el); if (c) c.classList.add('bad'); });
+          return { ok: false, msg: '식이 맵과 달라요. 빨간 칸을 보세요.<ul>' + g.wrong.slice(0, 4).map(function (w) { return '<li>m' + w.m + ' 칸: 맵은 ' + w.want + '인데 입력한 식은 ' + w.got + '</li>'; }).join('') + '</ul>' +
+            (sop ? '' : '<div class="muted">POS는 0 묶음에서 0인 변수는 그대로, 1인 변수에 \' 를 붙여요.</div>') };
+        }
+        if (g.status === 'form') return { ok: false, msg: '값은 맞는데 ' + (sop ? 'SOP(곱의 합, AB + C 꼴)' : 'POS(합의 곱, (A + B)(C + D) 꼴)') + ' 모양이 아니에요. 괄호를 풀어서 그 모양으로 써 주세요.' };
+        if (g.status === 'long') {
+          var tips = [];
+          g.tips.forEach(function (t) {
+            if (t.type === 'grow') tips.push(X(C.cubeToAst(t.from, n, kind)) + ' 묶음(' + mlist(C.cubeCells(t.from, n)) + ')은 더 크게 ' + X(C.cubeToAst(t.to, n, kind)) + ' (' + mlist(C.cubeCells(t.to, n)) + ')로 묶을 수 있어요' + wrapNote(t.to, n));
+            else if (t.type === 'redundant') tips.push(X(C.cubeToAst(t.c, n, kind)) + ' 묶음은 다른 묶음들이 이미 다 덮어서 빼도 돼요');
+            else if (t.type === 'nullterm') tips.push('같은 변수가 한 항 안에 그대로·반대로 같이 있으면 그 항은 ' + (sop ? '항상 0' : '항상 1') + '이라 빼요');
+          });
+          if (!tips.length) tips.push('묶음 고르는 조합을 바꾸면 항이 줄어요. 다른 방법이 없는 칸(필수 묶음)부터 고르세요.');
+          return { ok: false, msg: '<b>식은 맞는데 더 줄일 수 있어요.</b> 지금 항 ' + g.t + '개 · 리터럴 ' + g.l + '개, 최소는 항 ' + res.terms + '개 · 리터럴 ' + res.lits + '개예요.<ul>' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' };
+        }
+        var other = res.sols.length > 1 ? '<div class="muted" style="margin-top:4px">이 문제는 최소해가 ' + res.sols.length + '개예요: ' + res.sols.map(function (s) { return X(C.coverToAst(s, n, kind)); }).join(' · ') + '</div>' : '';
+        return { ok: true, msg: '최소 ' + (sop ? 'SOP' : 'POS') + '예요 (항 ' + g.t + '개 · 리터럴 ' + g.l + '개).' + other };
+      }
+      var ess = res.essential, s0 = res.sols[0];
+      var hints = [
+        (sop ? '1' : '0') + '인 칸은 ' + tgt.length + '개: ' + mlist(tgt) + '.' + (P.dc.length ? ' X 칸(' + mlist(P.dc) + ')은 묶음이 커질 때만 끼워 넣어요.' : ''),
+        '최소 식은 묶음(항) <b>' + res.terms + '개</b>, 리터럴(변수 글자) <b>' + res.lits + '개</b>예요. 가장 큰 묶음(8칸 → 4칸 → 2칸 순)부터 찾아요.'
+      ];
+      if (ess.length) hints.push('다른 방법 없이 묶이는 필수 묶음: ' + mlist(C.cubeCells(ess[0], n)) + ' 칸 → ' + X(C.cubeToAst(ess[0], n, kind)) + wrapNote(ess[0], n));
+      hints.push('묶음 하나 정답 공개: ' + mlist(C.cubeCells(s0[s0.length - 1], n)) + ' → ' + X(C.cubeToAst(s0[s0.length - 1], n, kind)));
+      function solution() {
+        var sols = res.sols.slice(0, 4), h = '';
+        h += '<ol><li>' + (sop ? '1' : '0') + '인 칸을 확인해요: ' + mlist(tgt) + (P.dc.length ? ' (X: ' + mlist(P.dc) + ')' : '') + '</li>' +
+          '<li>가능한 한 <span class="mk">크게</span>, 개수는 <span class="mk">적게</span> 묶어요. 다른 방법이 없는 칸부터.</li>' +
+          '<li>묶음마다 0·1이 섞인 변수는 지우고, 그대로인 변수만 남겨요 (' + (sop ? '1 → A, 0 → ' + ov('A') : '0 → A, 1 → ' + ov('A') + ' — SOP와 반대') + ').</li>' +
+          '<li>' + (sop ? '항들을 + 로 이어요.' : '항마다 괄호 ( + ) 를 만들고 괄호끼리 곱해요.') + '</li></ol>';
+        if (res.sols.length > 1) h += '<div class="exam"><b class="tag">참고</b>답이 두 개 이상일 수 있어요. 아래 ' + res.sols.length + '가지 모두 정답이에요' + (res.sols.length > 4 ? ' (4가지만 보여요)' : '') + '.</div>';
+        sols.forEach(function (sol, k) {
+          var ast = C.coverToAst(sol, n, kind);
+          h += (sols.length > 1 ? '<h4>답 ' + (k + 1) + '</h4>' : '') + '<div class="kmwrap"><div>' + kmapHTML(n, { val: val, groups: sol.map(function (c, i) { return { cube: c, color: GC[i % 6] }; }) }) + '</div>' +
+            '<div style="flex:1;min-width:240px">' + sol.map(function (c, i) { return groupLine(c, n, kind, GC[i % 6]); }).join('') +
+            '<p>F = ' + X(ast) + '</p><p class="muted">입력하면: ' + typed(sop ? ast : C.toStr(ast).replace(/^([^()]*)$/, '($1)')) + '</p></div></div>';
+        });
+        return h;
+      }
+      return { sub: n + '변수' + (P.dc.length ? ' · don\'t care' : ''), html: html, bind: bind, check: check, hints: hints, solution: solution };
+    };
+  }
+  var DB = {
+    id: 'B', title: '카르노 맵 SOP 간소화', short: 'SOP', chap: '6장', levels: ['쉬움', '보통', '어려움'],
+    tips: '<ol><li>맵에서 <b>1</b>인 칸을 봐요. <b>X</b>는 상관없음(don\'t care) 칸: 0이어도 1이어도 되니 <span class="mk">묶음을 키울 때만</span> 1처럼 써요.</li>' +
+      '<li>1을 묶어요. 묶음은 <span class="mk">1·2·4·8칸 직사각형</span>만 돼요(3칸, 6칸, ㄱ자 모양 안 됨).</li>' +
+      '<li>맵의 <span class="mk">끝과 끝은 붙어 있어요</span>: 왼쪽 끝 ↔ 오른쪽 끝, 위 ↔ 아래, 네 모서리도 한 묶음이 돼요.</li>' +
+      '<li>묶음은 <b>최대한 크게</b>, 개수는 <b>최대한 적게</b>. 다른 방법 없이 한 가지로만 묶이는 1부터 먼저 묶어요.</li>' +
+      '<li>묶음마다 <b>0·1이 섞인 변수는 지우고</b>, 그대로인 변수만 남겨요: 1이면 A, 0이면 ' + ov('A') + '(입력은 A\').</li>' +
+      '<li>항들을 + 로 이어요.</li></ol>' +
+      '<div class="ex">예) 3변수 m1, m3, m5, m7 → 네 칸 모두 C = 1, A·B는 섞임 → F = C. 입력은 <span class="kbd">AB\' + C</span>처럼: \' = 바(NOT), 곱은 붙여 쓰기, 합은 +</div>',
+    gen: kmapDrill('sop')
+  };
+  var DC = {
+    id: 'C', title: '카르노 맵 POS (0을 묶기)', short: 'POS', chap: '6장', levels: ['쉬움', '보통', '어려움'],
+    tips: '<ol><li>이번엔 <b>0</b>을 묶어요. 묶는 방법(크기·모양·끝끼리 붙음·X 활용)은 1 묶기와 완전히 같아요.</li>' +
+      '<li>묶음마다 0·1이 섞인 변수는 지워요.</li>' +
+      '<li>그대로인 변수는 <span class="mk">SOP와 거꾸로</span> 써요: 값이 <b>0이면 A</b>, <b>1이면 ' + ov('A') + '</b>.</li>' +
+      '<li>한 묶음의 변수들은 + 로 이어서 괄호 하나: (A + ' + ov('B') + ').</li>' +
+      '<li>괄호들을 나란히 붙여 곱해요: F = (A + ' + ov('B') + ')(C + D).</li></ol>' +
+      '<div class="ex">예) 3변수 0이 m0, m1 → A = 0, B = 0 그대로, C 섞임 → (A + B). 입력은 <span class="kbd">(A + B\')(C + D)</span></div>',
+    gen: kmapDrill('pos')
+  };
+
+  /* =========================================================
+     D. 최소항 · 최대항
+     ========================================================= */
+  function parseNums(s, n) {
+    var parts = String(s).split(/[^0-9]+/).filter(function (x) { return x !== ''; }).map(Number);
+    var bad = parts.filter(function (x) { return x >= (1 << n); });
+    if (bad.length) { var e = new Error(bad[0] + '번 줄은 없어요 (0 ~ ' + ((1 << n) - 1) + ')'); e.userMsg = true; throw e; }
+    var u = {}; parts.forEach(function (x) { u[x] = 1; });
+    return Object.keys(u).map(Number).sort(function (a, b) { return a - b; });
+  }
+  function minStr(m, n, isMax) { // 최소항/최대항을 변수로
+    var vars = VARS.slice(0, n), lits = vars.map(function (v, j) { var b = (m >> (n - 1 - j)) & 1; var neg = isMax ? b : !b; return neg ? C.N(C.V(v)) : C.V(v); });
+    return isMax ? C.OR(lits) : C.AND(lits);
+  }
+  var DD = {
+    id: 'D', title: '최소항 · 최대항 표현', short: 'Σm·ΠM', chap: '5장', levels: ['쉬움', '보통', '어려움'],
+    modes: [['mix', '섞기'], ['a', '표 → Σm·ΠM'], ['b', '식 → 표 채우기'], ['c', '항 → 변수']],
+    tips: '<ol><li>진리표 줄 번호 = 입력을 2진수로 읽은 값이에요 (ABC = 101 → 5번 줄).</li>' +
+      '<li><b>최소항 Σm</b>: F가 <span class="mk">1</span>인 줄 번호들. <b>최대항 ΠM</b>: F가 <span class="mk">0</span>인 줄 번호들. 둘을 합치면 전체 번호예요.</li>' +
+      '<li>최소항을 변수로: 1이면 그대로, 0이면 바, 곱(AND)으로. m3 = 011 → ' + ov('A') + 'BC.</li>' +
+      '<li>최대항은 반대: 0이면 그대로, 1이면 바, 합(OR)으로. M3 = 011 → A + ' + ov('B') + ' + ' + ov('C') + '.</li></ol>' +
+      '<div class="ex">예) F가 1인 줄이 1, 3, 5 (3변수) → F = Σm(1, 3, 5) = ΠM(0, 2, 4, 6, 7). 숫자는 쉼표나 띄어쓰기로 넣어요.</div>',
+    gen: function (lv, mode) {
+      var sub = mode === 'mix' ? pick(['a', 'b', 'c']) : mode;
+      var n = lv === 0 ? pick([2, 3, 3]) : lv === 1 ? 3 : pick([3, 4]);
+      var vars = VARS.slice(0, n), total = 1 << n;
+      if (sub === 'c') {
+        var m = ri(0, total - 1), isMax = rnd() < 0.4, ans = minStr(m, n, isMax), mb = bin(m, n);
+        var line = vars.map(function (v, j) { var b = mb[j]; return v + ' = ' + b + ' → ' + ((isMax ? b === '1' : b === '0') ? ov(v) : v); }).join(', ');
+        return {
+          sub: isMax ? '최대항 → 변수' : '최소항 → 변수',
+          html: '<p class="qt">' + n + '변수(' + vars.join(', ') + ')에서 ' + (isMax ? '최대항 <b>M' + m + '</b>' : '최소항 <b>m' + m + '</b>') + '을 변수로 쓰면?</p>' +
+            '<div class="ansrow"><label style="flex:1">' + (isMax ? 'M' : 'm') + m + ' = <input class="in wide" autocomplete="off" spellcheck="false" placeholder="' + (isMax ? "예: A + B' + C" : "예: A'BC") + '"></label></div>',
+          check: function (el) {
+            var e = C.parse(inputVal(el), vars);
+            var ok = C.sameTT(e, ans, vars);
+            return { ok: ok, msg: (ok ? '' : '정답은 ' + X(ans) + ' 이에요. ') + (isMax ? 'M' : 'm') + m + ' = ' + mb + ' → ' + line };
+          },
+          hints: [m + '을 ' + n + '자리 2진수로: ' + mb + '.', isMax ? '최대항은 0이면 그대로, 1이면 바. 그리고 + 로 이어요.' : '최소항은 1이면 그대로, 0이면 바. 그리고 곱(붙여 쓰기)으로 이어요.'],
+          solution: function () { return '<p>' + (isMax ? 'M' : 'm') + m + ' = ' + mb + '</p><p>' + line + '</p><p>' + (isMax ? 'M' : 'm') + m + ' = ' + X(ans) + ' <span class="muted">입력하면 ' + typed(ans) + '</span></p>' +
+            '<div class="exam"><b class="tag">시험</b>최소항은 그 줄에서만 <b>1</b>, 최대항은 그 줄에서만 <b>0</b>이 되는 식이에요. 그래서 바를 붙이는 규칙이 서로 반대예요.</div>'; }
+        };
+      }
+      var ones;
+      do { ones = C.range(total).filter(function () { return rnd() < 0.5; }); } while (ones.length < 2 || ones.length > total - 2);
+      var zeros = C.range(total).filter(function (m) { return ones.indexOf(m) < 0; });
+      var heads = ['번호'].concat(vars);
+      function rowsWith(fcol) { return C.range(total).map(function (m) { return ['<span class="muted">' + m + '</span>'].concat(bin(m, n).split('')).concat([fcol(m)]); }); }
+      var solTable = ttHTML(heads.concat(['F']), rowsWith(function (m) { return '<b>' + (ones.indexOf(m) >= 0 ? 1 : 0) + '</b>'; }), function (i) { return ones.indexOf(i) >= 0; });
+      var solText = '<p>F = 1 인 줄(노란 줄): ' + ones.join(', ') + ' → <b>F = Σm(' + ones.join(', ') + ')</b></p><p>F = 0 인 줄: ' + zeros.join(', ') + ' → <b>F = ΠM(' + zeros.join(', ') + ')</b></p>' +
+        '<div class="exam"><b class="tag">시험</b>Σm 번호와 ΠM 번호는 겹치지 않고, 합치면 0 ~ ' + (total - 1) + ' 전부예요. 하나를 구하면 나머지가 다른 쪽이에요.</div>';
+      if (sub === 'a') return {
+        sub: '진리표 → Σm · ΠM',
+        html: '<p class="qt">진리표를 보고 최소항 합(Σm)과 최대항 곱(ΠM)을 쓰세요.</p>' + ttHTML(heads.concat(['F']), rowsWith(function (m) { return '<b>' + (ones.indexOf(m) >= 0 ? 1 : 0) + '</b>'; })) +
+          '<div class="ansrow"><label>F = Σm( <input class="in s-in" style="max-width:220px" inputmode="numeric" autocomplete="off" placeholder="예: 1, 3, 5"> )</label></div>' +
+          '<div class="ansrow"><label>F = ΠM( <input class="in p-in" style="max-width:220px" inputmode="numeric" autocomplete="off" placeholder="예: 0, 2, 4"> )</label></div>',
+        check: function (el) {
+          var s = parseNums($('.s-in', el).value, n), p = parseNums($('.p-in', el).value, n);
+          if (!s.length || !p.length) return { invalid: true, msg: 'Σm 과 ΠM 칸을 모두 채워 주세요' };
+          var okS = s.join() === ones.join(), okP = p.join() === zeros.join(), msg = [];
+          msg.push('Σm: ' + (okS ? '맞아요' : '<b>틀려요</b> → F = 1 인 줄은 ' + ones.join(', ')));
+          msg.push('ΠM: ' + (okP ? '맞아요' : '<b>틀려요</b> → F = 0 인 줄은 ' + zeros.join(', ')));
+          if (!okS && s.join() === zeros.join()) msg.push('Σm 과 ΠM 을 바꿔 쓴 것 같아요. Σm 은 1인 줄이에요.');
+          return { ok: okS && okP, msg: '<ul><li>' + msg.join('</li><li>') + '</li></ul>' };
+        },
+        hints: ['F 칸에서 1인 줄의 번호만 모으면 Σm 이에요.', '나머지(F = 0인 줄) 번호가 ΠM 이에요.'],
+        solution: function () { return solTable + solText; }
+      };
+      var givenMax = rnd() < 0.4;
+      return {
+        sub: '식 → 진리표',
+        html: '<p class="qt">F = ' + (givenMax ? 'ΠM(' + zeros.join(', ') + ')' : 'Σm(' + ones.join(', ') + ')') + ' 일 때, 진리표의 F 칸을 눌러 0/1을 채우세요.</p>' +
+          ttHTML(heads.concat(['F']), rowsWith(function (m) { return tgHTML('f' + m); })),
+        check: function (el) {
+          var tg = $$('.tg', el), vals = tg.map(function (b) { return b.getAttribute('data-v'); });
+          if (vals.some(function (v) { return v === ''; })) return { invalid: true, msg: '아직 ? 인 칸이 있어요. F 칸을 모두 눌러 채워 주세요' };
+          var wrong = [];
+          tg.forEach(function (b, m) { var want = ones.indexOf(m) >= 0 ? '1' : '0'; b.classList.remove('good', 'bad'); b.classList.add(vals[m] === want ? 'good' : 'bad'); if (vals[m] !== want) wrong.push(m); });
+          return { ok: !wrong.length, msg: wrong.length ? wrong.length + '칸이 틀렸어요 (줄 ' + wrong.join(', ') + '). ' + (givenMax ? 'ΠM 에 적힌 번호는 F = <b>0</b>인 줄이에요.' : 'Σm 에 적힌 번호는 F = <b>1</b>인 줄이에요.') : '전부 맞아요.' };
+        },
+        hints: [givenMax ? 'ΠM 의 번호는 F가 0인 줄이에요. 나머지는 1.' : 'Σm 의 번호는 F가 1인 줄이에요. 나머지는 0.'],
+        solution: function () { return solTable + solText; }
+      };
+    }
+  };
+
+  /* =========================================================
+     E. 불 대수 간소화 (문제은행)
+     ========================================================= */
+  var lastBank = -1;
+  var DE = {
+    id: 'E', title: '불 대수 간소화', short: '불 대수', chap: '5장',
+    modes: [['mix', '섞기'], ['s', '간단히 하기'], ['l', '법칙 고르기']],
+    tips: '<ol><li><b>공통인 것을 밖으로</b> 빼요 (분배 법칙): AB + A' + ov('B') + ' = A(B + ' + ov('B') + ').</li>' +
+      '<li><b>짝 지우기</b> (보원 법칙): A + ' + ov('A') + ' = 1, A' + ov('A') + ' = 0. 그리고 A·1 = A (항등 법칙), 1 + B = 1 (지배 법칙).</li>' +
+      '<li><b>흡수 법칙</b>: A + AB = A, A(A + B) = A, A + ' + ov('A') + 'B = A + B. <span class="mk">이 세 개는 외워요.</span></li>' +
+      '<li><b>합의 정리</b>: AB + ' + ov('A') + 'C + BC = AB + ' + ov('A') + 'C. A와 ' + ov('A') + '가 있는 두 항의 나머지 곱(BC)은 빼도 돼요.</li>' +
+      '<li>덩어리 위의 바는 <b>드모르간</b>으로 풀어요: ' + ov('A + B') + ' = ' + ov('A') + ov('B') + ', ' + ov('AB') + ' = ' + ov('A') + ' + ' + ov('B') + '.</li></ol>' +
+      '<div class="ex">예) AB + AB\' = A(B + B\') = A·1 = A. 답은 정답과 값이 같고 글자 수가 같거나 적으면 맞아요(묶은 꼴도 OK).</div>',
+    gen: function (lv, mode) {
+      var sub = mode === 'mix' ? (rnd() < 0.6 ? 's' : 'l') : mode, k;
+      do { k = ri(0, C.BANK.length - 1); } while (k === lastBank);
+      lastBank = k;
+      var it = C.BANK[k], q = C.parse(it.q), a = C.parse(it.a), qv = C.varsIn(q);
+      var laws = function (s) { return s.laws.map(function (l) { return '<span class="law">' + l + '</span>'; }).join(''); };
+      function solution() {
+        var h = '<ol style="list-style:none;padding-left:0"><li>F = ' + X(q) + '</li>';
+        it.steps.forEach(function (s) { h += '<li>&nbsp;&nbsp;= ' + XS(s.e) + laws(s) + (s.note ? ' <span class="muted">' + esc(s.note).replace(/'/g, '′') + '</span>' : '') + '</li>'; });
+        h += '</ol><p>답: ' + X(a) + ' <span class="muted">입력하면 ' + typed(a) + '</span></p>';
+        if (it.note) h += '<p class="muted">' + esc(it.note) + '</p>';
+        var used = {}; it.steps.forEach(function (s) { s.laws.forEach(function (l) { used[l] = 1; }); });
+        h += '<h4>쓴 법칙</h4><ul>' + Object.keys(used).map(function (l) { return '<li><b>' + l + '</b>: ' + esc(C.LAW_DESC[l]) + '</li>'; }).join('') + '</ul>';
+        return h;
+      }
+      if (sub === 's') {
+        var ms = C.minimize(qv.length, C.tt(q, qv).map(function (v, m) { return v ? m : -1; }).filter(function (m) { return m >= 0; }), []);
+        return {
+          sub: '문제은행 ' + (k + 1) + '/' + C.BANK.length,
+          html: '<p class="qt">다음 식을 가장 간단하게 만드세요.</p><p>F = ' + X(q) + '</p><p class="muted">입력할 땐: ' + typed(q) + '</p>' +
+            '<div class="ansrow"><label style="flex:1">F = <input class="in wide" autocomplete="off" spellcheck="false" placeholder="예: A + B"></label></div>',
+          check: function (el) {
+            var e = C.parse(inputVal(el), VARS);
+            var vs = VARS.filter(function (v) { return qv.indexOf(v) >= 0 || C.varsIn(e).indexOf(v) >= 0; });
+            if (!C.sameTT(e, q, vs)) return { ok: false, msg: '값이 달라지는 경우가 있어요: ' + counterEx(e, q, vs) + '.' };
+            var ce = C.cost(e), ca = C.cost(a);
+            if (ce <= ca || (C.onlyVarBars(e) && C.countLits(e) <= ms.lits)) return { ok: true, msg: '가장 간단한 꼴이에요. 정답 예: ' + X(a) + (it.note ? ' <span class="muted">(' + esc(it.note) + ')</span>' : '') };
+            return { ok: false, msg: '<b>값은 맞는데 더 줄일 수 있어요.</b> 입력한 식은 글자(변수) ' + C.countLits(e) + '개' + (C.groupBars(e) ? ' + 덩어리 바 ' + C.groupBars(e) + '개' : '') + ', 정답은 ' + C.countLits(a) + '개예요.' };
+          },
+          hints: it.steps.slice(0, Math.max(1, it.steps.length - 1)).map(function (s, i) { return (i + 1) + '단계 ' + laws(s) + ': = ' + XS(s.e); }).concat(['답은 변수 글자 ' + C.countLits(a) + '개짜리예요.']),
+          solution: solution
+        };
+      }
+      var cand = [];
+      C.BANK.forEach(function (b, bi) { b.steps.forEach(function (s, si) { if (s.laws.length === 1) cand.push([bi, si]); }); });
+      var pk = pick(cand), b = C.BANK[pk[0]], st = b.steps[pk[1]], prev = pk[1] === 0 ? b.q : b.steps[pk[1] - 1].e, law = st.laws[0];
+      var opts = shuffle([law].concat(shuffle(C.LAWS.filter(function (l) { return l !== law; })).slice(0, 3)));
+      return {
+        sub: '이 단계에 쓴 법칙은?',
+        html: '<p class="qt">다음 한 단계에 쓴 법칙은 무엇일까요?</p><p>' + XS(prev) + ' &nbsp;=&nbsp; ' + XS(st.e) + '</p>' +
+          '<div class="choices">' + opts.map(function (o) { return '<button type="button" class="choice" data-v="' + o + '">' + o + '</button>'; }).join('') + '</div>',
+        bind: function (el, R) { $$('.choice', el).forEach(function (c) { c.onclick = function () { $$('.choice', el).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.classList.remove('good', 'bad'); }); c.setAttribute('aria-pressed', 'true'); R.check(); }; }); },
+        check: function (el) {
+          var c = $('.choice[aria-pressed="true"]', el); if (!c) return { invalid: true, msg: '보기 하나를 눌러 주세요' };
+          var v = c.getAttribute('data-v'), ok = v === law; c.classList.add(ok ? 'good' : 'bad');
+          return { ok: ok, msg: (ok ? '' : '정답은 <b>' + law + '</b>이에요. ') + law + ': ' + esc(C.LAW_DESC[law]) + (st.note ? ' — ' + esc(st.note) : '') };
+        },
+        hints: ['바뀐 부분만 보세요. 무엇이 없어지거나 묶였나요?', law + ' 의 모양: ' + esc(C.LAW_DESC[law]).split(',')[0]],
+        solution: function () { return '<p><b>' + law + '</b>: ' + esc(C.LAW_DESC[law]) + '</p>' + (st.note ? '<p>' + esc(st.note) + '</p>' : '') + '<h4>원래 문제 전체 풀이</h4>' + (function () { it = b; q = C.parse(b.q); a = C.parse(b.a); return solution(); })(); }
+      };
+    }
+  };
+
+  /* =========================================================
+     F. 드모르간
+     ========================================================= */
+  var DF = {
+    id: 'F', title: '드모르간 (보수 구하기)', short: '드모르간', chap: '5장', levels: ['쉬움', '보통', '어려움'],
+    tips: '<div class="exam" style="margin-top:6px"><b class="tag">시험</b>시험에 꼭 나왔던 유형이에요.</div><ol>' +
+      '<li>큰 바를 안으로 넣을 때 <span class="mk">+ 와 · (곱)을 서로 바꿔요</span>.</li>' +
+      '<li>덩어리마다 바를 하나씩 나눠 씌워요. 덩어리 안에 또 덩어리가 있으면 1번을 다시 해요.</li>' +
+      '<li>변수 위에서는 <span class="mk">바를 뒤집어요</span>: A → ' + ov('A') + ', ' + ov('A') + ' → A (바 두 개는 없어짐).</li>' +
+      '<li>원래 묶여 있던 것을 지키려고 <b>괄호</b>를 쳐요.</li></ol>' +
+      '<div class="ex">예) ' + ov('AB + ' + ov('C')) + ' = ' + ov('AB') + '·' + ov(ov('C')) + ' = (' + ov('A') + ' + ' + ov('B') + ')C. 괄호를 빼먹으면 ' + ov('A') + ' + ' + ov('B') + 'C 가 되어 <b>틀려요</b>.</div>',
+    gen: function (lv) {
+      var d = C.genDeMorgan(lv), body = d.body;
+      var topSwap = body.t === 'or' ? '+ 를 곱(·)으로' : '곱(·)을 + 로';
+      return {
+        sub: d.n + '변수',
+        html: '<p class="qt">바를 변수 바로 위까지 모두 내려서 전개하세요 (드모르간).</p><p>F = ' + X(d.q) + '</p><p class="muted">입력할 땐 이렇게 생긴 식이에요: ' + typed(d.q) + '</p>' +
+          '<div class="ansrow"><label style="flex:1">F = <input class="in wide" autocomplete="off" spellcheck="false" placeholder="예: (A\' + B\')C"></label></div>',
+        check: function (el) {
+          var e = C.parse(inputVal(el), d.vars);
+          if (!C.sameTT(e, d.ans, d.vars)) return { ok: false, msg: '값이 달라요: ' + counterEx(e, d.ans, d.vars) + '. 괄호를 빠뜨리지 않았는지, + ↔ · 를 모두 바꿨는지 확인해요.' };
+          if (!C.onlyVarBars(e)) return { ok: false, msg: '값은 맞는데 아직 덩어리 위에 바가 남아 있어요 (또는 A\'\' 처럼 바가 두 개). 끝까지 내려 주세요.' };
+          return { ok: true, msg: '정답 예: ' + X(d.ans) };
+        },
+        hints: ['맨 바깥의 ' + topSwap + ' 바꾸고, 덩어리마다 바를 씌워요: ' + X(d.steps[0])]
+          .concat(d.steps.slice(1, -1).map(function (s) { return '안쪽 덩어리도 같은 방법: ' + X(s); }))
+          .concat(['변수마다 바를 뒤집으면 끝: ' + X(d.steps[d.steps.length - 1])]),
+        solution: function () {
+          var h = '<ol style="list-style:none;padding-left:0"><li>F = ' + X(d.q) + '</li>';
+          d.steps.forEach(function (s, i) {
+            var why = i === 0 ? '맨 바깥: ' + topSwap + ', 덩어리마다 바' : i === d.steps.length - 1 ? '변수 위 바 정리 (바 두 개 = 없음)' : '안쪽 덩어리도 + ↔ ·';
+            h += '<li>&nbsp;&nbsp;= ' + X(s) + ' <span class="law">' + why + '</span></li>';
+          });
+          return h + '</ol><p>답: ' + X(d.ans) + ' <span class="muted">입력하면 ' + typed(d.ans) + '</span></p>' +
+            '<div class="exam"><b class="tag">시험</b>곱이 + 로 바뀌면 그 부분은 괄호로 감싸야 원래 순서가 지켜져요.</div>';
+        }
+      };
+    }
+  };
+
+  /* =========================================================
+     G. NAND / NOR 로 바꾸기
+     ========================================================= */
+  function litsOf(t) { return (t.t === 'and' || t.t === 'or') ? t.xs : [t]; }
+  function andPath(x, y, w, h) { var r = h / 2; return 'M' + x + ' ' + y + 'H' + (x + w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + w - r) + ' ' + (y + h) + 'H' + x + 'Z'; }
+  function orPath(x, y, w, h) { return 'M' + x + ' ' + y + 'Q' + (x + w * 0.6) + ' ' + y + ' ' + (x + w) + ' ' + (y + h / 2) + 'Q' + (x + w * 0.6) + ' ' + (y + h) + ' ' + x + ' ' + (y + h) + 'Q' + (x + w * 0.25) + ' ' + (y + h / 2) + ' ' + x + ' ' + y + 'Z'; }
+  function orBack(x, y, w, h, py) { var t = (py - y) / h; return x + 0.5 * w * t * (1 - t); }
+  function gateSVG(g, stage) {
+    var sop = g.kind === 'sop', terms = g.terms, x1 = 46, w1 = 46, x2 = 190, w2 = 50, gap = 14, y = 14, blocks = [];
+    terms.forEach(function (t) { var L = litsOf(t), h = Math.max(L.length * 18 + 8, 38); blocks.push({ t: t, L: L, y: y, h: h }); y += h + gap; });
+    var H = y - gap + 14, H2 = Math.max(terms.length * 16 + 14, 44), y2 = (H - H2) / 2, s = '';
+    var stroke = ' fill="none" stroke="currentColor" stroke-width="1.8"';
+    function bubble(cx, cy) { return '<circle cx="' + cx + '" cy="' + cy + '" r="4.5"' + stroke + '/>'; }
+    blocks.forEach(function (b, i) {
+      b.L.forEach(function (l, k) {
+        var py = b.y + (k + 1) * b.h / (b.L.length + 1), nm = l.t === 'v' ? l.n : l.a.n, neg = l.t === 'not';
+        var gx = sop ? x1 : orBack(x1, b.y, w1, b.h, py);
+        s += '<text x="10" y="' + (py + 5) + '" font-size="15" font-weight="600">' + nm + '</text>';
+        if (neg) s += '<line x1="9" x2="21" y1="' + (py - 9) + '" y2="' + (py - 9) + '" stroke="currentColor" stroke-width="1.5"/>';
+        s += '<line x1="24" x2="' + gx + '" y1="' + py + '" y2="' + py + '" stroke="currentColor" stroke-width="1.5"/>';
+      });
+      s += '<path d="' + (sop ? andPath(x1, b.y, w1, b.h) : orPath(x1, b.y, w1, b.h)) + '"' + stroke + '/>';
+      var ox = x1 + w1, oy = b.y + b.h / 2;
+      if (stage >= 1) { s += bubble(ox + 4.5, oy); ox += 9; }
+      var py2 = y2 + (i + 1) * H2 / (terms.length + 1), midx = x2 - 30;
+      var inx = (sop && stage < 2) || (!sop && stage === 2) ? orBack(x2, y2, w2, H2, py2) : x2;
+      var endx = stage === 1 ? inx - 9 : inx;
+      s += '<polyline points="' + ox + ',' + oy + ' ' + (midx + i * 4) + ',' + oy + ' ' + (midx + i * 4) + ',' + py2 + ' ' + endx + ',' + py2 + '" fill="none" stroke="currentColor" stroke-width="1.5"/>';
+      if (stage === 1) s += bubble(inx - 4.5, py2);
+    });
+    var useOr = (sop && stage < 2) || (!sop && stage === 2);
+    s += '<path d="' + (useOr ? orPath(x2, y2, w2, H2) : andPath(x2, y2, w2, H2)) + '"' + stroke + '/>';
+    var fx = x2 + w2;
+    if (stage === 2) { s += bubble(fx + 4.5, y2 + H2 / 2); fx += 9; }
+    s += '<line x1="' + fx + '" x2="' + (fx + 22) + '" y1="' + (y2 + H2 / 2) + '" y2="' + (y2 + H2 / 2) + '" stroke="currentColor" stroke-width="1.5"/><text x="' + (fx + 26) + '" y="' + (y2 + H2 / 2 + 5) + '" font-size="15" font-weight="700">F</text>';
+    return '<svg class="circ" viewBox="0 0 300 ' + H + '" width="300" role="img" aria-label="논리 회로 그림">' + s + '</svg>';
+  }
+  var DG = {
+    id: 'G', title: 'NAND · NOR 로 바꾸기', short: 'NAND·NOR', chap: '6장',
+    modes: [['mix', '섞기'], ['sop', 'SOP → NAND'], ['pos', 'POS → NOR']],
+    tips: '<ol><li>식을 AND-OR(SOP) 그림으로 떠올려요: <b>항마다 AND 하나</b>, 마지막에 <b>OR 하나</b>.</li>' +
+      '<li>가운데 선마다 <span class="mk">버블(○ = NOT) 두 개</span>를 넣어요. 두 번 뒤집으면 원래대로라 회로는 그대로예요.</li>' +
+      '<li>AND + 버블 = <b>NAND</b>. 입력에 버블 달린 OR = <b>NAND</b> (드모르간). 그래서 전부 NAND!</li>' +
+      '<li>개수 = 항 개수 + 1 (보수 입력 ' + ov('A') + '는 그냥 쓸 수 있다고 해요).</li>' +
+      '<li>식으로 쓰면: 항마다 바, 전체에 또 바. AB + CD = ' + ov(ov('AB') + '·' + ov('CD')) + ' → 입력 <span class="kbd">((AB)\'(CD)\')\'</span></li></ol>' +
+      '<div class="ex">POS → NOR도 똑같아요: OR-AND 그림 → 버블 두 개 → NOR-NOR. (A + B)(C + D) = ' + ov(ov('A + B') + ' + ' + ov('C + D')) + ' → 입력 <span class="kbd">((A+B)\' + (C+D)\')\'</span></div>',
+    gen: function (lv, mode) {
+      var kind = mode === 'mix' ? (rnd() < 0.6 ? 'sop' : 'pos') : mode, g = C.genNand(kind), sop = kind === 'sop', G = sop ? 'NAND' : 'NOR';
+      return {
+        sub: sop ? 'SOP → NAND-NAND' : 'POS → NOR-NOR',
+        html: '<p class="qt">아래 최소 ' + (sop ? 'SOP' : 'POS') + '를 <span class="mk">' + G + ' 게이트만</span>으로 2단계 회로로 바꿔요. 보수 입력(' + ov('A') + ' 등)은 그냥 쓸 수 있어요.</p>' +
+          '<p>F = ' + X(g.expr) + '</p>' +
+          '<div class="ansrow"><label>(1) ' + G + ' 게이트 개수 <input class="in num g-cnt" inputmode="numeric" autocomplete="off"></label></div>' +
+          '<div class="ansrow"><label style="flex:1">(2) ' + G + ' 꼴 식 F = <input class="in wide g-ex" autocomplete="off" spellcheck="false" placeholder="' + (sop ? "예: ((AB)'(CD)')'" : "예: ((A+B)' + (C+D)')'") + '"></label></div>',
+        check: function (el) {
+          var cs = $('.g-cnt', el).value.trim(), es = $('.g-ex', el).value;
+          if (!/^\d+$/.test(cs)) return { invalid: true, msg: '(1) 게이트 개수를 숫자로 넣어 주세요' };
+          var e = C.parse(es, g.vars), okC = +cs === g.count, same = C.sameTT(e, g.expr, g.vars), form = sop ? C.isNandForm(e) : C.isNorForm(e);
+          var m = [];
+          m.push('(1) ' + (okC ? '개수 맞아요' : '<b>개수 틀려요</b> → 항 ' + g.terms.length + '개 + 마지막 1개 = ' + g.count + '개'));
+          m.push('(2) ' + (!same ? '<b>값이 달라요</b>: ' + counterEx(e, g.expr, g.vars) : !form ? '<b>값은 같지만 ' + G + ' 꼴이 아니에요</b> (' + (sop ? '+ 없이, 곱 덩어리마다 바' : '곱 없이, 합 덩어리마다 바') + ')' : G + ' 꼴 맞아요'));
+          return { ok: okC && same && form, msg: '<ul><li>' + m.join('</li><li>') + '</li></ul>' };
+        },
+        hints: ['항이 ' + g.terms.length + '개라서 1단계 게이트가 ' + g.terms.length + '개, 마지막에 1개 더.', '항마다 바를 씌워요: ' + g.terms.map(function (t) { return X(C.N(t)); }).join(', '), '그걸 ' + (sop ? '곱으로 붙이고' : '+ 로 잇고') + ' 전체에 바: ' + X(g.gate)],
+        solution: function () {
+          return '<p>항 ' + g.terms.length + '개 → 1단계 ' + G + ' ' + g.terms.length + '개 + 2단계 ' + G + ' 1개 = <b>' + g.count + '개</b></p>' +
+            '<div class="kmwrap"><div>' + gateSVG(g, 0) + '<div class="svgcap">① ' + (sop ? 'AND-OR: 항마다 AND, 마지막 OR' : 'OR-AND: 항마다 OR, 마지막 AND') + '</div></div>' +
+            '<div>' + gateSVG(g, 1) + '<div class="svgcap">② 가운데 선마다 버블 두 개 (두 번 뒤집기 = 그대로)</div></div>' +
+            '<div>' + gateSVG(g, 2) + '<div class="svgcap">③ ' + (sop ? 'AND+버블 = NAND, 버블 달린 OR = NAND' : 'OR+버블 = NOR, 버블 달린 AND = NOR') + ' (드모르간)</div></div></div>' +
+            '<p>식: F = ' + X(g.expr) + ' = ' + X(g.gate) + '</p><p class="muted">입력하면 ' + typed(g.gate) + '</p>';
+        }
+      };
+    }
+  };
+
+  /* =========================================================
+     H. 조합회로 진리표
+     ========================================================= */
+  function sub_(s, k) { return s + '<sub>' + k + '</sub>'; }
+  var CIN = sub_('C', 'in'), COUT = sub_('C', 'out'), BIN = sub_('B', 'in'), BOUT = sub_('B', 'out');
+  function xorv(a, b) { return a ^ b; }
+  var HT = {
+    ha: { name: '반가산기', ins: ['A', 'B'], insH: ['A', 'B'], outs: ['S', 'C'], outsH: ['S(합)', 'C(자리올림)'],
+      f: function (v) { var r = C.Circ.halfAdd(v[0], v[1]); return [r.S, r.C]; },
+      eq: 'S = A ⊕ B, &nbsp; C = AB',
+      sub: function (v, o) { return 'S = ' + v[0] + ' ⊕ ' + v[1] + ' = ' + o[0] + ', &nbsp; C = ' + v[0] + '·' + v[1] + ' = ' + o[1] + ' &nbsp;(' + v[0] + ' + ' + v[1] + ' = 2진수 ' + o[1] + o[0] + ')'; } },
+    fa: { name: '전가산기', ins: ['A', 'B', 'Cin'], insH: ['A', 'B', CIN], outs: ['S', 'Cout'], outsH: ['S', COUT],
+      f: function (v) { var r = C.Circ.fullAdd(v[0], v[1], v[2]); return [r.S, r.Cout]; },
+      eq: 'S = A ⊕ B ⊕ ' + CIN + ', &nbsp; ' + COUT + ' = AB + ' + CIN + '(A ⊕ B)',
+      sub: function (v, o) { var x = xorv(v[0], v[1]); return 'A ⊕ B = ' + x + ' → S = ' + x + ' ⊕ ' + v[2] + ' = ' + o[0] + '<br>' + COUT + ' = ' + v[0] + '·' + v[1] + ' + ' + v[2] + '·' + x + ' = ' + o[1] + ' &nbsp;(' + v[0] + ' + ' + v[1] + ' + ' + v[2] + ' = 2진수 ' + o[1] + o[0] + ')'; } },
+    hs: { name: '반감산기', ins: ['A', 'B'], insH: ['A', 'B'], outs: ['D', 'Bo'], outsH: ['D(차)', 'B(빌림)'],
+      f: function (v) { var r = C.Circ.halfSub(v[0], v[1]); return [r.D, r.Bo]; },
+      eq: 'D = A ⊕ B, &nbsp; B(빌림) = ' + ov('A') + 'B',
+      sub: function (v, o) { return 'D = ' + v[0] + ' ⊕ ' + v[1] + ' = ' + o[0] + ', &nbsp; 빌림 = ' + ov(v[0]) + '·' + v[1] + ' = ' + (1 - v[0]) + '·' + v[1] + ' = ' + o[1] + ' &nbsp;(A − B = ' + v[0] + ' − ' + v[1] + (o[1] ? ' → 모자라서 위에서 빌려 옴' : '') + ')'; } },
+    fs: { name: '전감산기', ins: ['A', 'B', 'Bin'], insH: ['A', 'B', BIN], outs: ['D', 'Bout'], outsH: ['D(차)', BOUT + '(빌림)'],
+      f: function (v) { var r = C.Circ.fullSub(v[0], v[1], v[2]); return [r.D, r.Bout]; },
+      eq: 'D = A ⊕ B ⊕ ' + BIN + ', &nbsp; ' + BOUT + ' = ' + ov('A') + 'B + ' + BIN + ov('(A ⊕ B)'),
+      sub: function (v, o) { var x = xorv(v[0], v[1]); return 'A ⊕ B = ' + x + ' → D = ' + x + ' ⊕ ' + v[2] + ' = ' + o[0] + '<br>' + BOUT + ' = ' + (1 - v[0]) + '·' + v[1] + ' + ' + v[2] + '·' + (1 - x) + ' = ' + o[1] + ' &nbsp;(A − B − ' + BIN + ' = ' + v[0] + ' − ' + v[1] + ' − ' + v[2] + ')'; } }
+  };
+  var DH = {
+    id: 'H', title: '조합회로 진리표', short: '조합회로', chap: '7장',
+    modes: [['mix', '섞기'], ['add', '가산기'], ['sub', '감산기'], ['dec', '디코더'], ['mux', 'MUX·DEMUX'], ['cmp', '비교기'], ['par', '패리티']],
+    tips: '<ol><li>회로의 <b>식</b>을 떠올려요 (아래 표).</li><li><b>⊕ (XOR)</b> = 둘이 <span class="mk">다르면 1</span>. 셋 이상이면 1의 개수가 <span class="mk">홀수면 1</span>.</li>' +
+      '<li>입력값을 식에 넣고 하나씩 계산해요. 덧셈·뺄셈 회로는 실제 계산(1 + 1 = 10₂)으로 검산해요.</li></ol>' +
+      '<div class="ex"><table class="tt"><tr><th>회로</th><th>식</th></tr>' +
+      '<tr><td>반가산기</td><td>S = A ⊕ B, C = AB</td></tr><tr><td>전가산기</td><td>S = A ⊕ B ⊕ ' + CIN + ', ' + COUT + ' = AB + ' + CIN + '(A ⊕ B)</td></tr>' +
+      '<tr><td>반감산기</td><td>D = A ⊕ B, 빌림 = ' + ov('A') + 'B</td></tr><tr><td>전감산기</td><td>D = A ⊕ B ⊕ ' + BIN + ', ' + BOUT + ' = ' + ov('A') + 'B + ' + BIN + ov('(A ⊕ B)') + '</td></tr>' +
+      '<tr><td>디코더</td><td>입력 2진수 번호의 출력 하나만 1</td></tr><tr><td>4×1 MUX</td><td>선택선 S1S0 번호의 입력 I를 그대로 내보냄</td></tr>' +
+      '<tr><td>1×4 DEMUX</td><td>입력 D를 S1S0 번호의 출력으로 보내고, 나머지는 0</td></tr><tr><td>비교기</td><td>두 수를 10진수로 바꿔서 크기 비교</td></tr>' +
+      '<tr><td>패리티</td><td>짝수 패리티: 1의 개수(패리티 포함)가 짝수가 되게 P를 붙임</td></tr></table></div>',
+    gen: function (lv, mode) {
+      var groups = { add: ['ha', 'fa'], sub: ['hs', 'fs'], dec: ['dec2', 'dec3'], mux: ['mux', 'demux'], cmp: ['cmp'], par: ['par'] };
+      var t = mode === 'mix' ? pick(['ha', 'fa', 'fa', 'hs', 'fs', 'fs', 'dec2', 'dec3', 'mux', 'demux', 'cmp', 'par']) : pick(groups[mode]);
+      var chips = function (names, vals) { return '<div class="fbits">' + names.map(function (nm, i) { return '<span class="stat"><b>' + nm + '</b> = ' + vals[i] + '</span>'; }).join('') + '</div>'; };
+      function bitsProblem(o) { // o: {name, insH, v, outsH, outs, sol}
+        return {
+          sub: o.name,
+          html: '<p class="qt"><b>' + o.name + '</b>에 아래 입력이 들어오면 출력은? (출력 칸을 눌러 0/1)</p>' + chips(o.insH, o.v) +
+            '<div class="fbits">' + o.outsH.map(function (nm, i) { return '<label>' + nm + ' ' + tgHTML('o' + i) + '</label>'; }).join('') + '</div>',
+          check: function (el) {
+            var tg = $$('.tg', el), vals = tg.map(function (b) { return b.getAttribute('data-v'); });
+            if (vals.some(function (v) { return v === ''; })) return { invalid: true, msg: '출력 칸을 모두 눌러 0 또는 1로 채워 주세요' };
+            var bad = [];
+            tg.forEach(function (b, i) { var ok = +vals[i] === o.outs[i]; b.classList.remove('good', 'bad'); b.classList.add(ok ? 'good' : 'bad'); if (!ok) bad.push(o.outsH[i]); });
+            return { ok: !bad.length, msg: (bad.length ? bad.join(', ') + ' 이(가) 틀렸어요. ' : '') + '정답: ' + o.outsH.map(function (nm, i) { return nm + ' = ' + o.outs[i]; }).join(', ') };
+          },
+          hints: o.hints, solution: o.sol
+        };
+      }
+      if (HT[t]) {
+        var c = HT[t], k = c.ins.length, v = C.range(k).map(function () { return ri(0, 1); }), outs = c.f(v);
+        var rows = C.range(1 << k).map(function (m) { var iv = bin(m, k).split('').map(Number); return iv.concat(c.f(iv)); });
+        var vi = parseInt(v.join(''), 2);
+        return bitsProblem({ name: c.name, insH: c.insH, v: v, outsH: c.outsH, outs: outs,
+          hints: ['식: ' + c.eq, '⊕ 는 둘이 다르면 1이에요. 먼저 A ⊕ B 부터 계산해요.'],
+          sol: function () { return '<p>식: ' + c.eq + '</p><p>' + c.sub(v, outs) + '</p>' + ttHTML(c.insH.concat(c.outsH), rows, function (i) { return i === vi; }); } });
+      }
+      if (t === 'dec2' || t === 'dec3') {
+        var n = t === 'dec2' ? 2 : 3, names = n === 2 ? ['A1', 'A0'] : ['A2', 'A1', 'A0'], namesH = names.map(function (s) { return sub_(s[0], s[1]); });
+        var dv = C.range(n).map(function () { return ri(0, 1); }), out = C.Circ.decode(dv), idx = out.indexOf(1), nm = n === 2 ? '2×4 디코더' : '3×8 디코더';
+        var drows = C.range(1 << n).map(function (m) { return bin(m, n).split('').concat(C.Circ.decode(bin(m, n).split('').map(Number))); });
+        return {
+          sub: nm,
+          html: '<p class="qt"><b>' + nm + '</b> (출력 D0 ~ D' + ((1 << n) - 1 + '') + ')에 아래 입력이 들어오면 몇 번 출력이 1일까요?</p>' + chips(namesH, dv) +
+            '<div class="ansrow"><label>D <input class="in num" inputmode="numeric" autocomplete="off"> 이(가) 1</label></div>',
+          check: function (el) {
+            var s = inputVal(el).trim().replace(/^d/i, '');
+            if (!/^\d+$/.test(s)) return { invalid: true, msg: '출력 번호를 숫자로 넣어 주세요 (예: 5)' };
+            return { ok: +s === idx, msg: (+s === idx ? '' : '정답은 D' + idx + '이에요. ') + '입력 ' + dv.join('') + '(2진수) = ' + idx + ' → D' + idx + '만 1, 나머지는 0.' };
+          },
+          hints: ['입력을 위에서부터 이어 붙여 2진수로 읽어요: ' + dv.join('') + '.', '그 10진수 번호의 출력만 1이에요.'],
+          solution: function () { return '<p>' + dv.join('') + '₂ = ' + idx + ' → <b>D' + idx + ' = 1</b>, 나머지 0. 출력 D<sub>i</sub>는 입력의 최소항 m<sub>i</sub>와 같아요.</p>' + ttHTML(namesH.concat(C.range(1 << n).map(function (i) { return 'D' + i; })), drows, function (i) { return i === idx; }); }
+        };
+      }
+      if (t === 'mux') {
+        var s1 = ri(0, 1), s0 = ri(0, 1), I = [ri(0, 1), ri(0, 1), ri(0, 1), ri(0, 1)], y = C.Circ.mux4(s1, s0, I), sel = s1 * 2 + s0;
+        return bitsProblem({ name: '4×1 MUX', insH: [sub_('S', 1), sub_('S', 0), sub_('I', 0), sub_('I', 1), sub_('I', 2), sub_('I', 3)], v: [s1, s0].concat(I), outsH: ['Y'], outs: [y],
+          hints: ['선택선 S1S0 = ' + s1 + s0 + ' → 몇 번 입력을 고르나요?', 'S1S0 = ' + s1 + s0 + ' = ' + sel + ' → I' + sel + ' 을 그대로 내보내요.'],
+          sol: function () { return '<p>Y = ' + ov('S<sub>1</sub>') + ov('S<sub>0</sub>') + 'I<sub>0</sub> + ' + ov('S<sub>1</sub>') + 'S<sub>0</sub>I<sub>1</sub> + S<sub>1</sub>' + ov('S<sub>0</sub>') + 'I<sub>2</sub> + S<sub>1</sub>S<sub>0</sub>I<sub>3</sub></p><p>S1S0 = ' + s1 + s0 + ' = ' + sel + ' → Y = I' + sel + ' = <b>' + y + '</b></p>' +
+            ttHTML(['S<sub>1</sub>', 'S<sub>0</sub>', 'Y'], [[0, 0, 'I<sub>0</sub>'], [0, 1, 'I<sub>1</sub>'], [1, 0, 'I<sub>2</sub>'], [1, 1, 'I<sub>3</sub>']], function (i) { return i === sel; }); } });
+      }
+      if (t === 'demux') {
+        var d = rnd() < 0.75 ? 1 : 0, a1 = ri(0, 1), a0 = ri(0, 1), o = C.Circ.demux4(d, a1, a0), sl = a1 * 2 + a0;
+        return bitsProblem({ name: '1×4 DEMUX', insH: ['D(입력)', sub_('S', 1), sub_('S', 0)], v: [d, a1, a0], outsH: ['Y<sub>0</sub>', 'Y<sub>1</sub>', 'Y<sub>2</sub>', 'Y<sub>3</sub>'], outs: o,
+          hints: ['S1S0 = ' + a1 + a0 + ' = ' + sl + ' → 입력 D는 Y' + sl + '로 가요.', '나머지 출력은 모두 0이에요.'],
+          sol: function () { return '<p>S1S0 = ' + a1 + a0 + ' = ' + sl + ' → <b>Y' + sl + ' = D = ' + d + '</b>, 나머지 0</p>' +
+            ttHTML(['S<sub>1</sub>', 'S<sub>0</sub>', 'Y<sub>0</sub>', 'Y<sub>1</sub>', 'Y<sub>2</sub>', 'Y<sub>3</sub>'], [[0, 0, 'D', 0, 0, 0], [0, 1, 0, 'D', 0, 0], [1, 0, 0, 0, 'D', 0], [1, 1, 0, 0, 0, 'D']], function (i) { return i === sl; }); } });
+      }
+      if (t === 'cmp') {
+        var A = ri(0, 3), B = rnd() < 0.3 ? A : ri(0, 3), r = C.Circ.cmp2(A >> 1, A & 1, B >> 1, B & 1);
+        return bitsProblem({ name: '2비트 비교기', insH: [sub_('A', 1), sub_('A', 0), sub_('B', 1), sub_('B', 0)], v: [A >> 1, A & 1, B >> 1, B & 1], outsH: ['A&gt;B', 'A=B', 'A&lt;B'], outs: [r.GT, r.EQ, r.LT],
+          hints: ['A = A1A0 = ' + bin(A, 2) + ' = ' + A + ', B = ' + bin(B, 2) + ' = ' + B + '.', '세 출력 중 딱 하나만 1이에요.'],
+          sol: function () { return '<p>A = ' + bin(A, 2) + '₂ = ' + A + ', B = ' + bin(B, 2) + '₂ = ' + B + ' → ' + (A > B ? '<b>A&gt;B = 1</b>' : A === B ? '<b>A=B = 1</b>' : '<b>A&lt;B = 1</b>') + ', 나머지 0</p>' +
+            '<p class="muted">식으로는 x<sub>i</sub> = A<sub>i</sub>B<sub>i</sub> + ' + ov('A<sub>i</sub>') + ov('B<sub>i</sub>') + ' (같으면 1)일 때, (A=B) = x<sub>1</sub>x<sub>0</sub>, (A&gt;B) = A<sub>1</sub>' + ov('B<sub>1</sub>') + ' + x<sub>1</sub>A<sub>0</sub>' + ov('B<sub>0</sub>') + ', (A&lt;B) = ' + ov('A<sub>1</sub>') + 'B<sub>1</sub> + x<sub>1</sub>' + ov('A<sub>0</sub>') + 'B<sub>0</sub></p>'; } });
+      }
+      var nb = pick([3, 4]), bits = C.range(nb).map(function () { return ri(0, 1); }), even = rnd() < 0.6, P = C.Circ.parity(bits, even), ones = bits.filter(function (b) { return b; }).length;
+      return bitsProblem({ name: (even ? '짝수' : '홀수') + ' 패리티 발생기', insH: ['데이터'], v: [bits.join('')], outsH: ['P(패리티 비트)'], outs: [P],
+        hints: ['데이터의 1의 개수: ' + ones + '개.', (even ? '짝수' : '홀수') + ' 패리티: P까지 합친 1의 개수가 ' + (even ? '짝수' : '홀수') + '가 되게 P를 정해요.'],
+        sol: function () { return '<p>데이터 ' + bits.join('') + ' → 1이 ' + ones + '개(' + (ones % 2 ? '홀수' : '짝수') + ')</p><p>' + (even ? '짝수' : '홀수') + ' 패리티라서 합이 ' + (even ? '짝수' : '홀수') + '가 되려면 <b>P = ' + P + '</b> (P까지 1의 개수 ' + (ones + P) + '개)</p>' +
+          '<p class="muted">식으로: 짝수 패리티 P = ' + bits.map(function (_, i) { return 'x' + (i + 1); }).join(' ⊕ ') + ', 홀수 패리티는 그 반대(바).</p>'; } });
+    }
+  };
+
+  /* =========================================================
+     I. 플립플롭
+     ========================================================= */
+  var FFI = {
+    SR: { eq: 'Q(t+1) = S + ' + ov('R') + 'Q &nbsp;(단, SR = 0)', rows: [['0 0', 'Q(t) 유지'], ['0 1', '0 (리셋)'], ['1 0', '1 (셋)'], ['1 1', '금지(부정)']] },
+    D: { eq: 'Q(t+1) = D', rows: [['0', '0'], ['1', '1']] },
+    JK: { eq: 'Q(t+1) = J' + ov('Q') + ' + ' + ov('K') + 'Q', rows: [['0 0', 'Q(t) 유지'], ['0 1', '0 (리셋)'], ['1 0', '1 (셋)'], ['1 1', ov('Q(t)') + ' 반전(토글)']] },
+    T: { eq: 'Q(t+1) = T ⊕ Q', rows: [['0', 'Q(t) 유지'], ['1', ov('Q(t)') + ' 반전(토글)']] }
+  };
+  function charTable(type, hlRow) {
+    var names = C.FF.inputs[type];
+    return ttHTML([names.join(' '), 'Q(t+1)'], FFI[type].rows, function (i) { return i === hlRow; }) + '<p>특성 방정식: <b>' + FFI[type].eq + '</b></p>';
+  }
+  function rowIdx(type, inp) { var nm = C.FF.inputs[type], k = 0; nm.forEach(function (x) { k = k * 2 + inp[x]; }); return k; }
+  function inpStr(type, inp) { return C.FF.inputs[type].map(function (x) { return x + ' = ' + inp[x]; }).join(', '); }
+  function randInp(type, noForbid) { var o = {}; C.FF.inputs[type].forEach(function (x) { o[x] = ri(0, 1); }); if (noForbid && type === 'SR' && o.S && o.R) { o[pick(['S', 'R'])] = 0; } return o; }
+  function timingSVG(type, ins, Q, showQ) {
+    var N = ins.length, P = 52, x0 = 44, rowH = 34, top = 20, names = ['CLK'].concat(C.FF.inputs[type]).concat(showQ ? ['Q'] : []);
+    var W = x0 + N * P + 8, H = top + names.length * rowH + 4, s = '';
+    for (var k = 0; k < N; k++) {
+      var ex = x0 + k * P + P / 2;
+      s += '<line x1="' + ex + '" x2="' + ex + '" y1="' + (top - 4) + '" y2="' + (H - 2) + '" stroke="var(--teal)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>';
+      s += '<text x="' + ex + '" y="12" font-size="11" text-anchor="middle" fill="var(--teal-ink)">' + (k + 1) + '↑</text>';
+    }
+    names.forEach(function (nm, r) {
+      var yt = top + r * rowH, hi = yt + 6, lo = yt + rowH - 8, pts = [];
+      function val(x) { return x ? hi : lo; }
+      if (nm === 'CLK') { for (var k = 0; k < N; k++) { var xa = x0 + k * P; pts.push(xa + ',' + lo, (xa + P / 2) + ',' + lo, (xa + P / 2) + ',' + hi, (xa + P) + ',' + hi, (xa + P) + ',' + lo); } }
+      else if (nm === 'Q') { var cur = 0; pts.push(x0 + ',' + val(0)); for (var k2 = 0; k2 < N; k2++) { var e2 = x0 + k2 * P + P / 2; pts.push(e2 + ',' + val(cur)); cur = Q[k2]; pts.push(e2 + ',' + val(cur)); } pts.push((x0 + N * P) + ',' + val(cur)); }
+      else { for (var k3 = 0; k3 < N; k3++) { var v = ins[k3][nm], xs = x0 + k3 * P; pts.push(xs + ',' + val(v), (xs + P) + ',' + val(v)); } }
+      s += '<text x="4" y="' + (yt + rowH / 2 + 3) + '" font-size="13" font-weight="700">' + nm + '</text>';
+      s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + (nm === 'Q' ? 'var(--exam)' : 'currentColor') + '" stroke-width="' + (nm === 'Q' ? 2.4 : 1.7) + '"/>';
+    });
+    return '<div class="scroll"><svg class="tim" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="타이밍도">' + s + '</svg></div>';
+  }
+  var DI = {
+    id: 'I', title: '플립플롭 다음 상태', short: '플립플롭', chap: '8장', levels: ['쉬움', '보통', '어려움'],
+    modes: [['mix', '섞기'], ['a', '다음 Q 하나'], ['b', '클록 따라 Q 채우기'], ['c', '여기표']],
+    tips: '<div class="exam" style="margin-top:6px"><b class="tag">시험</b>8장 핵심. 네 가지 특성표를 외워 두면 다 풀려요.</div><ol>' +
+      '<li>Q는 <span class="mk">상승 에지(클록이 0 → 1로 올라가는 순간, ↑)</span>에만 바뀌어요. 그 사이엔 그대로.</li>' +
+      '<li><b>D</b>: Q(t+1) = D (D를 그대로 따라 함). <b>T</b>: T = 1이면 뒤집기, 0이면 유지.</li>' +
+      '<li><b>JK</b>: 00 유지 · 01 리셋(0) · 10 셋(1) · <span class="mk">11 뒤집기</span>. <b>SR</b>: 00 유지 · 01 리셋 · 10 셋 · <span class="mk">11 금지</span>.</li>' +
+      '<li>다음 상태 Q(t+1)는 <b>지금 Q</b>와 입력으로 정해져요. 유지·뒤집기는 지금 Q를 꼭 봐야 해요.</li>' +
+      '<li><b>여기표</b>는 거꾸로: "0 → 1로 바꾸려면 입력이 뭐여야 해?" 0이든 1이든 되는 입력은 <b>X</b>(상관없음).</li></ol>' +
+      '<div class="ex">예) JK, 지금 Q = 1, J = 1, K = 1 → 뒤집기 → Q(t+1) = 0. &nbsp; 여기표 JK 0 → 1: J = 1, K = X (셋(10)이든 토글(11)이든 1이 되니까)</div>',
+    gen: function (lv, mode) {
+      var sub = mode === 'mix' ? pick(['a', 'a', 'b', 'c']) : mode, type = pick(['D', 'T', 'JK', 'JK', 'SR']);
+      var names = C.FF.inputs[type];
+      if (sub === 'a') {
+        var q = ri(0, 1), inp = randInp(type, false), nx = C.FF.next(type, q, inp), ri_ = rowIdx(type, inp);
+        var ans = nx === 'X' ? '금지' : String(nx), opts = ['0', '1'].concat(type === 'SR' ? ['금지'] : []);
+        return {
+          sub: type + ' 플립플롭',
+          html: '<p class="qt"><b>' + type + ' 플립플롭</b>, 지금 Q(t) = <b>' + q + '</b>, 입력 ' + inpStr(type, inp) + ' 일 때 클록 ↑ 다음 Q(t+1)은?</p>' +
+            '<div class="choices">' + opts.map(function (o) { return '<button type="button" class="choice" data-v="' + o + '">' + o + '</button>'; }).join('') + '</div>',
+          bind: function (el, R) { $$('.choice', el).forEach(function (c) { c.onclick = function () { $$('.choice', el).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.classList.remove('good', 'bad'); }); c.setAttribute('aria-pressed', 'true'); R.check(); }; }); },
+          check: function (el) {
+            var c = $('.choice[aria-pressed="true"]', el); if (!c) return { invalid: true, msg: '보기 하나를 눌러 주세요' };
+            var ok = c.getAttribute('data-v') === ans; c.classList.add(ok ? 'good' : 'bad');
+            return { ok: ok, msg: (ok ? '' : '정답은 <b>' + ans + '</b>이에요. ') + inpStr(type, inp) + ' → ' + FFI[type].rows[ri_][1] + (ans !== '금지' && /유지|반전/.test(FFI[type].rows[ri_][1]) ? ' (지금 Q = ' + q + ' → ' + ans + ')' : '') };
+          },
+          hints: [type + ' 특성표에서 ' + names.join('') + ' = ' + names.map(function (x) { return inp[x]; }).join('') + ' 줄을 찾아요.', '그 줄은 "' + FFI[type].rows[ri_][1].replace(/<[^>]+>/g, '') + '"이에요. 지금 Q = ' + q + '.'],
+          solution: function () { return charTable(type, ri_) + '<p>지금 Q = ' + q + ', ' + inpStr(type, inp) + ' → <b>Q(t+1) = ' + ans + '</b></p>'; }
+        };
+      }
+      if (sub === 'b') {
+        var N = lv === 0 ? 4 : lv === 1 ? 6 : 8, ins = [], Q = [], cur = 0;
+        for (var k = 0; k < N; k++) { var iv = randInp(type, true); ins.push(iv); cur = C.FF.next(type, cur, iv); Q.push(cur); }
+        var head = ['클록'].concat(C.range(N).map(function (k) { return (k + 1) + '↑'; }));
+        var rowsIn = names.map(function (nm) { return '<tr><th>' + nm + '</th>' + ins.map(function (iv) { return '<td>' + iv[nm] + '</td>'; }).join('') + '</tr>'; }).join('');
+        var tbl = function (qcells) { return '<div class="scroll"><table class="tt"><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr>' + rowsIn + '<tr><th>Q</th>' + qcells + '</tr></table></div>'; };
+        return {
+          sub: type + ' 플립플롭 · 클록 ' + N + '개',
+          html: '<p class="qt"><b>' + type + ' 플립플롭</b>, 처음 Q = 0. <span class="mk">상승 에지(↑)</span>마다 Q가 어떻게 되는지 Q 칸을 눌러 채우세요.</p>' +
+            timingSVG(type, ins, Q, false) + tbl(C.range(N).map(function (k) { return '<td style="padding:2px">' + tgHTML('q' + k) + '</td>'; }).join('')),
+          check: function (el) {
+            var tg = $$('.tg', el), vals = tg.map(function (b) { return b.getAttribute('data-v'); });
+            if (vals.some(function (v) { return v === ''; })) return { invalid: true, msg: 'Q 칸을 모두 0/1로 채워 주세요' };
+            var bad = [];
+            tg.forEach(function (b, k) { var ok = +vals[k] === Q[k]; b.classList.remove('good', 'bad'); b.classList.add(ok ? 'good' : 'bad'); if (!ok) bad.push(k + 1); });
+            return { ok: !bad.length, msg: bad.length ? bad.length + '칸 틀렸어요 (클록 ' + bad.join(', ') + '). 첫 번째로 틀린 클록부터 다시 보세요. 앞에서 틀리면 뒤도 줄줄이 틀려요.' : '전부 맞아요.' };
+          },
+          hints: ['클록 1: 지금 Q = 0, ' + inpStr(type, ins[0]) + ' → ' + FFI[type].rows[rowIdx(type, ins[0])][1].replace(/<[^>]+>/g, '') + ' → Q = ' + Q[0], '바로 앞 클록의 Q가 다음 클록의 "지금 Q"예요.'],
+          solution: function () {
+            var lines = ins.map(function (iv, k) { var prev = k ? Q[k - 1] : 0; return '<li>클록 ' + (k + 1) + ': 지금 Q = ' + prev + ', ' + inpStr(type, iv) + ' → ' + FFI[type].rows[rowIdx(type, iv)][1] + ' → <b>Q = ' + Q[k] + '</b></li>'; }).join('');
+            return timingSVG(type, ins, Q, true) + '<p class="svgcap">주황 선이 Q예요. 점선(↑)에서만 바뀌어요.</p>' + tbl(Q.map(function (q) { return '<td class="f">' + q + '</td>'; }).join('')) + '<ol>' + lines + '</ol>' + charTable(type, -1);
+          }
+        };
+      }
+      var q0 = ri(0, 1), q1 = ri(0, 1), want = C.FF.excite[type]['' + q0 + q1];
+      var okList = [];
+      C.range(1 << names.length).forEach(function (m) { var o = {}; names.forEach(function (nm, j) { o[nm] = (m >> (names.length - 1 - j)) & 1; }); if (C.FF.next(type, q0, o) === q1) okList.push(o); });
+      var exRows = ['00', '01', '10', '11'].map(function (k) { return [k[0] + ' → ' + k[1]].concat(names.map(function (nm) { return C.FF.excite[type][k][nm]; })); });
+      return {
+        sub: type + ' 여기표',
+        html: '<p class="qt"><b>' + type + ' 플립플롭</b>에서 Q를 <b>' + q0 + ' → ' + q1 + '</b> 로 만들려면 입력은? 칸을 눌러 0 / 1 / X(상관없음)를 고르세요.</p>' +
+          '<div class="fbits">' + names.map(function (nm) { return '<label>' + nm + ' ' + tgHTML(nm, '01X') + '</label>'; }).join('') + '</div>',
+        check: function (el) {
+          var tg = $$('.tg', el), got = {};
+          tg.forEach(function (b) { got[b.getAttribute('data-name')] = b.getAttribute('data-v'); });
+          if (names.some(function (nm) { return got[nm] === ''; })) return { invalid: true, msg: '입력 칸을 모두 0 / 1 / X 중 하나로 채워 주세요' };
+          var exact = names.every(function (nm) { return String(want[nm]) === got[nm]; });
+          tg.forEach(function (b) { var nm = b.getAttribute('data-name'); b.classList.remove('good', 'bad'); b.classList.add(String(want[nm]) === got[nm] ? 'good' : 'bad'); });
+          var ansS = names.map(function (nm) { return nm + ' = ' + want[nm]; }).join(', ');
+          if (exact) return { ok: true, msg: ansS };
+          // 동작은 하지만 X를 안 쓴 경우
+          var combos = [{}];
+          names.forEach(function (nm) { var vs = got[nm] === 'X' ? [0, 1] : [+got[nm]]; var nc = []; combos.forEach(function (c) { vs.forEach(function (v) { var o = JSON.parse(JSON.stringify(c)); o[nm] = v; nc.push(o); }); }); combos = nc; });
+          var allWork = combos.every(function (o) { return C.FF.next(type, q0, o) === q1; });
+          return { ok: false, msg: (allWork ? '그 값으로도 동작은 하지만, 여기표에서는 <span class="mk">0이든 1이든 되는 입력은 X</span>로 써요. ' : '') + '정답: ' + ansS };
+        },
+        hints: [type + ' 특성표에서 지금 Q = ' + q0 + '일 때 Q(t+1) = ' + q1 + '이 되는 입력 줄을 모두 찾아요.', '되는 입력: ' + okList.map(function (o) { return names.map(function (nm) { return nm + o[nm]; }).join(''); }).join(', ') + '. 두 줄에서 값이 다른 입력은 X예요.'],
+        solution: function () {
+          return '<p>Q: ' + q0 + ' → ' + q1 + ' 이 되는 입력 (특성표에서 찾기): ' + okList.map(function (o) { return '<span class="typed">' + inpStr(type, o) + '</span>'; }).join(' 또는 ') + '</p>' +
+            '<p>→ ' + names.map(function (nm) { return '<b>' + nm + ' = ' + want[nm] + '</b>'; }).join(', ') + (names.some(function (nm) { return want[nm] === 'X'; }) ? ' (둘 다 되는 입력은 X)' : '') + '</p>' +
+            '<h4>' + type + ' 여기표</h4>' + ttHTML(['Q → Q(t+1)'].concat(names), exRows, function (i) { return i === q0 * 2 + q1; }) + '<h4>' + type + ' 특성표</h4>' + charTable(type, -1);
+        }
+      };
+    }
+  };
+
+  /* =========================================================
+     드릴 목록 · 화면 조립
+     ========================================================= */
+  var DRILLS = [DA, DB, DC, DD, DE, DF, DG, DH, DI];
+  var BYID = {}; DRILLS.forEach(function (d) { BYID[d.id] = d; });
+  var streaks = {};
+
+  function segHTML(cls, items, cur) { return '<div class="seg ' + cls + '">' + items.map(function (it, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === cur) + '">' + it + '</button>'; }).join('') + '</div>'; }
+  function mountDrill(d) {
+    var sec = document.createElement('section'); sec.className = 'drill'; sec.id = 'd-' + d.id; sec.hidden = true;
+    d.level = 1; d.mode = d.modes ? d.modes[0][0] : 'mix';
+    var opts = '';
+    if (d.levels) opts += '<span><span class="optlbl">난이도</span>' + segHTML('s-lv', d.levels, 1) + '</span>';
+    if (d.modes) opts += '<span><span class="optlbl">유형</span>' + segHTML('s-md', d.modes.map(function (m) { return m[1]; }), 0) + '</span>';
+    sec.innerHTML = '<div class="card"><div class="dhead"><span class="chap">' + d.chap + '</span><h2>' + d.id + '. ' + d.title + '</h2></div>' +
+      '<details class="tips" open><summary>3분 요령 — 이 순서대로 풀어요</summary>' + d.tips + '</details>' +
+      '<div class="opts">' + opts + '<span class="streak">연속 정답 <b>0</b></span></div><div class="runner"></div></div>';
+    $('#drills').appendChild(sec);
+    streaks[d.id] = 0;
+    d.runner = new Runner($('.runner', sec), {
+      gen: function () { return d.gen(d.level, d.mode); },
+      onResult: function (p, ok) { Stats.rec(d.id, ok); streaks[d.id] = ok ? streaks[d.id] + 1 : 0; $('.streak b', sec).textContent = streaks[d.id]; }
+    });
+    $$('.s-lv button', sec).forEach(function (b) { b.onclick = function () { d.level = +b.getAttribute('data-i'); $$('.s-lv button', sec).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); d.runner.load(); }; });
+    $$('.s-md button', sec).forEach(function (b) { b.onclick = function () { d.mode = d.modes[+b.getAttribute('data-i')][0]; $$('.s-md button', sec).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); d.runner.load(); }; });
+    d.sec = sec;
+  }
+
+  /* ---------- J. 섞어서 모의 10문제 ---------- */
+  var Mock = { pool: null, i: 0, res: [] };
+  var DJ = { id: 'J', title: '섞어서 모의 10문제', short: '모의 10', chap: '5~8장' };
+  function mountMock() {
+    var sec = document.createElement('section'); sec.className = 'drill'; sec.id = 'd-J'; sec.hidden = true;
+    sec.innerHTML = '<div class="card"><div class="dhead"><span class="chap">5~8장</span><h2>J. 섞어서 모의 10문제</h2></div>' +
+      '<details class="tips" open><summary>3분 요령 — 이렇게 써요</summary><ol><li>A~I 드릴에서 무작위로 10문제가 나와요 (난이도 보통).</li><li>문제마다 <b>채점은 한 번</b>만 세요. 처음 채점 결과가 점수예요.</li><li>끝나면 점수와 <span class="mk">틀린 유형 목록</span>이 나와요. "틀린 유형만 다시"로 약한 곳만 다시 풀어요.</li></ol></details>' +
+      '<div class="mockbar"></div><div class="mockarea"></div></div>';
+    $('#drills').appendChild(sec);
+    DJ.sec = sec;
+  }
+  var MOCK_W = { A: 1, B: 3, C: 2, D: 1, E: 2, F: 2, G: 1, H: 2, I: 3 };
+  function mockPick(pool) {
+    var bag = []; pool.forEach(function (id) { for (var k = 0; k < (MOCK_W[id] || 1); k++) bag.push(id); });
+    return pick(bag);
+  }
+  function mockBar() {
+    var s = ''; for (var k = 0; k < 10; k++) { var r = Mock.res[k]; s += '<i class="' + (r ? (r.ok ? 'ok' : 'no') : k === Mock.i ? 'cur' : '') + '"></i>'; }
+    $('.mockbar', DJ.sec).innerHTML = s;
+  }
+  function startMock(pool) {
+    Mock.pool = pool || ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']; Mock.i = 0; Mock.res = [];
+    var area = $('.mockarea', DJ.sec); area.innerHTML = '<div class="mrun"></div>';
+    var R = new Runner($('.mrun', area), {
+      autofocus: true,
+      gen: function () { var id = mockPick(Mock.pool), d = BYID[id], p = d.gen(1, 'mix'); if (!p) return null; p.srcId = id; p.typeLabel = id + '. ' + d.title + (p.sub ? ' · ' + p.sub : ''); return p; },
+      label: function (p) { return '<span>' + (Mock.i + 1) + ' / 10</span><span>' + p.srcId + '. ' + BYID[p.srcId].title + '</span>'; },
+      onResult: function (p, ok) { Stats.rec(p.srcId, ok); Mock.res[Mock.i] = { id: p.srcId, label: p.typeLabel, ok: ok }; mockBar(); },
+      onNext: function (p) {
+        if (p && !Mock.res[Mock.i]) { Stats.rec(p.srcId, false); Mock.res[Mock.i] = { id: p.srcId, label: p.typeLabel, ok: false, skip: true }; }
+        Mock.i++; mockBar();
+        if (Mock.i >= 10) { mockSummary(); return false; }
+      }
+    });
+    mockBar(); R.load();
+  }
+  function mockSummary() {
+    var ok = Mock.res.filter(function (r) { return r.ok; }).length, wrong = Mock.res.filter(function (r) { return !r.ok; });
+    var ids = []; wrong.forEach(function (r) { if (ids.indexOf(r.id) < 0) ids.push(r.id); });
+    var h = '<div class="pcard"><p class="big">점수 ' + ok + ' / 10</p>';
+    h += wrong.length ? '<p>틀린 유형:</p><ul class="summary">' + wrong.map(function (r) { return '<li>' + esc(r.label).replace(/&lt;(\/?sub)&gt;/g, '<$1>') + (r.skip ? ' <span class="muted">(안 풀고 넘김)</span>' : '') + '</li>'; }).join('') + '</ul>' : '<p>전부 맞았어요. 난이도를 올려 각 드릴에서 어려움으로 풀어 보세요.</p>';
+    h += '<div class="btns">' + (ids.length ? '<button type="button" class="btn primary m-wrong">틀린 유형만 다시 (10문제)</button>' : '') + '<button type="button" class="btn m-new">새 모의 10문제</button></div>';
+    if (ids.length) h += '<p class="muted">각 유형 드릴로 바로 가기: ' + ids.map(function (id) { return '<a href="#' + id + '">' + id + '. ' + BYID[id].title + '</a>'; }).join(' · ') + '</p>';
+    h += '</div>';
+    $('.mockarea', DJ.sec).innerHTML = h;
+    var mw = $('.m-wrong', DJ.sec); if (mw) mw.onclick = function () { startMock(ids); };
+    $('.m-new', DJ.sec).onclick = function () { startMock(); };
+  }
+
+  /* ---------- 통계 · 탭 · 테마 ---------- */
+  function renderStats() {
+    var el = $('#stats'); if (!el) return;
+    var s = Stats.get(), h = '<span class="stat"><span class="big">오늘 ' + s.n + '문제</span> · 맞음 ' + s.ok + (s.n ? ' (' + Math.round(s.ok * 100 / s.n) + '%)' : '') + '</span>';
+    DRILLS.forEach(function (d) {
+      var p = s.per[d.id];
+      if (!p || !p.n) { h += '<span class="stat"><b>' + d.id + '</b> ' + d.short + ' <span class="muted">—</span></span>'; return; }
+      var pc = Math.round(p.ok * 100 / p.n), weak = p.n >= 3 && pc < 70;
+      h += '<a class="stat' + (weak ? ' weak' : '') + '" href="#' + d.id + '" style="text-decoration:none;color:inherit"><b>' + d.id + '</b> ' + d.short + ' ' + p.ok + '/' + p.n + ' (' + pc + '%)' + (weak ? ' · 다시' : '') + '<span class="bar"><i style="width:' + pc + '%"></i></span></a>';
+    });
+    h += '<button type="button" class="btn small" id="resetStats">기록 초기화</button>';
+    el.innerHTML = h;
+    $('#resetStats').onclick = function () { if (confirm('푼 수 · 정답률 기록을 모두 지울까요?')) Stats.reset(); };
+  }
+  var ALL = DRILLS.concat([DJ]);
+  function show(id) {
+    if (!BYID[id] && id !== 'J') id = 'B';
+    ALL.forEach(function (d) { d.sec.hidden = d.id !== id; });
+    $$('.tab').forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-id') === id); });
+    var t = $('.tab[data-id="' + id + '"]'); if (t && t.scrollIntoView) try { t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { }
+    if (id === 'J') { if (!Mock.pool) startMock(); }
+    else if (!BYID[id].runner.p) BYID[id].runner.load();
+    lsSet('tab', id);
+  }
+  function init() {
+    var theme = lsGet('theme', null) || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); $('#themeBtn').textContent = t === 'dark' ? '라이트' : '다크'; }
+    applyTheme(theme);
+    $('#themeBtn').onclick = function () { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(theme); lsSet('theme', theme); };
+    $('#tabs').innerHTML = ALL.map(function (d) { return '<button type="button" class="tab" role="tab" data-id="' + d.id + '"><b>' + d.id + '</b>' + d.short + '</button>'; }).join('');
+    DRILLS.forEach(mountDrill); mountMock();
+    $$('.tab').forEach(function (t) { t.onclick = function () { var id = t.getAttribute('data-id'); if (location.hash !== '#' + id) location.hash = id; else show(id); }; });
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+    renderStats();
+    show(location.hash ? location.hash.slice(1) : lsGet('tab', 'A'));
+    document.documentElement.setAttribute('data-ready', '1');
+  }
+  init();
+  window.__drill = { DRILLS: DRILLS, show: show, BYID: BYID };
+})();
+</script>
+</body>
+</html>
