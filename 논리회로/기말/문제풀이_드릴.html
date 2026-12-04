@@ -1405,7 +1405,7 @@ if (typeof module !== 'undefined') module.exports = Core;
      H. 조합회로 진리표
      ========================================================= */
   function sub_(s, k) { return s + '<sub>' + k + '</sub>'; }
-  var CIN = sub_('C', 'in'), COUT = sub_('C', 'out'), BIN = sub_('B', 'in'), BOUT = sub_('B', 'out');
+  var CIN = sub_('C', 'i'), COUT = sub_('C', 'o'), BIN = sub_('K', 'i'), BOUT = sub_('K', 'o');
   function xorv(a, b) { return a ^ b; }
   var HT = {
     ha: { name: '반가산기', ins: ['A', 'B'], insH: ['A', 'B'], outs: ['S', 'C'], outsH: ['S(합)', 'C(자리올림)'],
@@ -1416,11 +1416,11 @@ if (typeof module !== 'undefined') module.exports = Core;
       f: function (v) { var r = C.Circ.fullAdd(v[0], v[1], v[2]); return [r.S, r.Cout]; },
       eq: 'S = A ⊕ B ⊕ ' + CIN + ', &nbsp; ' + COUT + ' = AB + ' + CIN + '(A ⊕ B)',
       sub: function (v, o) { var x = xorv(v[0], v[1]); return 'A ⊕ B = ' + x + ' → S = ' + x + ' ⊕ ' + v[2] + ' = ' + o[0] + '<br>' + COUT + ' = ' + v[0] + '·' + v[1] + ' + ' + v[2] + '·' + x + ' = ' + o[1] + ' &nbsp;(' + v[0] + ' + ' + v[1] + ' + ' + v[2] + ' = 2진수 ' + o[1] + o[0] + ')'; } },
-    hs: { name: '반감산기', ins: ['A', 'B'], insH: ['A', 'B'], outs: ['D', 'Bo'], outsH: ['D(차)', 'B(빌림)'],
+    hs: { name: '반감산기', ins: ['A', 'B'], insH: ['A', 'B'], outs: ['D', 'Bo'], outsH: ['D(차)', 'K(빌림수)'],
       f: function (v) { var r = C.Circ.halfSub(v[0], v[1]); return [r.D, r.Bo]; },
-      eq: 'D = A ⊕ B, &nbsp; B(빌림) = ' + ov('A') + 'B',
-      sub: function (v, o) { return 'D = ' + v[0] + ' ⊕ ' + v[1] + ' = ' + o[0] + ', &nbsp; 빌림 = ' + ov(v[0]) + '·' + v[1] + ' = ' + (1 - v[0]) + '·' + v[1] + ' = ' + o[1] + ' &nbsp;(A − B = ' + v[0] + ' − ' + v[1] + (o[1] ? ' → 모자라서 위에서 빌려 옴' : '') + ')'; } },
-    fs: { name: '전감산기', ins: ['A', 'B', 'Bin'], insH: ['A', 'B', BIN], outs: ['D', 'Bout'], outsH: ['D(차)', BOUT + '(빌림)'],
+      eq: 'D = A ⊕ B, &nbsp; K = ' + ov('A') + 'B',
+      sub: function (v, o) { return 'D = ' + v[0] + ' ⊕ ' + v[1] + ' = ' + o[0] + ', &nbsp; K = ' + ov(v[0]) + '·' + v[1] + ' = ' + (1 - v[0]) + '·' + v[1] + ' = ' + o[1] + ' &nbsp;(A − B = ' + v[0] + ' − ' + v[1] + (o[1] ? ' → 모자라서 위에서 빌려 옴' : '') + ')'; } },
+    fs: { name: '전감산기', ins: ['A', 'B', 'Bin'], insH: ['A', 'B', BIN], outs: ['D', 'Bout'], outsH: ['D(차)', BOUT + '(빌림수)'],
       f: function (v) { var r = C.Circ.fullSub(v[0], v[1], v[2]); return [r.D, r.Bout]; },
       eq: 'D = A ⊕ B ⊕ ' + BIN + ', &nbsp; ' + BOUT + ' = ' + ov('A') + 'B + ' + BIN + ov('(A ⊕ B)'),
       sub: function (v, o) { var x = xorv(v[0], v[1]); return 'A ⊕ B = ' + x + ' → D = ' + x + ' ⊕ ' + v[2] + ' = ' + o[0] + '<br>' + BOUT + ' = ' + (1 - v[0]) + '·' + v[1] + ' + ' + v[2] + '·' + (1 - x) + ' = ' + o[1] + ' &nbsp;(A − B − ' + BIN + ' = ' + v[0] + ' − ' + v[1] + ' − ' + v[2] + ')'; } }
@@ -1432,9 +1432,9 @@ if (typeof module !== 'undefined') module.exports = Core;
       '<li>입력값을 식에 넣고 하나씩 계산해요. 덧셈·뺄셈 회로는 실제 계산(1 + 1 = 10₂)으로 검산해요.</li></ol>' +
       '<div class="ex"><table class="tt"><tr><th>회로</th><th>식</th></tr>' +
       '<tr><td>반가산기</td><td>S = A ⊕ B, C = AB</td></tr><tr><td>전가산기</td><td>S = A ⊕ B ⊕ ' + CIN + ', ' + COUT + ' = AB + ' + CIN + '(A ⊕ B)</td></tr>' +
-      '<tr><td>반감산기</td><td>D = A ⊕ B, 빌림 = ' + ov('A') + 'B</td></tr><tr><td>전감산기</td><td>D = A ⊕ B ⊕ ' + BIN + ', ' + BOUT + ' = ' + ov('A') + 'B + ' + BIN + ov('(A ⊕ B)') + '</td></tr>' +
-      '<tr><td>디코더</td><td>입력 2진수 번호의 출력 하나만 1</td></tr><tr><td>4×1 MUX</td><td>선택선 S1S0 번호의 입력 I를 그대로 내보냄</td></tr>' +
-      '<tr><td>1×4 DEMUX</td><td>입력 D를 S1S0 번호의 출력으로 보내고, 나머지는 0</td></tr><tr><td>비교기</td><td>두 수를 10진수로 바꿔서 크기 비교</td></tr>' +
+      '<tr><td>반감산기</td><td>D = A ⊕ B, K = ' + ov('A') + 'B</td></tr><tr><td>전감산기</td><td>D = A ⊕ B ⊕ ' + BIN + ', ' + BOUT + ' = ' + ov('A') + 'B + ' + BIN + ov('(A ⊕ B)') + '</td></tr>' +
+      '<tr><td>디코더</td><td>입력 2진수 번호의 출력 하나만 1</td></tr><tr><td>4×1 MUX</td><td>선택선 S1S0 번호의 입력 D를 그대로 출력 F로 내보냄</td></tr>' +
+      '<tr><td>1×4 DEMUX</td><td>입력 E를 S1S0 번호의 출력 Y로 보내고, 나머지는 0</td></tr><tr><td>비교기</td><td>두 수를 10진수로 바꿔서 크기 비교</td></tr>' +
       '<tr><td>패리티</td><td>짝수 패리티: 1의 개수(패리티 포함)가 짝수가 되게 P를 붙임</td></tr></table></div>',
     gen: function (lv, mode) {
       var groups = { add: ['ha', 'fa'], sub: ['hs', 'fs'], dec: ['dec2', 'dec3'], mux: ['mux', 'demux'], cmp: ['cmp'], par: ['par'] };
@@ -1482,17 +1482,17 @@ if (typeof module !== 'undefined') module.exports = Core;
       }
       if (t === 'mux') {
         var s1 = ri(0, 1), s0 = ri(0, 1), I = [ri(0, 1), ri(0, 1), ri(0, 1), ri(0, 1)], y = C.Circ.mux4(s1, s0, I), sel = s1 * 2 + s0;
-        return bitsProblem({ name: '4×1 MUX', insH: [sub_('S', 1), sub_('S', 0), sub_('I', 0), sub_('I', 1), sub_('I', 2), sub_('I', 3)], v: [s1, s0].concat(I), outsH: ['Y'], outs: [y],
-          hints: ['선택선 S1S0 = ' + s1 + s0 + ' → 몇 번 입력을 고르나요?', 'S1S0 = ' + s1 + s0 + ' = ' + sel + ' → I' + sel + ' 을 그대로 내보내요.'],
-          sol: function () { return '<p>Y = ' + ov('S<sub>1</sub>') + ov('S<sub>0</sub>') + 'I<sub>0</sub> + ' + ov('S<sub>1</sub>') + 'S<sub>0</sub>I<sub>1</sub> + S<sub>1</sub>' + ov('S<sub>0</sub>') + 'I<sub>2</sub> + S<sub>1</sub>S<sub>0</sub>I<sub>3</sub></p><p>S1S0 = ' + s1 + s0 + ' = ' + sel + ' → Y = I' + sel + ' = <b>' + y + '</b></p>' +
-            ttHTML(['S<sub>1</sub>', 'S<sub>0</sub>', 'Y'], [[0, 0, 'I<sub>0</sub>'], [0, 1, 'I<sub>1</sub>'], [1, 0, 'I<sub>2</sub>'], [1, 1, 'I<sub>3</sub>']], function (i) { return i === sel; }); } });
+        return bitsProblem({ name: '4×1 MUX', insH: [sub_('S', 1), sub_('S', 0), sub_('D', 0), sub_('D', 1), sub_('D', 2), sub_('D', 3)], v: [s1, s0].concat(I), outsH: ['F'], outs: [y],
+          hints: ['선택선 S1S0 = ' + s1 + s0 + ' → 몇 번 입력을 고르나요?', 'S1S0 = ' + s1 + s0 + ' = ' + sel + ' → D' + sel + ' 을 그대로 F로 내보내요.'],
+          sol: function () { return '<p>F = ' + ov('S<sub>1</sub>') + ov('S<sub>0</sub>') + 'D<sub>0</sub> + ' + ov('S<sub>1</sub>') + 'S<sub>0</sub>D<sub>1</sub> + S<sub>1</sub>' + ov('S<sub>0</sub>') + 'D<sub>2</sub> + S<sub>1</sub>S<sub>0</sub>D<sub>3</sub></p><p>S1S0 = ' + s1 + s0 + ' = ' + sel + ' → F = D' + sel + ' = <b>' + y + '</b></p>' +
+            ttHTML(['S<sub>1</sub>', 'S<sub>0</sub>', 'F'], [[0, 0, 'D<sub>0</sub>'], [0, 1, 'D<sub>1</sub>'], [1, 0, 'D<sub>2</sub>'], [1, 1, 'D<sub>3</sub>']], function (i) { return i === sel; }); } });
       }
       if (t === 'demux') {
         var d = rnd() < 0.75 ? 1 : 0, a1 = ri(0, 1), a0 = ri(0, 1), o = C.Circ.demux4(d, a1, a0), sl = a1 * 2 + a0;
-        return bitsProblem({ name: '1×4 DEMUX', insH: ['D(입력)', sub_('S', 1), sub_('S', 0)], v: [d, a1, a0], outsH: ['Y<sub>0</sub>', 'Y<sub>1</sub>', 'Y<sub>2</sub>', 'Y<sub>3</sub>'], outs: o,
-          hints: ['S1S0 = ' + a1 + a0 + ' = ' + sl + ' → 입력 D는 Y' + sl + '로 가요.', '나머지 출력은 모두 0이에요.'],
-          sol: function () { return '<p>S1S0 = ' + a1 + a0 + ' = ' + sl + ' → <b>Y' + sl + ' = D = ' + d + '</b>, 나머지 0</p>' +
-            ttHTML(['S<sub>1</sub>', 'S<sub>0</sub>', 'Y<sub>0</sub>', 'Y<sub>1</sub>', 'Y<sub>2</sub>', 'Y<sub>3</sub>'], [[0, 0, 'D', 0, 0, 0], [0, 1, 0, 'D', 0, 0], [1, 0, 0, 0, 'D', 0], [1, 1, 0, 0, 0, 'D']], function (i) { return i === sl; }); } });
+        return bitsProblem({ name: '1×4 DEMUX', insH: ['E(입력)', sub_('S', 1), sub_('S', 0)], v: [d, a1, a0], outsH: ['Y<sub>0</sub>', 'Y<sub>1</sub>', 'Y<sub>2</sub>', 'Y<sub>3</sub>'], outs: o,
+          hints: ['S1S0 = ' + a1 + a0 + ' = ' + sl + ' → 입력 E는 Y' + sl + '로 가요.', '나머지 출력은 모두 0이에요.'],
+          sol: function () { return '<p>S1S0 = ' + a1 + a0 + ' = ' + sl + ' → <b>Y' + sl + ' = E = ' + d + '</b>, 나머지 0</p>' + (d ? '' : '<p class="muted">E = 0이면 선택선과 상관없이 출력은 전부 0이에요.</p>') +
+            ttHTML(['S<sub>1</sub>', 'S<sub>0</sub>', 'Y<sub>0</sub>', 'Y<sub>1</sub>', 'Y<sub>2</sub>', 'Y<sub>3</sub>'], [[0, 0, 'E', 0, 0, 0], [0, 1, 0, 'E', 0, 0], [1, 0, 0, 0, 'E', 0], [1, 1, 0, 0, 0, 'E']], function (i) { return i === sl; }); } });
       }
       if (t === 'cmp') {
         var A = ri(0, 3), B = rnd() < 0.3 ? A : ri(0, 3), r = C.Circ.cmp2(A >> 1, A & 1, B >> 1, B & 1);
