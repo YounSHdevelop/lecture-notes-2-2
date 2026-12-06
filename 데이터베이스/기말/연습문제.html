@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>데이터베이스 · 기말 연습문제 (CH06 뒷부분 · CH07 · CH08 · CH09 · CH12)</title>
+<title>데이터베이스 · 기말 연습문제 (CH07 · CH08 · CH09 · CH12)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* study-html v3 · 교수님 설명을 다시 듣는 페이지 — 모든 수업 파일이 이 블록을 바이트 동일하게 공유한다 */
@@ -310,30 +310,29 @@ body.wr-only .cloze-box>p.rv-d{display:none}
 
 <main class="wrap">
   <div class="hero">
-    <div class="eyebrow">기말고사 대비 · 교재 연습문제 CH06 뒷부분 · CH07 · CH08 · CH09 · CH12 · 교재 사진 19장 기준</div>
+    <div class="eyebrow">기말고사 대비 · 교재 연습문제 CH07 · CH08 · CH09 · CH12 · 기말 범위만</div>
     <h1>기말은 교재 연습문제에서 나온다, 답이랑 "왜"를 같이 외우자</h1>
     <p class="lead">교수님이 기말은 교재 연습문제에서 거의 다 나온다고 했죠. 그래서 사진으로 받은 연습문제를 장별로 모았어요. 회색 칸을 누르면 <b>답 — 이유</b>가 나와요. 개념 설명은 장별 외우기(<a href="7장_외우기.html">7장</a> · <a href="8장_외우기.html">8장</a> · <a href="9장_외우기.html">9장</a>)에 있어요.</p>
     <div class="goal">
       <h2>이 페이지를 다 풀면 할 수 있는 것</h2>
       <ol>
-        <li>뷰 · 인덱스 · 트랜잭션 · 로크 · 회복 객관식 함정을 이유와 함께 걸러 낼 수 있다</li>
+        <li>프로시저 · 트랜잭션 · 로크 · 회복 객관식 함정을 이유와 함께 걸러 낼 수 있다</li>
         <li>함수 종속을 보고 정규형을 판별하고 3NF로 나눌 수 있다</li>
         <li>E-R 기호를 읽고 요구명세서를 E-R 다이어그램으로 옮길 수 있다</li>
       </ol>
-      <div class="time">약 2시간 · 장 5개 · 바로 확인 5개 · 마무리 퀴즈 8문항 포함 약 130문제</div>
+      <div class="time">약 1시간 40분 · 장 4개 · 바로 확인 4개 · 마무리 퀴즈 8문항 포함 약 110문제</div>
     </div>
     <div class="exam">
       <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험이랑 연결</h2>
       <ul>
         <li><b>기말 범위 CH07~CH12</b>(CH12는 나간 데까지, CH11 보강 제외) · <b>문제는 교재 연습문제에서 90%</b></li>
         <li><b>"구조를 그려라"</b> → CH09 13번(요구명세서 → E-R), CH08 16 · 18번(3NF 스키마)을 공책에 직접 그려 보기</li>
-        <li><b>"MySQL 문장 해석"</b> → CH07 17번(두 트랜잭션 실행 순서), CH06 08번(GRANT · REVOKE 결과)</li>
+        <li><b>"MySQL 문장 해석"</b> → CH07 17번(두 트랜잭션 실행 순서)</li>
         <li>CH12는 <b>12/1 녹음까지 NoSQL 4가지 유형</b>을 나갔어요. 데이터 마이닝(군집 · 오피니언 마이닝) · 시각화는 "12/1까지 안 나감" 표시. 다음 수업에서 나가면 그대로 범위예요</li>
         <li>"(교재 해답이 없어 추론한 답)" 표시는 교재 내용으로 추론한 답이에요. 수업에서 다르게 말하면 알려 주세요</li>
       </ul>
     </div>
     <nav class="flow" aria-label="장">
-      <a href="#c1"><b>CH06</b>뷰 · 인덱스</a>
       <a href="#c2"><b>CH07</b>SQL 응용</a>
       <a href="#c3"><b>CH08</b>정규화</a>
       <a href="#c4"><b>CH09</b>E-R 모델</a>
@@ -341,58 +340,6 @@ body.wr-only .cloze-box>p.rv-d{display:none}
       <a href="#review"><b>마무리</b>섞어서 8문항</a>
     </nav>
   </div>
-
-  <section class="ch" id="c1">
-    <div class="ch-head"><span class="ch-num">CH06</span>
-      <div><h2>CH06 뒷부분 — 권한 넘기기, 뷰, 인덱스</h2><div class="sub">교재 p.223~225 · 07~18번 · 객관식 6 · ○× 6 · 빈칸 4 · 고르기 · SQL · 서술 4</div></div></div>
-
-    <div class="key"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험엔 이렇게</span>
-      <p>뷰는 하나 이상의 기반 테이블에서 유도된 <b>가상 테이블</b>로, 데이터를 저장하지 않고 검색할 때마다 기반 테이블에서 가져온다. 단순 뷰는 변경할 수 있지만 집계 함수 · GROUP BY · 기본키 없는 뷰는 변경할 수 없다. 인덱스는 검색을 빠르게 하지만 공간을 차지하고 삽입 · 수정 · 삭제 때 함께 갱신해야 하므로 필요한 만큼만 만든다.</p>
-      <div class="mn">외우는 법: 뷰의 장점 <b>편 · 보 · 재 · 독</b>(편의성 · 보안성 · 재사용성 · 독립성) · 뷰 삭제는 DROP VIEW, 기반 테이블은 그대로</div></div>
-    <h3>교재 CH06 연습문제 (p.223~225) <small>(회색 칸을 누르면 답)</small></h3>
-    <div class="box cloze-box">
-      <p class="rv-d">07 · 08번은 중간 범위(권한)였지만 사진에 있어서 같이 넣었어요. 01~06번은 <a href="../중간고사/연습문제.html#c6">중간 연습문제 CH06</a>에 있어요.</p>
-      <ul class="plain">
-        <li><b>07</b> 옳지 않은 GRANT 구문은?<br><small>① GRANT INSERT, DELETE ON 학생 TO 홍길동 WITH GRANT OPTION · ② GRANT UPDATE(점수) ON 수강 TO 홍길동 · ③ GRANT ALL ON 학생 TO 홍길동 · ④ GRANT FOREIGN KEY(소속학과명) ON 교수 TO 홍길동</small><br><span class="cloze">④ — 외래키로 참조하는 권한 이름은 REFERENCES. FOREIGN KEY라는 권한은 없다</span></li>
-        <li><b>08</b> ㉠ root: GRANT SELECT ON 과목 TO 홍길동 WITH GRANT OPTION ㉡ 홍길동: GRANT SELECT ON 과목 TO 김연아 ㉢ root: REVOKE SELECT ON 과목 FROM 홍길동 CASCADE 의 결과는?<br><small>① 둘 다 권한 있음 · ② 홍길동만 있음 · ③ 김연아만 있음 · ④ 둘 다 권한 없음</small><br><span class="cloze">④ — CASCADE라서 홍길동이 넘겨준 김연아 권한까지 줄줄이 회수</span></li>
-        <li><b>09</b> 뷰에 대한 설명 중 옳지 않은 것은?<br><small>① 다른 뷰를 통해 정의될 수 있다 · ② CREATE VIEW로 생성 · ③ 가상 테이블이므로 데이터 변경은 불가능하다 · ④ 둘 이상 테이블의 조인으로 정의될 수 있다</small><br><span class="cloze">③ — 단순 뷰는 변경 가능. "항상 불가능"이 아니라 "제약이 있다"</span></li>
-        <li><b>10</b> 뷰에 대한 설명 중 옳지 않은 것은?<br><small>① 접근을 제어해 보안 제공 · ② 논리적 데이터 독립성 보장 · ③ 기반 테이블이 삭제되면 뷰도 자동 삭제 · ④ 기반 테이블에서 유도되어 만들어지는 실제 테이블</small><br><span class="cloze">④ — 뷰는 <b>가상</b> 테이블</span></li>
-        <li><b>11</b> 뷰를 수정할 수 있는 경우는?<br><small>① 한 기반 테이블의 부분 행을 갖는 단순 뷰 · ② 여러 뷰를 조합한 복합 뷰 · ③ 집계 함수로 정의된 뷰 · ④ 기본키가 없는 뷰</small><br><span class="cloze">① — 원래 테이블의 어느 행인지 바로 찾을 수 있어야 고칠 수 있다</span></li>
-        <li><b>12</b> 인덱스에 관한 설명으로 옳지 않은 것은?<br><small>① 검색 시간 단축이 목적 · ② 기존 컬럼 값의 중복 여부를 검사하도록 인덱스화할 수 있다 · ③ 꼭 필요한 만큼만 생성 · ④ 데이터가 늘어날수록 인덱스는 작아진다</small><br><span class="cloze">④ — 데이터가 늘면 인덱스도 커진다</span></li>
-        <li><b>13</b> 참이면 ○, 거짓이면 ×
-          <ul class="plain">
-            <li>① WITH GRANT OPTION을 명세하면 받은 권한을 다른 계정에도 부여할 수 있다 <span class="cloze">○</span></li>
-            <li>② DROP TABLE은 행 삭제용이고 DELETE FROM은 테이블 자체를 삭제한다 <span class="cloze">× — 거꾸로. DROP TABLE은 테이블 자체 제거, DELETE FROM은 행 삭제</span></li>
-            <li>③ 뷰는 물리적 기반 테이블로부터만 정의되고 다른 뷰를 기반으로는 정의될 수 없다 <span class="cloze">× — 뷰 위에 뷰를 만들 수 있다</span></li>
-            <li>④ 뷰는 데이터를 갖지 않지만 검색하면 항상 실시간 정확한 값을 제공한다 <span class="cloze">○ — 검색할 때마다 기반 테이블에서 가져온다</span></li>
-            <li>⑤ GROUP BY를 적용한 결과를 포함하는 뷰로는 데이터 변경이 불가능하다 <span class="cloze">○ — 묶인 한 줄이 원래 어느 행인지 알 수 없다</span></li>
-            <li>⑥ 인덱스를 많이 쓴다고 검색 성능이 무조건 좋아지지는 않는다 <span class="cloze">○ — 삽입 · 수정마다 인덱스도 갱신해야 해서 부담</span></li>
-          </ul></li>
-        <li><b>14</b> (  ) 안에 알맞은 용어
-          <ul class="plain">
-            <li>① 생성된 학생 테이블 구조를 확인하는 명령은 '(  ) 학생'이다 <span class="cloze">DESC (DESCRIBE)</span></li>
-            <li>② 부여한 권한은 (  ) 명령문으로 철회할 수 있다 <span class="cloze">REVOKE</span></li>
-            <li>③ 뷰의 장점은 편의성, (  ), 재사용성, 독립성이다 <span class="cloze">보안성</span></li>
-            <li>④ 대부분의 DBMS는 (  ) 구조의 인덱스를 지원한다 <span class="cloze">B-트리</span></li>
-          </ul></li>
-        <li><b>15</b> 뷰에 대한 설명으로 적합한 것을 모두 고르시오 (㉠ CREATE VIEW로 생성 ㉡ ALTER VIEW로 삭제 ㉢ SELECT로 검색 ㉣ 물리적으로 실제 저장 ㉤ 뷰 삭제 시 기반 테이블도 영향 ㉥ 갱신 · 삭제에 제약 ㉦ 뷰 기반 새 뷰 ㉧ 보안에 도움)<br><span class="cloze">㉠ ㉢ ㉥ ㉦ ㉧ — ㉡ 삭제는 DROP VIEW, ㉣ 가상이라 저장 안 함, ㉤ 뷰를 지워도 기반 테이블은 그대로</span></li>
-        <li><b>16</b> 한 과목이라도 평가학점 'A'를 받은 학생의 학번 · 이름 · 학년 · 휴대폰번호를 갖는 '장학생' 뷰를 만드는 SQL은?<br><span class="cloze">CREATE VIEW 장학생 AS SELECT 학번, 이름, 학년, 휴대폰번호 FROM 학생 WHERE 학번 IN (SELECT 학번 FROM 수강 WHERE 평가학점 = 'A');</span></li>
-        <li><b>17</b> 인덱스의 장점과 단점은?<br><span class="cloze">장점: 테이블 전체를 훑지 않고 찾으므로 검색 속도가 빨라지고 정렬 · 그룹화도 빨라진다. 단점: 인덱스를 저장할 추가 공간이 필요하고, 삽입 · 수정 · 삭제 때 인덱스도 함께 고쳐야 해 그 작업이 느려질 수 있다.</span></li>
-        <li><b>18</b> 인덱스를 쓰는 게 바람직한 경우와 그렇지 않은 경우는?<br><span class="cloze">바람직: 데이터가 많고 WHERE 조건 · 조인 · 정렬에 자주 쓰는 열, 값의 종류가 다양한 열. 바람직하지 않음: 데이터가 적은 테이블, 삽입 · 수정 · 삭제가 잦은 테이블, 값 종류가 적은 열(성별), 검색에 거의 안 쓰는 열.</span></li>
-      </ul>
-      <div class="btns"><button class="btn" type="button" data-cloze="open">답 모두 보기</button><button class="btn" type="button" data-cloze="close">답 모두 가리기</button></div>
-    </div>
-
-    <div class="check" data-id="k1" data-answer="2"><div class="lbl">바로 확인</div>
-      <div class="q">뷰 수정이 <b>가능한</b> 것은?</div>
-      <div class="opts">
-        <button class="o">SELECT 학년, COUNT(*) FROM 학생 GROUP BY 학년 으로 만든 뷰</button>
-        <button class="o">학생과 수강을 조인하고 AVG(기말성적)을 넣은 뷰</button>
-        <button class="o">SELECT 학번, 이름 FROM 학생 WHERE 학년 = 4 로 만든 뷰</button></div>
-      <div class="fb">한 테이블에서 행 · 열 일부만 뽑은 <b>단순 뷰</b>만 고칠 수 있어요. GROUP BY · 집계 함수가 들어가면 원래 행을 찾을 수 없어 변경 불가.</div></div>
-
-    <div class="next"><label><input type="checkbox" data-done="c1">다 풀었어요</label><a href="#c2">CH07로 →</a></div>
-  </section>
 
   <section class="ch" id="c2">
     <div class="ch-head"><span class="ch-num">CH07</span>
@@ -674,15 +621,15 @@ body.wr-only .cloze-box>p.rv-d{display:none}
 
   <section class="ch review" id="review">
     <div class="ch-head"><span class="ch-num">마무리</span>
-      <div><h2>섞어서 풀기 — 시험장처럼 한 번에</h2><div class="sub">CH06 ~ CH12를 섞은 8문항 · 다 풀고 채점하기</div></div></div>
+      <div><h2>섞어서 풀기 — 시험장처럼 한 번에</h2><div class="sub">CH07 ~ CH12를 섞은 8문항 · 다 풀고 채점하기</div></div></div>
 
     <form class="box quiz" data-quiz>
-      <div class="q" data-answer="3"><p class="qt"><b>Q1</b>뷰에 대한 설명으로 옳은 것은?</p>
-        <label class="opt"><input type="radio" name="q1" value="0">뷰를 DROP하면 기반 테이블도 삭제된다</label>
-        <label class="opt"><input type="radio" name="q1" value="1">뷰는 ALTER VIEW로 삭제한다</label>
-        <label class="opt"><input type="radio" name="q1" value="2">뷰는 데이터를 물리적으로 저장한다</label>
-        <label class="opt"><input type="radio" name="q1" value="3">뷰를 기반으로 또 다른 뷰를 만들 수 있다</label>
-        <div class="explain">삭제는 DROP VIEW, 기반 테이블은 그대로, 가상이라 저장 안 함. 뷰 위에 뷰는 가능.</div></div>
+      <div class="q" data-answer="3"><p class="qt"><b>Q1</b>"트랜잭션의 연산은 모두 실행되거나 하나도 실행되지 않아야 한다"는 트랜잭션의 특성은?</p>
+        <label class="opt"><input type="radio" name="q1" value="0">일관성(consistency)</label>
+        <label class="opt"><input type="radio" name="q1" value="1">고립성(isolation)</label>
+        <label class="opt"><input type="radio" name="q1" value="2">지속성(durability)</label>
+        <label class="opt"><input type="radio" name="q1" value="3">원자성(atomicity)</label>
+        <div class="explain">all or nothing = 원자성. 일관성은 실행 후에도 일관된 상태, 고립성은 서로 간섭하지 않음, 지속성은 완료 결과가 영구히 남음.</div></div>
       <div class="q" data-answer="1"><p class="qt"><b>Q2</b>2단계 로킹 규약으로 <b>막을 수 없는</b> 것은?</p>
         <label class="opt"><input type="radio" name="q2" value="0">직렬 가능하지 않은 스케줄</label>
         <label class="opt"><input type="radio" name="q2" value="1">교착 상태</label>
@@ -744,12 +691,12 @@ body.wr-only .cloze-box>p.rv-d{display:none}
       <h4>없는 장</h4>
       <p>CH10(데이터베이스 설계) 연습문제 사진은 아직 없어요. 받으면 이 페이지 끝에 이어 붙일게요. CH11은 기말 범위 제외.</p>
       <h4>출처</h4>
-      <p>교재 「SQL과 NoSQL 기반의 데이터베이스 입문」 CH06 p.223~225 · CH07 p.278~281 · CH08 p.310~314 · CH09 p.338~340 · CH12 p.453~456 연습문제 사진(수업pdf/연습문제사진/27~45). 해설은 강의자료 PDF와 수업 녹음 기준.</p>
+      <p>교재 「SQL과 NoSQL 기반의 데이터베이스 입문」 CH07 p.278~281 · CH08 p.310~314 · CH09 p.338~340 · CH12 p.453~456 연습문제 사진(수업pdf/연습문제사진/27~45). 해설은 강의자료 PDF와 수업 녹음 기준.</p>
     </div></details>
   </section>
 </main>
 
-<footer>데이터베이스 · 기말 연습문제 · 교재 CH06 뒷부분 · CH07 · CH08 · CH09 · CH12 · 진행률은 이 브라우저에만 저장됩니다.</footer>
+<footer>데이터베이스 · 기말 연습문제 · 교재 CH07 · CH08 · CH09 · CH12 · 진행률은 이 브라우저에만 저장됩니다.</footer>
 <script>
 /* study-html v3 공통 스크립트 */
 (function () {
