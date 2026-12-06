@@ -312,7 +312,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
   <div class="hero">
     <div class="eyebrow">기말고사 대비 · 교재 연습문제에서 거꾸로 뽑은 이론 · CH07 · CH08 · CH09 · CH12</div>
     <h1>문제를 맞히는 데 필요한 것만, 겹치는 건 한 줄로</h1>
-    <p class="lead">교재 연습문제 문제 · 보기 · 정답을 하나씩 보고, 그 문제를 맞히는 데 쓰이는 사실만 뽑았어요. 여러 문제에 반복해서 나오는 사실은 한 줄로 합치고, 줄 끝 괄호에 그 사실로 맞히는 문제 번호를 달았어요. 많이 나오는 것부터 위에 있어요.</p>
+    <p class="lead">교재 연습문제 문제 · 보기 · 정답을 하나씩 보고, 그 문제를 맞히는 데 쓰이는 사실만 뽑았어요. 여러 문제에 반복해서 나오는 사실은 한 줄로 합치고, 줄 끝 괄호에 그 사실로 맞히는 문제 번호를 달았어요. 많이 나오는 것부터, 장마다 15줄 이하로 줄였어요. 문제 하나에만 나오는 것은 장 끝 접힌 칸에 있어요.</p>
     <div class="goal">
       <h2>이 페이지를 다 보면 할 수 있는 것</h2>
       <ol>
@@ -320,7 +320,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
         <li>○× 함정 문장을 보고 어디가 틀렸는지 바로 짚을 수 있다</li>
         <li>실행 순서 · 정규형 판별 · 3NF 분해 · E-R 그리기를 푸는 순서대로 풀 수 있다</li>
       </ol>
-      <div class="time">사실 211줄 · 장 4개 · 키워드 가리기로 확인 → <a href="CBT.html">CBT</a>로 바로 풀어 보기</div>
+      <div class="time">외울 줄 59줄(장당 15줄 이하) · 장 4개 · 나머지는 장마다 접힌 칸 · 키워드 가리기로 확인 → <a href="CBT.html">CBT</a>로 바로 풀어 보기</div>
     </div>
     <div class="exam">
       <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험이랑 연결</h2>
@@ -339,290 +339,189 @@ body.wr-only .cloze-box>p.rv-d{display:none}
   </div>
 <section class="ch" id="t7">
   <div class="ch-head"><span class="ch-num">7장</span>
-    <div><h2>CH07 SQL 응용 · 트랜잭션 · 회복 · 문제로 뽑은 이론</h2><div class="sub">교재 연습문제 01~22번 · 사실 54줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
+    <div><h2>CH07 SQL 응용 · 트랜잭션 · 회복 · 문제로 뽑은 이론</h2><div class="sub">교재 연습문제 01~22번 · 사실 15줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
   <div class="box sheet" id="sheet-t7">
     <p class="legend">한 줄 = 문제 하나 이상을 맞히는 사실 · 괄호 = 그 사실로 맞히는 교재 문제 번호 · 많이 나오는 순</p>
-    <div class="grp"><h4>① 트랜잭션 · ACID · COMMIT · 트랜잭션 모드 <span class="ex-t">문제 9개 · 05 · 10 · 13② · 13③ · 13④ · 14⑤ · 14⑥ · 15 · 19</span></h4><ul>
-      <li><b>ACID</b> : 트랜잭션의 4가지 특성은 <span class="kw">원자성 · 일관성 · 고립성 · 지속성</span>, 통합성 · 무결성 · 독립성 · 직렬성 · 회복성은 없는 말 <small>(10 · 19)</small></li>
-      <li><b>원자성</b> (Atomicity) : 트랜잭션의 연산은 <span class="kw">모두 실행되거나 모두 취소</span>된다 (all or nothing), COMMIT과 ROLLBACK이 보장하는 특성 <small>(10 · 19)</small></li>
-      <li><b>트랜잭션</b> : <span class="kw">한 묶음으로 처리</span>되어야 하는 데이터베이스 변경 명령어들의 집합 <small>(14⑤)</small></li>
-      <li><b>트랜잭션의 역할</b> : 일관성 유지를 위한 동시성 제어 및 회복의 <span class="kw">기본 작업 단위</span> (타임스탬프 · 도메인 · 트리거가 아님) <small>(05)</small></li>
-      <li><b>일관성</b> (Consistency) : 실행 전 일관된 상태였으면 실행 후에도 일관된 상태, 수행 <span class="kw">중에는 일시적으로</span> 지켜지지 않을 수 있다 (계좌이체에서 출금만 된 순간) <small>(13② · 19)</small></li>
-      <li><b>고립성</b> (Isolation) : 커밋되기 전의 임시 결과는 다른 트랜잭션에 <span class="kw">공개되지 않는다</span> <small>(19)</small></li>
-      <li><b>지속성</b> (Durability) : 커밋된 결과는 <span class="kw">장애가 나도 보존</span>된다 <small>(19)</small></li>
-      <li><b>특성을 지키는 쪽</b> : 원자성 · 지속성은 DBMS의 <span class="kw">회복 기법</span>, 일관성 · 고립성은 동시성 제어가 지원 <small>(13③)</small></li>
-      <li><b>COMMIT</b> : 트랜잭션의 실행이 성공적으로 종료되었음을 선언하는 <span class="kw">완료 연산</span> <small>(15)</small></li>
-      <li><b>ROLLBACK</b> : 트랜잭션을 실행 이전 상태로 되돌리기 위해 작업 취소를 선언하는 <span class="kw">복귀 연산</span> (SAVEPOINT는 중간 저장 지점, START TRANSACTION은 시작 명령) <small>(15)</small></li>
-      <li><b>수동완료 트랜잭션</b> : 시작은 자동, 끝(COMMIT · ROLLBACK)만 사용자가 명시, 다른 이름 <span class="kw">암시적 커밋 트랜잭션</span>, CREATE문 등을 실행하면 트랜잭션이 자동으로 시작된다 <small>(13④ · 14⑥)</small></li>
-      <li><b>자동완료 트랜잭션</b> : SQL문 하나를 하나의 트랜잭션으로 보고 <span class="kw">자동으로</span> 커밋 · 롤백하는 기본 모드 (사용자가 지정할 것 없음) <small>(14⑥)</small></li>
-      <li><b>명시적 트랜잭션</b> : 시작(START TRANSACTION)과 끝을 <span class="kw">모두 사용자가</span> 지정 <small>(14⑥)</small></li>
-      <li class="trap"><b>함정</b> : 원자성 = 커밋된 결과는 장애가 나도 보존 → 그건 지속성, 원자성은 모두 실행 또는 모두 취소 (일관성 · 지속성 설명도 서로 바꿔 냄) <small>(19)</small></li>
+    <div class="grp"><h4>① 저장 프로시저 · 트리거 · 사용자 정의 함수 · 커서 <span class="ex-t">문제 10개 · 01 · 02 · 03 · 04 · 13① · 14① · 14② · 14③ · 14④ · 18</span></h4><ul>
+      <li><b>저장 프로시저</b> : 연관된 SQL 묶음을 <span class="kw">DBMS(서버) 안에 저장</span>, CALL로 호출, 최적화되어 빠름 <i>✗ 클라이언트 버퍼에 저장</i> <small>(04 · 14② · 18)</small></li>
+      <li><b>트리거</b> : 데이터 변경(삽입 · 삭제 · 수정) 때 조건에 따라 <span class="kw">자동으로 실행</span>, 변경 후 값은 NEW(전 값은 OLD) <small>(01 · 14④ · 18)</small></li>
+      <li><b>사용자 정의 함수</b> : <span class="kw">SQL문 안에서 호출</span>되어 값 반환, SQL 함수 = 내장 함수 + 사용자 정의 함수 <small>(13① · 14① · 18)</small></li>
+      <li><b>커서</b> : 결과 행을 <span class="kw">한 번에 하나씩</span> 가리키는 객체(SQL이 집합 수준이라 필요), 순서 <span class="kw">DECLARE-OPEN-FETCH-CLOSE</span> <small>(02 · 03 · 14③)</small></li>
     </ul></div>
-    <div class="grp"><h4>② 저장 프로시저 · 트리거 · 사용자 정의 함수 <span class="ex-t">문제 7개 · 01 · 04 · 13① · 14① · 14② · 14④ · 18</span></h4><ul>
-      <li><b>세 객체의 공통점</b> : 모두 SQL 문장을 묶어 <span class="kw">DBMS 안에 독립된 객체로 저장</span>해 두고 다시 쓴다, 클라이언트 쪽에 저장하지 않음 <small>(04 · 18)</small></li>
-      <li><b>세 객체의 차이점</b> : 부르는 방법, 저장 프로시저는 <span class="kw">CALL</span>로 직접 호출, 트리거는 변경 이벤트에 <span class="kw">자동</span> 실행, 사용자 정의 함수는 SQL문 안에서 호출되어 값 반환 <small>(18)</small></li>
-      <li><b>트리거</b> : 데이터 변경(삽입 · 삭제 · 수정)문이 실행될 때 미리 정해 놓은 조건에 따라 <span class="kw">자동으로 실행</span>되는 객체 <small>(01 · 18)</small></li>
-      <li><b>저장 프로시저</b> : 미리 작성되어 <span class="kw">DBMS에 저장된</span> 연관된 SQL 문장들의 묶음 <small>(14② · 18)</small></li>
-      <li><b>저장 프로시저의 장점</b> : 포함된 SQL은 <span class="kw">최적화</span>되어 빠르고, 호출 권한 관리로 보안성 제공, 입력 · 출력 매개변수와 지역 변수 정의 가능 <small>(04)</small></li>
-      <li><b>사용자 정의 함수</b> : SELECT문 같은 <span class="kw">SQL문 안에 포함</span>되어 호출되고 값을 반환, 저장 프로시저 · 트리거는 반대로 SQL문을 포함 <small>(13① · 18)</small> <small>(추론)</small></li>
-      <li><b>SQL 함수의 분류</b> : DBMS가 제공하는 내장 함수와 사용자가 직접 정의하는 <span class="kw">사용자 정의 함수</span> 2가지 <small>(14①)</small></li>
-      <li><b>NEW</b> : 트리거를 위해 <span class="kw">변경 후의 값</span>을 일시 저장하는 테이블, 새로 삽입되는 행의 값을 가리킴 (변경 전 값은 OLD) <small>(14④)</small></li>
-      <li><b>헷갈리는 오답</b> : 뷰는 SELECT 결과를 저장한 가상 테이블, 인덱스는 검색용 색인, 덤프는 통째 복사(백업), 셋 다 자동 실행 객체나 SQL 묶음이 아님 <small>(01 · 14②)</small></li>
-      <li class="trap"><b>함정</b> : 저장 프로시저는 필요한 기능을 클라이언트 버퍼에 저장해 빠르게 실행 → 데이터베이스(서버) 안에 저장된다 <small>(04)</small></li>
+    <div class="grp"><h4>② 로크 · 직렬 가능성 · 고립 수준 <span class="ex-t">문제 8개 · 06 · 08 · 09 · 13⑤ · 13⑥ · 14⑨ · 17 · 22</span></h4><ul>
+      <li><b>로크</b> : 공유 로크 = 읽기용, <span class="kw">공유끼리만</span> 함께 걸림 · 독점 로크 = 쓰기용, 다른 로크가 모두 풀린 뒤에만 <small>(08 · 13⑤ · 17)</small></li>
+      <li><b>직렬 가능성 · 2단계 로킹</b> : 동시 실행 결과 = <span class="kw">순차 실행 결과</span> · 2단계 로킹(확장 → 축소)이 보장 <i>✗ 교착 상태도 막음</i> <small>(06 · 09)</small></li>
+      <li><b>고립 수준</b> : READ UNCOMMITTED - READ COMMITTED - REPEATABLE READ - SERIALIZABLE, 높을수록 동시성 <span class="kw">낮음</span> <i>✗ 동시성도 높아짐</i> <small>(13⑥ · 22)</small></li>
+      <li><b>READ COMMITTED vs REPEATABLE READ</b> : 공유 로크를 <span class="kw">읽자마자 해제</span>(반복 불가능 · 유령 생김) vs 커밋까지 유지(유령만 남음) <small>(14⑨ · 17 · 22)</small></li>
+      <li><b>푸는 순서</b> : 1) SELECT가 공유 로크를 바로 푸는지 · 쥐는지 2) UPDATE는 남의 로크가 남으면 <span class="kw">기다림</span> 3) COMMIT · ROLLBACK 시점에 진행 → 답 <span class="kw">④ → ① → ⑤ → ② → ③</span> <small>(17, 추론)</small></li>
     </ul></div>
-    <div class="grp"><h4>③ 로크 · 2단계 로킹 · 직렬 가능성 <span class="ex-t">문제 5개 · 06 · 08 · 09 · 13⑤ · 17</span></h4><ul>
-      <li><b>공유 로크</b> (shared lock) : SELECT문을 위한 <span class="kw">읽기 전용</span> 로크, 공유 로크가 걸린 데이터에 공유 로크는 추가로 걸 수 있음 <small>(08 · 13⑤ · 17)</small></li>
-      <li><b>독점 로크</b> (exclusive lock) : INSERT · UPDATE · DELETE용 로크, 데이터에 대한 <span class="kw">모든 공유 로크와 독점 로크가 해제된 이후에만</span> 설정 가능 <small>(08 · 13⑤ · 17)</small></li>
-      <li><b>로크 양립성</b> : 두 트랜잭션이 함께 걸 수 있는 건 <span class="kw">공유 + 공유</span>뿐, 독점 로크가 하나라도 끼면 기다린다 <small>(08)</small></li>
-      <li><b>직렬 스케줄</b> : 트랜잭션들을 뒤섞지 않고 <span class="kw">순차적으로</span> 실행하는 스케줄 <small>(06)</small></li>
-      <li><b>직렬 가능성</b> (serializability) : 동시 수행된 트랜잭션들의 실행 결과가 <span class="kw">순차적 트랜잭션의 실행 결과와 같아야</span> 한다 <small>(06)</small></li>
-      <li><b>2단계 로킹 규약</b> : 로크를 획득하는 <span class="kw">확장 단계</span>와 해제하는 <span class="kw">축소 단계</span>로 구성, 필요한 모든 로크를 얻은 후에만 해제 시작 <small>(09)</small></li>
-      <li><b>2단계 로킹의 효과</b> : 직렬 가능성은 보장, <span class="kw">교착 상태</span>(서로 로크를 쥔 채 상대 로크를 기다리는 상태)는 못 막음 <small>(09)</small></li>
-      <li class="trap"><b>함정</b> : 직렬 가능성 = 트랜잭션들은 반드시 순차적으로 수행 → 동시에 수행해도 결과만 순차 실행과 같으면 된다 (원자적 수행 · 참조 무결성과도 무관) <small>(06)</small></li>
-      <li class="trap"><b>함정</b> : 2단계 로킹은 교착 상태 발생을 방지할 수 있다 → 교착 상태는 생길 수 있다 <small>(09)</small></li>
+    <div class="grp"><h4>③ 트랜잭션 · ACID · 트랜잭션 모드 <span class="ex-t">문제 7개 · 05 · 10 · 13② · 13④ · 14⑤ · 14⑥ · 19</span></h4><ul>
+      <li><b>ACID</b> : 원자성 = <span class="kw">전부 또는 전무</span> · 일관성 = 전후 일관(수행 중엔 잠시 깨짐) · 고립성 = 커밋 전 결과 안 보임 · 지속성 = 커밋 결과 보존 <i>✗ 원자성 = 장애에도 보존</i> <small>(10 · 13② · 19)</small></li>
+      <li><b>트랜잭션</b> : 한 묶음으로 처리할 변경 명령 집합, 동시성 제어 · 회복의 <span class="kw">기본 작업 단위</span> <small>(05 · 14⑤)</small></li>
+      <li><b>트랜잭션 모드</b> : 자동완료 = SQL문 하나씩 자동 · <span class="kw">수동완료(암시적 커밋)</span> = 끝만 사용자 · 명시적 = 시작 · 끝 모두 사용자 <small>(13④ · 14⑥)</small></li>
     </ul></div>
-    <div class="grp"><h4>④ 트랜잭션 고립 수준 <span class="ex-t">문제 4개 · 13⑥ · 14⑨ · 17 · 22</span></h4><ul>
-      <li><b>READ COMMITTED</b> (수준 1) : 커밋된 것만 읽고 <span class="kw">읽자마자 공유 로크를 해제</span>, 오손 데이터 읽기는 없지만 반복 불가능 읽기 · 유령 데이터 읽기는 생김 <small>(14⑨ · 17 · 22)</small></li>
-      <li><b>REPEATABLE READ</b> (수준 2) : 공유 로크를 <span class="kw">커밋 · 롤백할 때까지 유지</span>, 반복 불가능 읽기도 막고 유령 데이터 읽기만 남음 <small>(17 · 22)</small></li>
-      <li><b>고립 수준 4단계</b> : 낮은 수준부터 <span class="kw">READ UNCOMMITTED - READ COMMITTED - REPEATABLE READ - SERIALIZABLE</span> (0 · 1 · 2 · 3) <small>(22)</small></li>
-      <li><b>READ UNCOMMITTED</b> (수준 0) : 로크 없이 커밋 안 된 것도 읽음, <span class="kw">오손 데이터 읽기</span>까지 생김 <small>(22)</small></li>
-      <li><b>SERIALIZABLE</b> (수준 3) : 범위까지 잠가 유령 데이터 읽기도 막음, 가장 안전하지만 <span class="kw">동시성은 가장 낮음</span> <small>(22)</small></li>
-      <li><b>고립 수준과 동시성</b> : 고립화 수준이 높아질수록 동시 접근성은 <span class="kw">낮아진다</span> (더 많이, 더 오래 잠가서) <small>(13⑥ · 22)</small></li>
-      <li><b>오손 데이터 읽기</b> (dirty data read) : 커밋되지 않은 트랜잭션의 <span class="kw">중간 결과</span>를 읽었는데 그 트랜잭션이 롤백되는 문제 <small>(14⑨)</small></li>
-      <li><b>반복 불가능 읽기</b> (non-repeatable read) : 같은 값을 다시 읽을 때 그사이 다른 트랜잭션이 <span class="kw">변경</span>해 값이 달라지는 문제 <small>(14⑨)</small></li>
-      <li><b>유령 데이터 읽기</b> (phantom data read) : 다시 읽을 때 다른 트랜잭션이 중간에 <span class="kw">추가</span>한 데이터가 나타나는 문제 <small>(14⑨)</small></li>
-      <li><b>푸는 순서</b> : 1) 각 SELECT의 고립 수준을 보고 공유 로크를 바로 푸는지(READ COMMITTED) 커밋까지 쥐는지(REPEATABLE READ) 정한다 2) UPDATE는 독점 로크가 필요하니 남의 로크가 남아 있으면 <span class="kw">기다린다</span>(오류 · 롤백 아님) 3) 시간 순서대로 따라가다 COMMIT · ROLLBACK으로 로크가 풀리면 기다리던 문장을 실행, 답 ④ - ① - ⑤ - ② - ③ <small>(17)</small> <small>(추론)</small></li>
-      <li class="trap"><b>함정</b> : 고립화 수준이 높아질수록 동시 접근성도 높아진다 → 동시 접근성은 낮아진다 <small>(13⑥)</small></li>
-    </ul></div>
-    <div class="grp"><h4>⑤ 동시성 제어 쪽인가 회복 쪽인가 <span class="ex-t">문제 4개 · 07 · 11 · 12 · 14⑧</span></h4><ul>
-      <li><b>대표적인 동시성 제어 기법</b> : <span class="kw">로크(로킹)</span>, 대표적인 회복 기법은 로그(로깅) <small>(11 · 12 · 14⑧)</small></li>
-      <li><b>동시성 제어 쪽 용어</b> : 로킹 · 2단계 로킹 · <span class="kw">직렬 스케줄</span> · 교착상태 · 타임스탬프 <small>(07 · 11 · 12)</small></li>
-      <li><b>회복 쪽 용어</b> : 로그 · <span class="kw">체크 포인트</span>(검사점) · 그림자 페이징 · 백업 <small>(07 · 11 · 12)</small></li>
-    </ul></div>
-    <div class="grp"><h4>⑥ 회복 기법 · 로그 · 체크 포인트 <span class="ex-t">문제 3개 · 14⑦ · 20 · 21</span></h4><ul>
-      <li><b>REDO</b> (재실행, 롤포워드) : 장애 전에 <span class="kw">커밋된</span> 트랜잭션을 로그 순서대로 다시 실행해 결과를 반영 <small>(21)</small></li>
-      <li><b>UNDO</b> (취소, 롤백) : <span class="kw">커밋하지 못한</span> 트랜잭션을 로그의 역순으로 취소해 시작 전 상태로 되돌림 <small>(21)</small></li>
-      <li><b>체크 포인트</b> (검사점) : 특정 시점까지 데이터 버퍼 안의 모든 변경 내용을 데이터베이스 파일에 <span class="kw">물리적으로 저장</span>하는 시점 <small>(20)</small></li>
-      <li><b>체크 포인트의 효과</b> : 체크 포인트도 로그에 기록되어, 회복 대상을 <span class="kw">마지막 체크포인트 이후</span>의 로그로 줄인다 <small>(20)</small></li>
-      <li><b>그림자 페이징</b> : 변경 전 원래 페이지를 따로 보관해 두었다가 장애 시 <span class="kw">원래 페이지</span>로 바꾸는 회복 기법 <small>(11 · 20)</small></li>
-      <li><b>로그 선행 기록</b> (WAL, Write-Ahead Logging) : 변경된 데이터 페이지가 데이터베이스 파일에 쓰이기 전에 <span class="kw">로그 파일에 먼저</span> 기록되어야 하는 특성 <small>(14⑦)</small> <small>(추론)</small></li>
-    </ul></div>
-    <div class="grp"><h4>⑦ 커서 <span class="ex-t">문제 3개 · 02 · 03 · 14③</span></h4><ul>
-      <li><b>커서</b> (cursor) : 실행 결과의 행을 <span class="kw">한 번에 하나씩</span> 처리하기 위해 테이블의 행을 순차적으로 가리키는 객체 <small>(03 · 14③)</small></li>
-      <li><b>커서가 필요한 이유</b> : SQL은 <span class="kw">집합 수준</span>(set-level) 언어라 결과를 한꺼번에 돌려주므로, 다음 처리 대상 행을 가리킬 것이 필요 (포인터 · 버퍼 · 캐시가 아님) <small>(03)</small></li>
-      <li><b>커서 사용 순서</b> : <span class="kw">DECLARE-OPEN-FETCH-CLOSE</span> (선언하고 열고 한 줄씩 가져오고 닫기) <small>(02)</small></li>
-    </ul></div>
-    <div class="grp"><h4>⑧ 내장 함수 분류 <span class="ex-t">문제 1개 · 16</span></h4><ul>
-      <li><b>숫자 함수</b> : <span class="kw">ABS</span>(절댓값) · CEIL(올림) · ROUND(반올림), ABS(-17), CEIL(3.28), ROUND(88.6667, 2)는 17, 4, 88.67 <small>(16)</small></li>
-      <li><b>문자 함수</b> : <span class="kw">CONCAT</span>(이어 붙이기) · RIGHT · LEFT(끝에서 몇 글자 자르기) · SUBSTRING(중간 자르기) · LENGTH(길이) <small>(16)</small></li>
-      <li><b>날짜 · 시간 함수</b> : <span class="kw">NOW</span>(현재 날짜와 시간) · CURDATE(오늘 날짜) · YEAR(연도만 꺼내기) <small>(16)</small></li>
-      <li class="trap"><b>함정</b> : LEFT('2025-12-09', 4)는 날짜 함수 → 날짜처럼 생긴 글자를 다뤄도 문자 함수 <small>(16)</small></li>
+    <div class="grp"><h4>④ 동시성 제어 쪽인가 회복 쪽인가 <span class="ex-t">문제 6개 · 07 · 11 · 12 · 13③ · 14⑧ · 20</span></h4><ul>
+      <li><b>용어 분류</b> : 동시성 제어 = <span class="kw">로킹</span> · 2단계 로킹 · 직렬 스케줄 · 교착상태 · 타임스탬프 / 회복 = <span class="kw">로그</span> · 체크 포인트 · 그림자 페이징 · 백업 <small>(07 · 11 · 12 · 14⑧)</small></li>
+      <li><b>특성을 지키는 쪽</b> : 원자성 · 지속성은 <span class="kw">회복 기법</span>, 일관성 · 고립성은 동시성 제어 <small>(13③)</small></li>
+      <li><b>체크 포인트 · 그림자 페이징</b> : 버퍼 변경을 DB 파일에 <span class="kw">물리적으로 저장</span>하는 시점(회복 범위 축소) · 원래 페이지 보관 후 교체 <small>(11 · 20)</small></li>
     </ul></div>
     <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
   </div>
+  <details class="ref"><summary>나머지 (문제 하나에만 나오는 것 · 상식으로 걸러지는 것) <small>18줄</small></summary><div class="ref-body"><ul>
+    <li><b>COMMIT</b> : 트랜잭션의 실행이 성공적으로 종료되었음을 선언하는 <span class="kw">완료 연산</span> <small>(15)</small></li>
+    <li><b>ROLLBACK</b> : 트랜잭션을 실행 이전 상태로 되돌리기 위해 작업 취소를 선언하는 <span class="kw">복귀 연산</span> (SAVEPOINT는 중간 저장 지점, START TRANSACTION은 시작 명령) <small>(15)</small></li>
+    <li><b>REDO</b> (재실행, 롤포워드) : 장애 전에 <span class="kw">커밋된</span> 트랜잭션을 로그 순서대로 다시 실행해 결과를 반영 <small>(21)</small></li>
+    <li><b>UNDO</b> (취소, 롤백) : <span class="kw">커밋하지 못한</span> 트랜잭션을 로그의 역순으로 취소해 시작 전 상태로 되돌림 <small>(21)</small></li>
+    <li><b>로그 선행 기록</b> (WAL, Write-Ahead Logging) : 변경된 데이터 페이지가 데이터베이스 파일에 쓰이기 전에 <span class="kw">로그 파일에 먼저</span> 기록되어야 하는 특성 <small>(14⑦)</small> <small>(추론)</small></li>
+    <li><b>숫자 함수</b> : <span class="kw">ABS</span>(절댓값) · CEIL(올림) · ROUND(반올림), ABS(-17), CEIL(3.28), ROUND(88.6667, 2)는 17, 4, 88.67 <small>(16)</small></li>
+    <li><b>문자 함수</b> : <span class="kw">CONCAT</span>(이어 붙이기) · RIGHT · LEFT(끝에서 몇 글자 자르기) · SUBSTRING(중간 자르기) · LENGTH(길이) <small>(16)</small></li>
+    <li><b>날짜 · 시간 함수</b> : <span class="kw">NOW</span>(현재 날짜와 시간) · CURDATE(오늘 날짜) · YEAR(연도만 꺼내기) <small>(16)</small></li>
+    <li class="trap"><b>함정</b> : LEFT('2025-12-09', 4)는 날짜 함수 → 날짜처럼 생긴 글자를 다뤄도 문자 함수 <small>(16)</small></li>
+    <li><b>저장 프로시저의 장점</b> : 포함된 SQL은 <span class="kw">최적화</span>되어 빠르고, 호출 권한 관리로 보안성 제공, 입력 · 출력 매개변수와 지역 변수 정의 가능 <small>(04)</small></li>
+    <li><b>헷갈리는 오답</b> : 뷰는 SELECT 결과를 저장한 가상 테이블, 인덱스는 검색용 색인, 덤프는 통째 복사(백업), 셋 다 자동 실행 객체나 SQL 묶음이 아님 <small>(01 · 14②)</small></li>
+    <li><b>커서가 필요한 이유</b> : SQL은 <span class="kw">집합 수준</span>(set-level) 언어라 결과를 한꺼번에 돌려주므로, 다음 처리 대상 행을 가리킬 것이 필요 (포인터 · 버퍼 · 캐시가 아님) <small>(03)</small></li>
+    <li><b>직렬 스케줄</b> : 트랜잭션들을 뒤섞지 않고 <span class="kw">순차적으로</span> 실행하는 스케줄 <small>(06)</small></li>
+    <li><b>READ UNCOMMITTED</b> (수준 0) : 로크 없이 커밋 안 된 것도 읽음, <span class="kw">오손 데이터 읽기</span>까지 생김 <small>(22)</small></li>
+    <li><b>SERIALIZABLE</b> (수준 3) : 범위까지 잠가 유령 데이터 읽기도 막음, 가장 안전하지만 <span class="kw">동시성은 가장 낮음</span> <small>(22)</small></li>
+    <li><b>오손 데이터 읽기</b> (dirty data read) : 커밋되지 않은 트랜잭션의 <span class="kw">중간 결과</span>를 읽었는데 그 트랜잭션이 롤백되는 문제 <small>(14⑨)</small></li>
+    <li><b>반복 불가능 읽기</b> (non-repeatable read) : 같은 값을 다시 읽을 때 그사이 다른 트랜잭션이 <span class="kw">변경</span>해 값이 달라지는 문제 <small>(14⑨)</small></li>
+    <li><b>유령 데이터 읽기</b> (phantom data read) : 다시 읽을 때 다른 트랜잭션이 중간에 <span class="kw">추가</span>한 데이터가 나타나는 문제 <small>(14⑨)</small></li>
+  </ul></div></details>
   <div class="next"><label><input type="checkbox" data-done="t7">다 외웠어요</label></div>
 </section>
 
 <section class="ch" id="t8">
   <div class="ch-head"><span class="ch-num">8장</span>
-    <div><h2>CH08 정규화 · 문제로 뽑은 이론</h2><div class="sub">교재 연습문제 01~21번 · 사실 36줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
+    <div><h2>CH08 정규화 · 문제로 뽑은 이론</h2><div class="sub">교재 연습문제 01~21번 · 사실 15줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
   <div class="box sheet" id="sheet-t8">
     <p class="legend">한 줄 = 문제 하나 이상을 맞히는 사실 · 괄호 = 그 사실로 맞히는 교재 문제 번호 · 많이 나오는 순</p>
     <div class="grp"><h4>① 이상 현상 · 정규화의 뜻 <span class="ex-t">문제 8개 · 01 · 03 · 12① · 12② · 13① · 13② · 15 · 19</span></h4><ul>
-      <li><b>이상 현상의 종류</b> : <span class="kw">삽입 · 삭제 · 갱신</span> 이상 3가지뿐 <small>(03 · 15 · 19)</small></li>
-      <li><b>생기는 때</b> : INSERT · DELETE · UPDATE로 데이터를 바꿀 때만 생기고, <span class="kw">SELECT</span>로 검색할 때는 어떤 이상 현상도 안 생긴다 <small>(03 · 12① · 19)</small></li>
-      <li><b>주원인</b> : 릴레이션 안의 <span class="kw">불필요한 데이터 중복</span> <small>(03 · 12② · 13① · 15)</small></li>
-      <li><b>정규화</b> : 데이터 이상 현상 방지를 위해 규칙에 따라 릴레이션을 <span class="kw">분할</span>하는 과정, 속성 간 종속성을 최소화하는 구성 기법 <small>(01 · 13② · 15)</small></li>
-      <li><b>데이터 이상</b> : 불필요한 데이터 중복으로 인해 릴레이션 처리 시 발생하는 <span class="kw">부작용</span> (anomaly) <small>(01 · 13①)</small></li>
-      <li><b>삽입 이상</b> : <span class="kw">원하지 않는 데이터까지</span> 함께 넣어야만 원하는 데이터를 삽입할 수 있는 문제 <small>(19)</small></li>
-      <li><b>삭제 이상</b> : 한 투플(행)을 지우면 <span class="kw">필요한 다른 정보까지</span> 함께 지워지는 문제, 키 값 삭제 시 의도와 달리 다른 데이터가 삭제됨 <small>(15 · 19)</small></li>
-      <li><b>갱신 이상</b> : 중복된 데이터 중 <span class="kw">일부만 고쳐</span> 값이 서로 달라지는(불일치) 문제 <small>(19)</small></li>
-      <li><b>한 묶음</b> : 함수 종속성 · 데이터 이상 · 정규화는 한 이야기, <span class="kw">외부 조인</span>은 SQL 연산이라 연관성이 가장 적다 <small>(01)</small></li>
-      <li class="trap"><b>함정</b> : 검색 이상 → 그런 이상은 없다, 이상은 삽입 · 삭제 · 갱신뿐 <small>(03 · 12①)</small></li>
-      <li class="trap"><b>함정</b> : 삭제가 거부되는 문제 · 검색이 느려지는 문제 → 이상 현상이 아니라 제약조건 · 성능 이야기 <small>(19)</small></li>
+      <li><b>이상 현상</b> : <span class="kw">삽입 · 삭제 · 갱신</span> 3가지뿐, 데이터를 바꿀 때만 생기고 SELECT로는 안 생김 <i>✗ 검색 이상</i> <small>(03 · 12① · 15 · 19)</small></li>
+      <li><b>주원인</b> : <span class="kw">불필요한 데이터 중복</span>, 그 때문에 생기는 부작용이 데이터 이상(anomaly) <small>(01 · 03 · 12② · 13① · 15)</small></li>
+      <li><b>삽입 · 삭제 · 갱신 이상</b> : 원치 않는 데이터까지 넣어야 함 · <span class="kw">필요한 정보까지</span> 지워짐 · 일부만 고쳐 불일치 <i>✗ 삭제 거부 · 검색 느림</i> <small>(15 · 19)</small></li>
+      <li><b>정규화</b> : 이상 현상을 막으려고 규칙에 따라 릴레이션을 <span class="kw">분할</span>하는 과정 <small>(01 · 13② · 15)</small></li>
     </ul></div>
-    <div class="grp"><h4>② 함수 종속성 <span class="ex-t">문제 5개 · 01 · 02 · 12③ · 12④ · 13③</span></h4><ul>
-      <li><b>함수 종속성</b> : 같은 릴레이션 안의 속성 간에 특정 속성 값이 함수적으로 다른 속성 값을 <span class="kw">결정</span>하는 종속 관계 <small>(01 · 13③)</small></li>
-      <li><b>결정자</b> : X → Y에서 왼쪽 X, 다른 값을 정해 주는 속성 (관계 전체의 이름이 아님) <small>(13③)</small></li>
-      <li><b>키와 나머지 속성</b> : 기본키 · 후보키 값 하나가 투플 하나를 정하니 나머지 속성은 <span class="kw">모두 함수 종속</span> <small>(12③)</small></li>
-      <li><b>푸는 순서</b> : 1) X 값이 같은 행끼리 묶는다 2) 묶인 행의 Y 값이 <span class="kw">하나라도 다르면</span> X → Y 불성립 3) Y가 모두 같으면 성립, 예 {C, D}가 (5,6)인 두 행의 A가 2, 2라서 {C, D} → A <small>(02)</small></li>
-      <li class="trap"><b>함정</b> : 현재 저장된 속성 값만을 기준으로 엄격하게 판단 → 값은 우연히 맞을 수 있으니 <span class="kw">속성의 의미</span>로 판단 (×) <small>(12④)</small></li>
+    <div class="grp"><h4>② 함수 종속성 <span class="ex-t">문제 15개 · 01 · 02 · 04 · 05 · 06 · 10 · 12③ · 12④ · 13③ · 13④ · 13⑤ · 16① · 16② · 17 · 18</span></h4><ul>
+      <li><b>함수 종속성</b> : 한 속성 값이 다른 속성 값을 <span class="kw">결정</span>, X → Y의 X가 결정자 <i>✗ 현재 값만 보고 판단 (의미로 판단)</i> <small>(01 · 12④ · 13③)</small></li>
+      <li><b>성립 확인 푸는 순서</b> : X 값이 같은 행끼리 묶어 Y가 <span class="kw">하나라도 다르면</span> 불성립, 모두 같으면 성립 <small>(02)</small></li>
+      <li><b>완전 함수 종속</b> : 기본키 <span class="kw">전체</span>가 있어야 결정, 키가 아닌 속성은 모두 키에 함수 종속 <small>(04 · 12③ · 13④ · 17)</small></li>
+      <li><b>부분 함수 종속</b> : 기본키 <span class="kw">일부</span>만으로 결정, 키가 속성 하나면 생길 수 없다 <small>(04 · 06 · 10 · 13④ · 16① · 17)</small></li>
+      <li><b>이행적 함수 종속</b> : <span class="kw">일반 속성</span>이 다른 일반 속성을 결정, A → B → C <i>✗ 결정적 함수 종속성</i> <small>(05 · 13⑤ · 16② · 17 · 18)</small></li>
     </ul></div>
-    <div class="grp"><h4>③ 부분 · 완전 · 이행적 함수 종속 <span class="ex-t">문제 10개 · 04 · 05 · 06 · 10 · 13④ · 13⑤ · 16① · 16② · 17 · 18</span></h4><ul>
-      <li><b>이행적 함수 종속</b> : 기본키에 속하지 않은 <span class="kw">일반 속성</span>이 또 다른 일반 속성을 결정하는 것, A → B이고 B → C라서 A → C <small>(05 · 13⑤ · 16② · 17 · 18)</small></li>
-      <li><b>부분 함수 종속</b> : 기본키의 <span class="kw">일부</span>만으로 다른 속성이 결정되는 것, 예 키 {A, B, C}에서 {A, C} → D <small>(04 · 06 · 13④ · 16① · 17)</small></li>
-      <li><b>완전 함수 종속</b> : 기본키 <span class="kw">전체</span>가 있어야만 결정되는 것, 없앨 대상이 아닌 좋은 상태 <small>(04 · 13④ · 17)</small></li>
-      <li><b>기본키가 속성 하나면</b> : 키의 "일부"가 없어 부분 종속이 <span class="kw">생길 수 없다</span>, 그래서 모든 키가 하나의 속성이면 2NF <small>(10)</small> <small>(추론)</small></li>
-      <li class="trap"><b>함정</b> : 결정적 함수 종속성 → 교재에 없는 용어, 일반 속성끼리 결정하는 것은 <b>이행적</b> <small>(13⑤)</small></li>
-      <li class="trap"><b>함정</b> : 키가 아닌 J의 J → M은 부분 종속 → 결정자가 키의 일부가 아니니 <b>이행 종속</b> 재료 <small>(17)</small></li>
+    <div class="grp"><h4>③ 정규형 · 판별 <span class="ex-t">문제 13개 · 04 · 05 · 06 · 07 · 08 · 09 · 10 · 12⑤ · 13④ · 14 · 16① · 17 · 18</span></h4><ul>
+      <li><b>정규화 순서</b> : <span class="kw">원 · 부 · 이 · 결</span>, 원자값(1NF) → 부분 종속 제거(2NF) → 이행 종속 제거(3NF) → BCNF <small>(07 · 13④ · 14)</small></li>
+      <li><b>제1정규형</b> : 모든 속성 값이 <span class="kw">원자 값</span>, 정규화와 가장 관련 높은 특징 = 속성 값의 원자성 <small>(08 · 09 · 10 · 18)</small></li>
+      <li><b>2NF · 3NF · BCNF</b> : 키에 완전 종속 · 기본키에만 종속 · <span class="kw">모든 결정자가 후보키</span>(강한 3NF) <small>(04 · 05 · 07 · 12⑤ · 14 · 17 · 18)</small></li>
+      <li><b>판별 푸는 순서</b> : 키 일부가 결정자면 1NF → 일반 속성끼리 결정하면 2NF → 결정자 모두 후보키면 BCNF, 아니면 3NF <small>(06 · 10 · 16① · 17)</small></li>
     </ul></div>
-    <div class="grp"><h4>④ 정규형 · 정규화 순서 <span class="ex-t">문제 13개 · 04 · 05 · 06 · 07 · 08 · 09 · 10 · 12⑤ · 13④ · 14 · 16① · 17 · 18</span></h4><ul>
-      <li><b>정규화 순서</b> : <span class="kw">원 · 부 · 이 · 결</span>, 원자값으로 분해(1NF) → 부분 종속 제거(2NF) → 이행 종속 제거(3NF) → 결정자가 후보키 아닌 종속 제거(BCNF) <small>(07 · 13④ · 14)</small></li>
-      <li><b>포함 관계</b> : 모든 BCNF는 3NF에 속하고, <span class="kw">아래 단계를 못 지키면</span> 위 단계도 아니다 <small>(06 · 10 · 16① · 17)</small></li>
-      <li><b>제1정규형</b> : 모든 속성 값이 <span class="kw">원자 값</span>(더 쪼갤 수 없는 값 하나)으로 구성 <small>(08 · 09 · 10 · 18)</small></li>
-      <li><b>제2정규형</b> : 1NF에서 부분 함수 종속성을 제거해 모든 속성이 기본키에 <span class="kw">완전 함수 종속</span> <small>(04 · 13④ · 17)</small></li>
-      <li><b>제3정규형</b> : 2NF에서 이행적 함수 종속성을 제거해 모든 속성이 <span class="kw">기본키에만</span> 종속 <small>(05 · 14 · 18)</small></li>
-      <li><b>보이스코드 정규형</b> (BCNF) : 결정자가 후보키가 아닌 함수 종속성을 제거, <span class="kw">모든 결정자가 후보키</span> <small>(07 · 14 · 17)</small></li>
-      <li><b>정규화와 가장 관련 높은 특징</b> : <span class="kw">속성 값의 원자성</span> (투플의 무순서성 · 속성의 무순서성 · 투플의 유일성은 아님) <small>(08)</small></li>
-      <li><b>강한 제3정규형</b> : <span class="kw">보이스코드 정규형</span>의 다른 이름 <small>(12⑤)</small></li>
-      <li class="trap"><b>함정</b> : 2NF는 모든 기본키가 하나의 속성으로만 구성 → 복합키여도 <b>부분 종속만 없으면</b> 2NF (옳지 않은 것) <small>(10)</small> <small>(추론)</small></li>
-    </ul></div>
-    <div class="grp"><h4>⑤ 정규형 판별 · 3NF로 나누기 <span class="ex-t">문제 5개 · 06 · 16① · 16② · 17 · 18</span></h4><ul>
-      <li><b>판별 푸는 순서</b> : 1) 기본키 <span class="kw">일부가 결정자</span>인 종속이 있으면 1NF에서 멈춤 2) 없으면 일반 속성이 일반 속성을 결정하는지 보고, 있으면 2NF 3) 둘 다 없고 결정자가 모두 후보키면 BCNF, 아니면 3NF <small>(06 · 16① · 17)</small></li>
-      <li><b>분해 푸는 순서</b> : 1) 여러 값을 갖는 속성을 키와 함께 떼기(1NF) 2) 부분 종속의 결정자 + 종속 속성을 떼어 새 릴레이션(2NF) 3) 이행 종속의 <span class="kw">가운데 속성 + 끝 속성</span>을 떼어 새 릴레이션(3NF) 4) 떼어 낸 결정자가 새 릴레이션의 기본키 <small>(16② · 18)</small></li>
-      <li><b>16번 주문</b> : 기본키 일부인 도서명 → 도서유형이 <span class="kw">부분 종속</span>이라 제1정규형, 도서명 → 도서유형 → 가격이 이행 종속 <small>(16①)</small></li>
-      <li><b>16번 최종 스키마</b> : 주문([장바구니번호, 도서명, 저자명], 주문수량) · 도서([도서명, 저자명], 출판사) · 도서분류([도서명], 도서유형) · <span class="kw">유형가격([도서유형], 가격)</span> 4개 <small>(16②)</small> <small>(추론)</small></li>
-      <li><b>17번 R</b> : H나 I 혼자 결정하는 속성이 없어 부분 종속 없음, J → M · K → N · L → O가 이행 종속이라 <span class="kw">제2정규형</span> <small>(17)</small></li>
-      <li><b>18번 수강</b> : (취미)는 여러 값이라 <span class="kw">1NF 위반</span>으로 먼저 떼고, 학번 → 단과대학이름 → 학장이름 이행 종속을 떼어 학생 · 단과대학 · 취미 · 교양과목 · 수강 5개 <small>(18)</small> <small>(추론)</small></li>
-    </ul></div>
-    <div class="grp"><h4>⑥ 무손실 분해 · 반정규화 <span class="ex-t">문제 7개 · 09 · 11 · 12⑥ · 16② · 18 · 20 · 21</span></h4><ul>
-      <li><b>정규화할수록</b> : 릴레이션 수는 <span class="kw">많아지고</span> 이상 현상은 사라지지만, 조인이 늘어 검색은 느려질 수 있다 <small>(09 · 12⑥ · 21)</small></li>
-      <li><b>반정규화</b> (de-normalization) : 성능(조회 속도) 때문에 분해된 릴레이션을 <span class="kw">다시 합치거나</span> 중복을 일부러 허용하는 작업, 다른 이름 역정규화 <small>(11 · 21)</small></li>
-      <li><b>반정규화의 대가</b> : 이상 현상 위험이 다시 생겨 설계 <span class="kw">마지막 단계</span>에서 신중히 한다 <small>(21)</small></li>
-      <li><b>무손실 분해</b> (nonloss decomposition) : 분해된 릴레이션을 <span class="kw">자연 조인</span>하면 정보 손실이나 가짜 투플 없이 원래 릴레이션으로 복원되는 분해 <small>(20)</small></li>
-      <li><b>결정자 남기기</b> : 떼어 낸 결정자는 <span class="kw">원래 릴레이션에도</span> 남겨 외래키로 이어야 조인으로 복원된다 <small>(16② · 18 · 20)</small></li>
-      <li class="trap"><b>함정</b> : 정규화를 할수록 검색 성능이 좋아진다 → 조인 때문에 <b>나빠질 수 있다</b> (옳지 않은 것) <small>(09)</small></li>
-      <li class="trap"><b>함정</b> : 모든 릴레이션은 반드시 제5정규형까지 분해 → 보통 <b>3NF나 BCNF까지</b>만 (×) <small>(12⑥)</small></li>
+    <div class="grp"><h4>④ 분해 · 정규화의 대가 <span class="ex-t">문제 6개 · 09 · 12⑥ · 16② · 18 · 20 · 21</span></h4><ul>
+      <li><b>분해 푸는 순서</b> : 부분 종속은 결정자 + 종속 속성, 이행 종속은 <span class="kw">가운데 + 끝 속성</span>을 떼고 결정자는 원래에도 남김 <small>(16② · 18 · 20)</small></li>
+      <li><b>정규화할수록</b> : 릴레이션 수는 <span class="kw">많아지고</span> 조인이 늘어 검색은 느려질 수 있다 <i>✗ 검색 성능이 좋아진다</i> <small>(09 · 12⑥ · 21)</small></li>
     </ul></div>
     <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
   </div>
+  <details class="ref"><summary>나머지 (문제 하나에만 나오는 것 · 상식으로 걸러지는 것) <small>11줄</small></summary><div class="ref-body"><ul>
+    <li><b>한 묶음</b> : 함수 종속성 · 데이터 이상 · 정규화는 한 이야기, <span class="kw">외부 조인</span>은 SQL 연산이라 연관성이 가장 적다 <small>(01)</small></li>
+    <li class="trap"><b>함정</b> : 키가 아닌 J의 J → M은 부분 종속 → 결정자가 키의 일부가 아니니 <b>이행 종속</b> 재료 <small>(17)</small></li>
+    <li class="trap"><b>함정</b> : 2NF는 모든 기본키가 하나의 속성으로만 구성 → 복합키여도 <b>부분 종속만 없으면</b> 2NF (옳지 않은 것) <small>(10)</small> <small>(추론)</small></li>
+    <li><b>16번 주문</b> : 기본키 일부인 도서명 → 도서유형이 <span class="kw">부분 종속</span>이라 제1정규형, 도서명 → 도서유형 → 가격이 이행 종속 <small>(16①)</small></li>
+    <li><b>16번 최종 스키마</b> : 주문([장바구니번호, 도서명, 저자명], 주문수량) · 도서([도서명, 저자명], 출판사) · 도서분류([도서명], 도서유형) · <span class="kw">유형가격([도서유형], 가격)</span> 4개 <small>(16②)</small> <small>(추론)</small></li>
+    <li><b>17번 R</b> : H나 I 혼자 결정하는 속성이 없어 부분 종속 없음, J → M · K → N · L → O가 이행 종속이라 <span class="kw">제2정규형</span> <small>(17)</small></li>
+    <li><b>18번 수강</b> : (취미)는 여러 값이라 <span class="kw">1NF 위반</span>으로 먼저 떼고, 학번 → 단과대학이름 → 학장이름 이행 종속을 떼어 학생 · 단과대학 · 취미 · 교양과목 · 수강 5개 <small>(18)</small> <small>(추론)</small></li>
+    <li><b>반정규화</b> (de-normalization) : 성능(조회 속도) 때문에 분해된 릴레이션을 <span class="kw">다시 합치거나</span> 중복을 일부러 허용하는 작업, 다른 이름 역정규화 <small>(11 · 21)</small></li>
+    <li><b>반정규화의 대가</b> : 이상 현상 위험이 다시 생겨 설계 <span class="kw">마지막 단계</span>에서 신중히 한다 <small>(21)</small></li>
+    <li><b>무손실 분해</b> (nonloss decomposition) : 분해된 릴레이션을 <span class="kw">자연 조인</span>하면 정보 손실이나 가짜 투플 없이 원래 릴레이션으로 복원되는 분해 <small>(20)</small></li>
+    <li class="trap"><b>함정</b> : 모든 릴레이션은 반드시 제5정규형까지 분해 → 보통 <b>3NF나 BCNF까지</b>만 (×) <small>(12⑥)</small></li>
+  </ul></div></details>
   <div class="next"><label><input type="checkbox" data-done="t8">다 외웠어요</label></div>
 </section>
 
 <section class="ch" id="t9">
   <div class="ch-head"><span class="ch-num">9장</span>
-    <div><h2>CH09 E-R 모델 · 문제로 뽑은 이론</h2><div class="sub">교재 연습문제 01~13번 · 사실 50줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
+    <div><h2>CH09 E-R 모델 · 문제로 뽑은 이론</h2><div class="sub">교재 연습문제 01~13번 · 사실 15줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
   <div class="box sheet" id="sheet-t9">
     <p class="legend">한 줄 = 문제 하나 이상을 맞히는 사실 · 괄호 = 그 사실로 맞히는 교재 문제 번호 · 많이 나오는 순</p>
-    <div class="grp"><h4>① E-R 모델 · 기본 기호 <span class="ex-t">문제 9개 · 01 · 02 · 05 · 06 · 08① · 08② · 08③ · 09① · 10</span></h4><ul>
-      <li><b>E-R 모델</b> : 현실 세계를 <span class="kw">개체</span>와 관계를 이용하여 <span class="kw">개념적 구조</span>로 표현하는 방법 <small>(01 · 08① · 09① · 10)</small></li>
-      <li><b>특정 DBMS</b> (데이터베이스 관리 프로그램) : E-R 모델은 특정 DBMS를 <span class="kw">고려하지 않는다</span>, 그래서 저장 구조(물리적 설계)도 다루지 않는다 <small>(01 · 10)</small></li>
-      <li><b>개체 기호</b> : <span class="kw">사각형</span> <small>(01 · 02)</small></li>
-      <li><b>관계 기호</b> : <span class="kw">마름모</span> <small>(01 · 02)</small></li>
-      <li><b>속성 기호</b> : <span class="kw">타원</span>, 개체나 관계에 실선으로 연결 <small>(02 · 05)</small></li>
-      <li><b>제안자</b> : 1976년 <span class="kw">피터 첸</span>(Peter Chen) <small>(01)</small></li>
-      <li><b>E-R 다이어그램</b> : 정확하게 말하면 <span class="kw">개체 집합</span>(같은 종류 개체들의 모임)과 관계 타입을 그래픽 기호로 표현한 것 <small>(08③)</small></li>
-      <li><b>개체</b> : 현실 세계에서 저장할 가치가 있는 데이터와 관련된 <span class="kw">독립적 존재</span>, 이름이 명사(의사 · 환자 · 병원 · 학생) <small>(06 · 08②)</small></li>
-      <li><b>E-R 모델의 장점</b> : 개체와 관계로 단순하게 그려 <span class="kw">직관적</span>이고, 사용자와 설계자가 <span class="kw">의사소통</span>하기 좋으며 특정 DBMS에 매이지 않고 테이블로 바꾸기 쉽다 <small>(10)</small></li>
-      <li class="trap"><b>함정</b> : 관계 타입은 삼각형으로 표시 → 관계는 마름모, 삼각형은 기본 기호가 아니다(역삼각형은 일반화) <small>(01 · 02)</small></li>
-      <li class="trap"><b>함정</b> : E-R 모델은 논리적 모델링에 사용 → <b>개념적</b> 모델링, 논리적 모델링은 관계 데이터 모델(테이블)로 한다 <small>(08① · 10)</small></li>
-      <li class="trap"><b>함정</b> : 물리적 존재와 달리 추상적 개념은 개체가 아니다 → 물리적 존재뿐 아니라 <b>추상적 개념</b>(과목, 학과)도 개체 <small>(08②)</small></li>
+    <div class="grp"><h4>① E-R 모델 · 기본 기호 <span class="ex-t">문제 8개 · 01 · 02 · 06 · 08① · 08② · 08⑤ · 09① · 10</span></h4><ul>
+      <li><b>E-R 모델</b> : 개체와 관계로 <span class="kw">개념적 구조</span>를 표현, 특정 DBMS는 <span class="kw">고려 안 함</span> <small>(01 · 08① · 09① · 10)</small> <i>✗ 논리적 모델링에 사용</i></li>
+      <li><b>기호</b> : 개체 = <span class="kw">사각형</span> · 관계 = <span class="kw">마름모</span> · 속성 = <span class="kw">타원</span> <small>(01 · 02 · 05)</small> <i>✗ 관계는 삼각형</i></li>
+      <li><b>개체</b> : 저장할 가치가 있는 <span class="kw">독립적 존재</span>, 명사, 추상적 개념(과목)도 개체 <small>(06 · 08②)</small> <i>✗ 추상적 개념은 개체 아님</i></li>
+      <li><b>관계</b> : 개체 사이 연관성(진료 · 수강), 개체 없이 존재 못 하는 <span class="kw">종속적 존재</span> <small>(06 · 08⑤)</small> <i>✗ 의사 · 환자가 관계</i></li>
     </ul></div>
-    <div class="grp"><h4>② 속성 종류 · 표기 <span class="ex-t">문제 4개 · 03 · 05 · 09② · 11</span></h4><ul>
-      <li><b>유도 속성</b> : 값을 저장하지 않아도 다른 속성 값으로부터 계산될 수 있는 속성(나이), <span class="kw">점선 타원</span> <small>(03 · 05 · 09② · 11)</small></li>
-      <li><b>키 속성</b> : 각 개체를 <span class="kw">유일하게 식별</span>할 수 있는 고유한 값을 갖는 속성(휴대폰번호, 학번), 이름에 <span class="kw">밑줄</span> <small>(03 · 05 · 11)</small></li>
-      <li><b>다중값 속성</b> : 한 개체가 갖는 값이 여러 개인 속성(연락처), <span class="kw">이중 타원</span> <small>(03 · 05 · 11)</small></li>
-      <li><b>복합 속성</b> : 의미적으로 더 작은 단위로 <span class="kw">분해가 가능</span>한 속성(생년월일 → 년 · 월 · 일, 주소 → 시 · 구), 상위 타원에 하위 타원을 실선으로 연결 <small>(03 · 11)</small></li>
-      <li><b>짝이 되는 보통 속성</b> : 단순 속성(더 못 나눔) · 단일값 속성(값 하나) · 저장 속성(실제 값 저장), 기호는 <span class="kw">일반 타원</span> <small>(05 · 11)</small></li>
-      <li class="trap"><b>함정</b> : 키 속성 - 이름 → 이름은 같은 사람이 있을 수 있어 키가 못 된다 <small>(03)</small></li>
-      <li class="trap"><b>함정</b> : 생년월일 - 이중 타원 → 생년월일은 한 사람에게 하나뿐(단일값)이라 이중 타원이 아니다 <small>(05)</small></li>
-      <li class="trap"><b>함정</b> : 다중값 속성 - 점선 타원, 유도 속성 - 이중 타원 → 서로 바뀌었다, <b>다중값 = 이중 · 유도 = 점선</b> <small>(11)</small></li>
+    <div class="grp"><h4>② 속성 종류 · 표기 <span class="ex-t">문제 7개 · 03 · 05 · 08④ · 09② · 11 · 13-1 · 13-2</span></h4><ul>
+      <li><b>유도 속성</b> : 다른 속성으로 계산 가능(나이), <span class="kw">점선 타원</span> <small>(03 · 05 · 09② · 11)</small></li>
+      <li><b>다중값 속성</b> : 값이 여러 개(연락처), <span class="kw">이중 타원</span> <small>(03 · 05 · 11)</small> <i>✗ 다중값 = 점선, 유도 = 이중</i></li>
+      <li><b>키 속성</b> : 개체를 <span class="kw">유일하게 식별</span>(학번), 이름에 <span class="kw">밑줄</span> <small>(03 · 05 · 11)</small> <i>✗ 이름이 키</i></li>
+      <li><b>복합 속성</b> : 더 작은 단위로 <span class="kw">분해 가능</span>(주소 → 시 · 구) <small>(03 · 11)</small></li>
+      <li><b>관계의 속성</b> : 관계를 맺어야 생기는 정보(수강의 학점)는 <span class="kw">관계</span>에 붙인다 <small>(08④ · 13-1 · 13-2)</small></li>
     </ul></div>
-    <div class="grp"><h4>③ 관계 · 관계의 속성 <span class="ex-t">문제 6개 · 06 · 07 · 08④ · 08⑤ · 13-1 · 13-2</span></h4><ul>
-      <li><b>관계의 속성</b> : 관계도 속성을 가질 수 있다, 관계를 맺어야 생기는 정보(수강의 학점, 근무의 근무기간 · 직책)는 <span class="kw">관계의 속성</span> <small>(08④ · 13-1 · 13-2)</small></li>
-      <li><b>관계</b> : 개체와 개체 사이에 맺어지는 연관성, 거래(예약) · 행위(진료 · 상담 · 수강) · 신분(소속)처럼 <span class="kw">~하다</span>로 읽히는 것 <small>(06)</small></li>
-      <li><b>관계의 존재</b> : 관계는 개체 없이는 존재할 수 없는 <span class="kw">종속적 존재</span> <small>(08⑤)</small></li>
-      <li><b>링크</b> (연결선) : 관계(마름모)는 <span class="kw">개체끼리</span> 이어 준다, 속성 — 관계 — 개체로 잇는 것은 틀린 표기 <small>(07)</small> <small>(추론)</small></li>
-      <li><b>옳은 연결</b> : 두 개체 사이에 관계 여러 개, 세 개체를 한 관계로(삼항), 한 개체가 한 관계에 두 번(순환) 모두 <span class="kw">가능</span> <small>(07)</small> <small>(추론)</small></li>
-      <li class="trap"><b>함정</b> : 의사 · 환자 · 병원을 관계 타입으로 고름 → 이들은 개체, 관계 타입은 <b>진료 · 상담 · 예약</b> <small>(06)</small></li>
+    <div class="grp"><h4>③ 카디널리티 · 차수 · 참여 <span class="ex-t">문제 8개 · 04 · 07 · 08⑥ · 09③ · 09⑤ · 12 · 13-1 · 13-2</span></h4><ul>
+      <li><b>관계 카디널리티</b> : 두 개체 집합 간 <span class="kw">사상 형태</span>, 1:1 · 1:N · M:N <small>(04 · 09⑤ · 12 · 13-1 · 13-2)</small></li>
+      <li><b>관계 차수</b> : 참여하는 <span class="kw">개체 타입의 수</span>, 단항(순환) · 이항 · 삼항 <small>(07 · 12)</small> <i>✗ 속성의 수</i></li>
+      <li><b>참여</b> : 전체 = 반드시(최소 1) <span class="kw">이중선</span> · 부분 = 안 해도 됨(최소 0) 단일선 <small>(04 · 08⑥ · 09③ · 13-1 · 13-2)</small></li>
+      <li><b>푸는 순서</b> : 1) 1 · N을 "한쪽 하나에 다른 쪽 여럿"으로 읽기 2) 이중선 쪽은 반드시 참여 3) 보기 대조 <small>(04)</small></li>
     </ul></div>
-    <div class="grp"><h4>④ 관계 카디널리티 · 관계 차수 <span class="ex-t">문제 6개 · 04 · 07 · 09⑤ · 12 · 13-1 · 13-2</span></h4><ul>
-      <li><b>카디널리티 종류</b> : <span class="kw">1:1 · 1:N · M:N</span> <small>(04 · 12 · 13-1 · 13-2)</small></li>
-      <li><b>관계 카디널리티</b> : 관계를 맺는 두 개체 집합 간의 <span class="kw">사상 형태</span>, 한쪽 하나에 상대가 몇 개씩 대응되는지 <small>(09⑤ · 12)</small></li>
-      <li><b>관계 차수</b> : 관계에 참여하는 <span class="kw">개체 타입의 수</span> <small>(07 · 12)</small></li>
-      <li><b>차수 종류</b> : 1개면 <span class="kw">단항(순환)</span>(개체가 자기 자신과 맺음) · 2개면 이항 · 3개면 삼항 <small>(07 · 12)</small></li>
-      <li><b>1 : N 읽기</b> : 동아리 1 : 학생 N = 동아리 하나에 학생 여럿, <span class="kw">학생 한 명은 동아리 하나</span>에만 <small>(04)</small></li>
-      <li class="trap"><b>함정</b> : 관계 차수 = 관계가 가진 속성의 수 → 참여하는 <b>개체 타입의 수</b> <small>(12)</small></li>
-      <li class="trap"><b>함정</b> : 1:1 · 1:N · M:N을 차수로, 단항 · 이항 · 삼항을 카디널리티로, 전체 · 부분 참여를 카디널리티로 설명 → 셋은 서로 다른 것(카디널리티 · 차수 · 참여) <small>(09⑤ · 12)</small></li>
-    </ul></div>
-    <div class="grp"><h4>⑤ 참여 · 약개체 · 일반화 <span class="ex-t">문제 6개 · 04 · 08⑥ · 09③ · 09④ · 13-1 · 13-2</span></h4><ul>
-      <li><b>전체 참여</b> : 반드시 관계를 맺어야 함(최소 1개), <span class="kw">이중선</span> <small>(04 · 09③ · 13-1 · 13-2)</small></li>
-      <li><b>부분 참여</b> (선택적 참여) : 관계를 맺지 않을 수도 있음(최소 0개), <span class="kw">단일 실선</span> <small>(04 · 08⑥)</small></li>
-      <li><b>푸는 순서</b> : 1) 숫자 1 · N을 "한쪽 하나에 다른 쪽 여럿" 문장으로 바꾼다 2) 이중선이면 그 개체는 반드시 참여, 단일선이면 참여 안 해도 됨 3) 보기를 하나씩 대조 <small>(04)</small></li>
-      <li><b>약개체</b> : 자신을 고유하게 식별할 수 있는 속성을 갖지 못해 <span class="kw">강개체에 종속</span>되는 개체 <small>(09③)</small></li>
-      <li><b>강개체 · 약개체 사이 관계</b> : 보통 일대다의 <span class="kw">식별</span> 관계 <small>(09③)</small></li>
-      <li><b>약개체의 참여</b> : 강개체 없이 존재할 수 없어 관계에 <span class="kw">전체</span> 참여 <small>(09③)</small></li>
-      <li><b>일반화 관계</b> (상위-하위) : <span class="kw">IS-A 관계</span>라고도 하며 <span class="kw">역삼각형</span>으로 표현 <small>(09④)</small></li>
-    </ul></div>
-    <div class="grp"><h4>⑥ 요구명세서 → E-R 다이어그램 <span class="ex-t">문제 2개 · 13-1 · 13-2</span></h4><ul>
-      <li><b>푸는 순서</b> : 1) 고유한 번호를 가진 명사 = 개체(사각형) 2) 그 개체의 정보 = 속성(타원) 3) 동사(소속된다 · 근무했던 · 수강한다 · 강의한다 · 지도한다) = 관계(마름모) 4) 카디널리티 정하기 5) "1명 이상 · 반드시 · 오직"이면 이중선 6) 관계를 맺어야 생기는 정보는 관계에 붙이기 <small>(13-1 · 13-2)</small></li>
-      <li><b>키 고르기</b> : "<span class="kw">고유한 · 유일한</span>"이 붙은 번호가 키, 이름 · 부서이름은 겹칠 수 있어 키가 아니다 <small>(13-1 · 13-2)</small></li>
-      <li><b>카디널리티 정하기</b> : 양쪽 다 "여러"면 M:N, 한쪽만 "여러"면 1:N, 양쪽 다 "오직 한"이면 <span class="kw">1:1</span> <small>(13-1 · 13-2)</small></li>
-      <li><b>개체(키)</b> : 직원(<span class="kw">사번</span>) · 부서(부서번호) · 학생(학번) · 교수(교수번호) · 과목(과목번호) <small>(13-1 · 13-2)</small> <small>(추론)</small></li>
-      <li><b>[회사] 소속</b> : 부서 1 : 직원 N, 양쪽 모두 <span class="kw">이중선</span>(부서는 1명 이상, 직원은 한 부서에 반드시) <small>(13-1)</small> <small>(추론)</small></li>
-      <li><b>[회사] 근무(과거)</b> : 직원 <span class="kw">M : 부서 N</span>, 근무기간 · 직책은 관계의 속성 <small>(13-1)</small> <small>(추론)</small></li>
-      <li><b>[대학] 수강</b> : 학생 <span class="kw">M : 과목 N</span>, 학기 · 학점은 관계의 속성 <small>(13-2)</small> <small>(추론)</small></li>
-      <li><b>[대학] 강의</b> : 교수 <span class="kw">1 : 과목 N</span>, 과목 쪽 이중선, 강의시간 · 강의장소는 관계의 속성 <small>(13-2)</small> <small>(추론)</small></li>
-      <li><b>[대학] 지도</b> : 교수 1 : 학생 1, 양쪽 모두 "한 명만"이라 <span class="kw">1:1</span> <small>(13-2)</small> <small>(추론)</small></li>
-      <li class="trap"><b>함정</b> : 소속 · 근무기간을 개체로 그림 → 소속은 동사라 관계(마름모), 근무기간 · 직책은 관계의 속성 <small>(13-1)</small> <small>(추론)</small></li>
+    <div class="grp"><h4>④ 약개체 · 일반화 · 요구명세서 풀기 <span class="ex-t">문제 4개 · 09③ · 09④ · 13-1 · 13-2</span></h4><ul>
+      <li><b>약개체 · 일반화</b> : 약개체 = <span class="kw">강개체에 종속</span>(전체 참여) · 일반화 = IS-A, <span class="kw">역삼각형</span> <small>(09③ · 09④)</small></li>
+      <li><b>푸는 순서</b> : 고유번호 명사 = 개체(번호가 키) · 동사 = 관계 · "여러/오직 한"으로 카디널리티 · "반드시"면 이중선 <small>(13-1 · 13-2)</small></li>
     </ul></div>
     <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
   </div>
+  <details class="ref"><summary>나머지 (문제 하나에만 나오는 것 · 상식으로 걸러지는 것) <small>20줄</small></summary><div class="ref-body"><ul>
+    <li><b>제안자</b> : 1976년 <span class="kw">피터 첸</span>(Peter Chen) <small>(01)</small></li>
+    <li><b>E-R 다이어그램</b> : 정확하게 말하면 <span class="kw">개체 집합</span>(같은 종류 개체들의 모임)과 관계 타입을 그래픽 기호로 표현한 것 <small>(08③)</small></li>
+    <li><b>E-R 모델의 장점</b> : 개체와 관계로 단순하게 그려 <span class="kw">직관적</span>이고, 사용자와 설계자가 <span class="kw">의사소통</span>하기 좋으며 특정 DBMS에 매이지 않고 테이블로 바꾸기 쉽다 <small>(10)</small></li>
+    <li><b>속성 기호</b> : <span class="kw">타원</span>, 개체나 관계에 실선으로 연결 <small>(02 · 05)</small></li>
+    <li><b>짝이 되는 보통 속성</b> : 단순 속성(더 못 나눔) · 단일값 속성(값 하나) · 저장 속성(실제 값 저장), 기호는 <span class="kw">일반 타원</span> <small>(05 · 11)</small></li>
+    <li><b>복합 속성 기호</b> : 상위 타원에 하위 타원을 실선으로 연결(생년월일 → 년 · 월 · 일) <small>(03 · 11)</small></li>
+    <li class="trap"><b>함정</b> : 생년월일 - 이중 타원 → 생년월일은 한 사람에게 하나뿐(단일값)이라 이중 타원이 아니다 <small>(05)</small></li>
+    <li><b>링크</b> (연결선) : 관계(마름모)는 <span class="kw">개체끼리</span> 이어 준다, 속성 — 관계 — 개체로 잇는 것은 틀린 표기 <small>(07)</small> <small>(추론)</small></li>
+    <li><b>옳은 연결</b> : 두 개체 사이에 관계 여러 개, 세 개체를 한 관계로(삼항), 한 개체가 한 관계에 두 번(순환) 모두 <span class="kw">가능</span> <small>(07)</small> <small>(추론)</small></li>
+    <li><b>1 : N 읽기</b> : 동아리 1 : 학생 N = 동아리 하나에 학생 여럿, <span class="kw">학생 한 명은 동아리 하나</span>에만 <small>(04)</small></li>
+    <li class="trap"><b>함정</b> : 1:1 · 1:N · M:N을 차수로, 단항 · 이항 · 삼항을 카디널리티로, 전체 · 부분 참여를 카디널리티로 설명 → 셋은 서로 다른 것(카디널리티 · 차수 · 참여) <small>(09⑤ · 12)</small></li>
+    <li><b>강개체 · 약개체 사이 관계</b> : 보통 일대다의 <span class="kw">식별</span> 관계 <small>(09③)</small></li>
+    <li><b>요구명세서 푸는 순서(전체)</b> : 1) 고유한 번호를 가진 명사 = 개체(사각형) 2) 그 개체의 정보 = 속성(타원) 3) 동사(소속된다 · 근무했던 · 수강한다 · 강의한다 · 지도한다) = 관계(마름모) 4) 카디널리티 정하기 5) "1명 이상 · 반드시 · 오직"이면 이중선 6) 관계를 맺어야 생기는 정보는 관계에 붙이기 <small>(13-1 · 13-2)</small></li>
+    <li><b>키 고르기</b> : "<span class="kw">고유한 · 유일한</span>"이 붙은 번호가 키, 이름 · 부서이름은 겹칠 수 있어 키가 아니다 <small>(13-1 · 13-2)</small></li>
+    <li><b>카디널리티 정하기</b> : 양쪽 다 "여러"면 M:N, 한쪽만 "여러"면 1:N, 양쪽 다 "오직 한"이면 <span class="kw">1:1</span> <small>(13-1 · 13-2)</small></li>
+    <li><b>개체(키)</b> : 직원(<span class="kw">사번</span>) · 부서(부서번호) · 학생(학번) · 교수(교수번호) · 과목(과목번호) <small>(13-1 · 13-2)</small> <small>(추론)</small></li>
+    <li><b>[회사] 소속 · 근무(과거)</b> : 소속 = 부서 1 : 직원 N, 양쪽 모두 <span class="kw">이중선</span> · 근무 = 직원 <span class="kw">M : 부서 N</span>, 근무기간 · 직책은 관계의 속성 <small>(13-1)</small> <small>(추론)</small></li>
+    <li class="trap"><b>함정</b> : 소속 · 근무기간을 개체로 그림 → 소속은 동사라 관계(마름모), 근무기간 · 직책은 관계의 속성 <small>(13-1)</small> <small>(추론)</small></li>
+    <li><b>[대학] 수강 · 강의</b> : 수강 = 학생 <span class="kw">M : 과목 N</span>, 학기 · 학점은 관계의 속성 · 강의 = 교수 <span class="kw">1 : 과목 N</span>, 과목 쪽 이중선, 강의시간 · 강의장소는 관계의 속성 <small>(13-2)</small> <small>(추론)</small></li>
+    <li><b>[대학] 지도</b> : 교수 1 : 학생 1, 양쪽 모두 "한 명만"이라 <span class="kw">1:1</span> <small>(13-2)</small> <small>(추론)</small></li>
+  </ul></div></details>
   <div class="next"><label><input type="checkbox" data-done="t9">다 외웠어요</label></div>
 </section>
 
 <section class="ch" id="t12">
   <div class="ch-head"><span class="ch-num">12장</span>
-    <div><h2>CH12 빅데이터 · NoSQL · 문제로 뽑은 이론</h2><div class="sub">교재 연습문제 01~18번 · 사실 57줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
+    <div><h2>CH12 빅데이터 · NoSQL · 문제로 뽑은 이론</h2><div class="sub">교재 연습문제 01~18번 · 사실 14줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
   <div class="box sheet" id="sheet-t12">
     <p class="legend">한 줄 = 문제 하나 이상을 맞히는 사실 · 괄호 = 그 사실로 맞히는 교재 문제 번호 · 많이 나오는 순</p>
     <div class="grp"><h4>① NoSQL · SQL과 비교 <span class="ex-t">문제 7개 · 11 · 12 · 15 · 16③ · 16④ · 17④ · 18</span></h4><ul>
-      <li><b>NoSQL</b> : 'Not Only SQL' 또는 'Non SQL'의 줄임말, 'SQL 이외에도 사용 가능한' <span class="kw">비관계형</span> 데이터베이스 <small>(15 · 18)</small></li>
-      <li><b>SQL과 NoSQL의 관계</b> : <span class="kw">상호 보완적</span>, 다른 하나를 대체하는 개념이 아니다 <small>(16③ · 18)</small></li>
-      <li><b>스케일 아웃</b> (수평적 확장) : 저가의 서버라도 서버를 더 추가해 묶어 분산 병렬 처리로 용량을 키우는 방식, NoSQL의 확장 방식 <small>(17④ · 18)</small></li>
-      <li><b>스케일 업</b> (수직적 확장) : 서버 한 대의 성능을 높이는 방식, SQL 데이터베이스가 주로 쓰는 방식 <small>(17④ · 18)</small></li>
-      <li><b>NoSQL의 장점</b> : <span class="kw">유연성 · 확장성 · 경제성 · 가용성</span> (유 · 확 · 경 · 가) <small>(11)</small></li>
-      <li><b>유연성</b> : 비고정 스키마(테이블 구조를 미리 정하지 않음)라 반정형 · 비정형 데이터도 자유로운 형식으로 저장 <small>(11 · 18)</small></li>
-      <li><b>경제성</b> : 오픈소스라 무료로 쓰고, <span class="kw">저가의 서버</span>를 추가해 확장하니 경제적 <small>(11)</small></li>
-      <li><b>가용성</b> : 데이터 사본을 <span class="kw">자동 복제</span>해서 서버 일부가 고장 나도 서비스가 중단 없이 수행 <small>(11 · 18)</small></li>
-      <li><b>NoSQL 4가지 유형</b> : 키-값 · 문서 · 컬럼 패밀리 · <span class="kw">그래프</span> 데이터베이스 (키 · 문 · 컬 · 그) <small>(12)</small></li>
-      <li><b>키-값 데이터베이스</b> : NoSQL 데이터베이스 중 <span class="kw">가장 간단하고 기본적인</span> 형태, 키 하나로 값 하나를 꺼낸다 <small>(16④)</small></li>
-      <li><b>그래프 데이터베이스</b> : 객체는 <span class="kw">노드</span>, 객체 사이 연결 관계는 링크로 저장 <small>(12)</small></li>
-      <li><b>SQL 데이터베이스</b> : 미리 정한 <span class="kw">고정 스키마</span> 테이블에 정형 데이터 저장, ACID(트랜잭션 4가지 성질)로 일관성 보장 <small>(18)</small></li>
+      <li><b>NoSQL</b> : 'Not Only SQL', <span class="kw">비관계형</span> DB · SQL과 <span class="kw">상호 보완적</span>(대체 아님) <small>(15 · 16③ · 18)</small> <i>✗ 관계형 · 무조건 NoSQL로 변경</i></li>
+      <li><b>스케일 아웃</b> : 저가 서버를 더 추가해 분산 · NoSQL ↔ <b>스케일 업</b> : 서버 한 대 성능 높이기 · SQL <small>(17④ · 18)</small></li>
+      <li><b>NoSQL 장점</b> : 유연성 · 확장성 · <span class="kw">경제성</span> · 가용성 (유 · 확 · 경 · 가) <small>(11)</small> <i>✗ 비경제성</i></li>
+      <li><b>유연성 · 가용성</b> : 비고정 스키마라 반정형 · 비정형 저장 · 사본 <span class="kw">자동 복제</span>로 중단 없음 <small>(11 · 18)</small></li>
+      <li><b>NoSQL 4유형</b> : 키-값(가장 간단) · 문서 · 컬럼 패밀리 · <span class="kw">그래프</span>(노드 · 링크) <small>(12 · 16④)</small> <i>✗ 그래픽</i></li>
       <li><b>18번 답 쓰는 순서</b> : 1) SQL은 관계형 · 고정 스키마 · 정형 · ACID · 수직 확장 2) NoSQL은 비관계형 · 유연한 스키마 · 반정형/비정형 · 수평 확장 · 자동 복제 3) 둘은 상호 보완 <small>(18)</small></li>
-      <li class="trap"><b>함정</b> : 비경제성 → <b>경제성</b>이 장점 <small>(11)</small></li>
-      <li class="trap"><b>함정</b> : 그래픽 데이터베이스 → <b>그래프</b> 데이터베이스, 한 글자 차이 <small>(12)</small></li>
-      <li class="trap"><b>함정</b> : NoSQL은 관계형 데이터베이스 → <b>비관계형</b> 데이터베이스 <small>(15)</small></li>
-      <li class="trap"><b>함정</b> : 처리 속도 · 저장 용량을 생각하면 무조건 NoSQL로 변경 → 상호 보완이라 데이터 성격에 맞게 <b>골라 쓴다</b> <small>(16③)</small></li>
     </ul></div>
-    <div class="grp"><h4>② 빅데이터 특성 · 데이터 과학 <span class="ex-t">문제 5개 · 01 · 02 · 03 · 08 · 17①</span></h4><ul>
-      <li><b>빅데이터 기본 특성</b> (3V) : <span class="kw">규모 · 다양성 · 속도</span> (Volume · Variety · Velocity, 규 · 다 · 속) <small>(03 · 08)</small></li>
-      <li><b>빅데이터가 부각된 이유</b> : 디지털 정보량의 급격한 <span class="kw">증가</span>, 클라우드 서비스 · 사물 인터넷(IoT) · 소셜 미디어가 데이터를 늘림 <small>(01)</small></li>
-      <li><b>데이터 과학</b> : 수집된 빅데이터로부터 <span class="kw">새로운 의미와 가치</span>를 찾아내는 모든 작업 과정과 기술, 데이터에서 정보 · 지식 · 지혜를 추출하는 학문 <small>(02)</small></li>
-      <li><b>데이터 과학에 필요한 지식</b> : 프로그래밍 기술 외에 수학 · 통계학 · 업무 영역에 대한 이해 <small>(02)</small></li>
-      <li><b>DIKW 피라미드</b> : 아래부터 데이터 · 정보 · 지식 · 지혜 네 단계 <small>(17①)</small></li>
-      <li><b>단계 올리는 말</b> : 상관관계를 분석하면 정보, 정보를 조직화하면 지식, 지식을 구조화하면 <span class="kw">지혜</span> <small>(17①)</small></li>
-      <li class="trap"><b>함정</b> : 데이터 축적량 감소 → 정보량 <b>증가</b>가 이유 <small>(01)</small></li>
-      <li class="trap"><b>함정</b> : 데이터 과학은 비정형 데이터만 분석 → 정형 · 반정형 · 비정형 <b>모두</b> 분석 <small>(02)</small></li>
-      <li class="trap"><b>함정</b> : 일관성 · 실시간성도 주요 특성 → 3V에 없다 (더 붙이면 가치 · 정확성) <small>(03 · 08)</small></li>
+    <div class="grp"><h4>② 빅데이터 특성 · 데이터 과학 <span class="ex-t">문제 4개 · 02 · 03 · 08 · 17①</span></h4><ul>
+      <li><b>빅데이터 3V</b> : <span class="kw">규모 · 다양성 · 속도</span> (규 · 다 · 속) <small>(03 · 08)</small> <i>✗ 일관성 · 실시간성</i></li>
+      <li><b>데이터 과학</b> : 빅데이터에서 <span class="kw">새로운 의미와 가치</span>를 찾는 과정 · 기술, 정형 · 반정형 · 비정형 모두 <small>(02)</small></li>
+      <li><b>DIKW</b> : 데이터 → 정보(상관관계 분석) → 지식(조직화) → <span class="kw">지혜</span>(구조화) <small>(17①)</small></li>
     </ul></div>
     <div class="grp"><h4>③ 데이터 유형 · 저장 방식 <span class="ex-t">문제 4개 · 04 · 05 · 10 · 16②</span></h4><ul>
-      <li><b>비정형 데이터</b> : 음성 · 동영상 · 블로그 · SNS 메시지처럼 <span class="kw">정해진 형식이나 구조가 없는</span> 데이터 <small>(04 · 05)</small></li>
-      <li><b>반정형 데이터</b> : 구조 정보를 데이터와 함께 제공하는 데이터, 예) <span class="kw">XML · JSON</span> · 웹로그 <small>(05)</small></li>
-      <li><b>정형 데이터</b> : 정해진 형식과 구조에 따라 고정된 필드에 저장되는 데이터 <small>(04)</small></li>
-      <li><b>스키마-프리</b> : 스키마(미리 정한 구조)가 없어도 된다는 NoSQL 쪽 성질, 데이터 유형 이름이 아니다 <small>(04)</small></li>
-      <li><b>빅데이터 저장 방식</b> : <span class="kw">SQL 데이터베이스 · NoSQL 데이터베이스 · 분산 파일 시스템</span> 3가지 <small>(10)</small></li>
-      <li><b>유형별 저장</b> : 정형은 SQL DB, 반정형은 <span class="kw">SQL DB 또는 NoSQL DB</span>, 비정형은 NoSQL DB나 분산 파일 시스템 <small>(16② · 10)</small></li>
-      <li class="trap"><b>함정</b> : 블로그는 반정형 → 블로그는 <b>비정형</b> <small>(05)</small></li>
-      <li class="trap"><b>함정</b> : 메모리 데이터베이스도 저장 방식 → 교재 3가지에 <b>없다</b> <small>(10)</small></li>
+      <li><b>데이터 유형</b> : 정형 = 고정 필드 · 반정형 = <span class="kw">XML · JSON</span> · 비정형 = 형식 없음(음성 · 동영상 · 블로그 · SNS) <small>(04 · 05)</small> <i>✗ 블로그는 반정형</i></li>
+      <li><b>빅데이터 저장 방식</b> : <span class="kw">SQL DB · NoSQL DB · 분산 파일 시스템</span>, 반정형은 SQL 또는 NoSQL <small>(10 · 16②)</small></li>
     </ul></div>
-    <div class="grp"><h4>④ 하둡 · 맵리듀스 <span class="ex-t">문제 3개 · 09 · 16① · 17③</span></h4><ul>
-      <li><b>맵리듀스</b> (MapReduce) : 대용량 데이터의 분산 병렬처리를 위해 <span class="kw">구글</span>에서 만든 소프트웨어 프레임워크 <small>(09)</small></li>
-      <li><b>맵리듀스 처리 단계</b> : 맵(map) · 셔플(shuffle) · 리듀스(reduce) 순서 <small>(09)</small></li>
-      <li><b>하둡</b> : 빅데이터 기술에서 가장 중요한 요소로 <span class="kw">빅데이터 생태계의 중심</span> <small>(16①)</small></li>
-      <li><b>하둡 에코시스템</b> : 하둡 프레임워크를 이루고 있는 다양한 <span class="kw">서브 프로젝트들의 모임</span> <small>(17③)</small></li>
-      <li><b>하둡 분산파일 시스템</b> (HDFS) : 데이터를 여러 서버에 나눠 <span class="kw">저장</span>하는 부품, 처리 프레임워크가 아니다 <small>(09 · 17③)</small></li>
-      <li><b>하이브 · 피그</b> : 하둡 위에서 쓰는 조회 · 처리 도구(에코시스템의 서브 프로젝트), 구글이 만든 프레임워크가 아니다 <small>(09)</small></li>
+    <div class="grp"><h4>④ 하둡 · 정제 · ETL <span class="ex-t">문제 5개 · 07 · 09 · 16① · 17② · 17③</span></h4><ul>
+      <li><b>맵리듀스</b> : 분산 병렬처리용 <span class="kw">구글</span> 프레임워크, 맵 → 셔플 → 리듀스 <small>(09)</small> <i>✗ HDFS · 하이브 · 피그</i></li>
+      <li><b>하둡</b> : <span class="kw">빅데이터 생태계의 중심</span> · 하둡 에코시스템 = 서브 프로젝트들의 모임 <small>(16① · 17③)</small></li>
+      <li><b>정제 대상</b> : <span class="kw">결측값</span> · 이상값 · 잡음 · <b>ETL</b> : 추출 · 변환 · 적재, 통일된 형태로 변환 <small>(07 · 17②)</small></li>
     </ul></div>
-    <div class="grp"><h4>⑤ 수집 · 정제 · ETL <span class="ex-t">문제 3개 · 06 · 07 · 17②</span></h4><ul>
-      <li><b>텍스트 데이터 수집 기술</b> : 웹 <span class="kw">크롤링</span> · 웹 스크래핑 · 웹 로그 수집 <small>(06)</small></li>
-      <li><b>데이터 정제 대상</b> : <span class="kw">결측값</span>(빠진 값) · 이상값(튀는 값) · 잡음 <small>(07)</small></li>
-      <li><b>ETL</b> : 추출(Extract) · 변환(Transformation) · 적재(Load), 수집된 데이터를 분석이 쉽도록 <span class="kw">통일된 형태로 변환</span>하는 과정 <small>(17②)</small></li>
-      <li class="trap"><b>함정</b> : 의사결정 나무는 수집 기술 → 데이터 마이닝(<b>분석</b>) 알고리즘 <small>(06)</small></li>
-      <li class="trap"><b>함정</b> : 실측값도 정제 대상 → 제대로 잰 값이라 <b>대상 아님</b> <small>(07)</small></li>
-      <li class="trap"><b>함정</b> : 통일된 형태로 변환하는 과정은 데이터 정제 → <b>ETL</b> (정제는 문제 있는 값 고치기) <small>(17②)</small></li>
-    </ul></div>
-    <div class="grp"><h4>⑥ 아직 안 나간 부분(마이닝 · 시각화, 12/1까지) <span class="ex-t">문제 5개 · 13 · 14 · 16⑤ · 17⑤ · 17⑥</span></h4><ul>
+    <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
+  </div>
+  <details class="ref"><summary>나머지 (아직 안 나간 부분 · 문제 하나에만 나오는 것 · 상식으로 걸러지는 것) <small>38줄</small></summary><div class="ref-body">
+    <h4>아직 안 나간 부분 (마이닝 · 시각화, 12/1까지) · 13 · 14 · 16⑤ · 17⑤ · 17⑥</h4><ul>
       <li><b>오피니언 마이닝</b> : 주관적인 의견이 포함된 데이터로부터 사용자의 의견과 <span class="kw">감정 패턴</span>을 분석하는 기법 <small>(14)</small></li>
       <li><b>오피니언 마이닝의 다른 이름</b> : 긍정적인지 부정적인지 분석할 수 있어 <span class="kw">감성 분석</span> <small>(14)</small></li>
       <li><b>오피니언 마이닝이 하는 일</b> : 웹사이트나 소셜 미디어의 여론이나 의견을 분석하여 객관적 정보로 재가공 <small>(14)</small></li>
@@ -634,9 +533,37 @@ body.wr-only .cloze-box>p.rv-d{display:none}
       <li><b>연관 분석</b> : 확률적인 발생 빈도로 인과 · 종속 관계 등 연관성을 파악, <span class="kw">패턴 분석</span>이라고도 하는 가장 대표적인 마이닝 기법 <small>(13)</small></li>
       <li><b>예측에 쓰는 기법</b> : 장바구니 분석 · 의사결정나무 · <span class="kw">신경망 모델</span> · 시계열 분석 <small>(16⑤)</small></li>
       <li><b>인포그래픽</b> : <span class="kw">정보</span>(information)와 그래픽(graphic)의 합성어, 분석 결과를 그래픽과 텍스트로 시각적으로 표현 <small>(17⑥)</small></li>
-    </ul></div>
-    <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
-  </div>
+    </ul>
+    <h4>나머지</h4><ul>
+      <li><b>NoSQL</b> : 'Not Only SQL' 또는 'Non SQL'의 줄임말, 'SQL 이외에도 사용 가능한' <span class="kw">비관계형</span> 데이터베이스 <small>(15 · 18)</small></li>
+      <li><b>스케일 아웃</b> (수평적 확장) : 저가의 서버라도 서버를 더 추가해 묶어 분산 병렬 처리로 용량을 키우는 방식, NoSQL의 확장 방식 <small>(17④ · 18)</small></li>
+      <li><b>스케일 업</b> (수직적 확장) : 서버 한 대의 성능을 높이는 방식, SQL 데이터베이스가 주로 쓰는 방식 <small>(17④ · 18)</small></li>
+      <li><b>경제성</b> : 오픈소스라 무료로 쓰고, <span class="kw">저가의 서버</span>를 추가해 확장하니 경제적 <small>(11)</small></li>
+      <li><b>키-값 데이터베이스</b> : NoSQL 데이터베이스 중 <span class="kw">가장 간단하고 기본적인</span> 형태, 키 하나로 값 하나를 꺼낸다 <small>(16④)</small></li>
+      <li><b>그래프 데이터베이스</b> : 객체는 <span class="kw">노드</span>, 객체 사이 연결 관계는 링크로 저장 <small>(12)</small></li>
+      <li><b>SQL 데이터베이스</b> : 미리 정한 <span class="kw">고정 스키마</span> 테이블에 정형 데이터 저장, ACID(트랜잭션 4가지 성질)로 일관성 보장 <small>(18)</small></li>
+      <li class="trap"><b>함정</b> : 처리 속도 · 저장 용량을 생각하면 무조건 NoSQL로 변경 → 상호 보완이라 데이터 성격에 맞게 <b>골라 쓴다</b> <small>(16③)</small></li>
+      <li><b>빅데이터가 부각된 이유</b> : 디지털 정보량의 급격한 <span class="kw">증가</span>, 클라우드 서비스 · 사물 인터넷(IoT) · 소셜 미디어가 데이터를 늘림 <small>(01)</small></li>
+      <li class="trap"><b>함정</b> : 데이터 축적량 감소 → 정보량 <b>증가</b>가 이유 <small>(01)</small></li>
+      <li><b>데이터 과학</b> : 수집된 빅데이터로부터 <span class="kw">새로운 의미와 가치</span>를 찾아내는 모든 작업 과정과 기술, 데이터에서 정보 · 지식 · 지혜를 추출하는 학문 <small>(02)</small></li>
+      <li><b>데이터 과학에 필요한 지식</b> : 프로그래밍 기술 외에 수학 · 통계학 · 업무 영역에 대한 이해 <small>(02)</small></li>
+      <li class="trap"><b>함정</b> : 일관성 · 실시간성도 주요 특성 → 3V에 없다 (더 붙이면 가치 · 정확성) <small>(03 · 08)</small></li>
+      <li><b>비정형 데이터</b> : 음성 · 동영상 · 블로그 · SNS 메시지처럼 <span class="kw">정해진 형식이나 구조가 없는</span> 데이터 <small>(04 · 05)</small></li>
+      <li><b>반정형 데이터</b> : 구조 정보를 데이터와 함께 제공하는 데이터, 예) <span class="kw">XML · JSON</span> · 웹로그 <small>(05)</small></li>
+      <li><b>스키마-프리</b> : 스키마(미리 정한 구조)가 없어도 된다는 NoSQL 쪽 성질, 데이터 유형 이름이 아니다 <small>(04)</small></li>
+      <li><b>유형별 저장</b> : 정형은 SQL DB, 반정형은 <span class="kw">SQL DB 또는 NoSQL DB</span>, 비정형은 NoSQL DB나 분산 파일 시스템 <small>(16② · 10)</small></li>
+      <li class="trap"><b>함정</b> : 메모리 데이터베이스도 저장 방식 → 교재 3가지에 <b>없다</b> <small>(10)</small></li>
+      <li><b>하둡 분산파일 시스템</b> (HDFS) : 데이터를 여러 서버에 나눠 <span class="kw">저장</span>하는 부품, 처리 프레임워크가 아니다 <small>(09 · 17③)</small></li>
+      <li><b>하이브 · 피그</b> : 하둡 위에서 쓰는 조회 · 처리 도구(에코시스템의 서브 프로젝트), 구글이 만든 프레임워크가 아니다 <small>(09)</small></li>
+      <li><b>텍스트 데이터 수집 기술</b> : 웹 <span class="kw">크롤링</span> · 웹 스크래핑 · 웹 로그 수집 <small>(06)</small></li>
+      <li class="trap"><b>함정</b> : 의사결정 나무는 수집 기술 → 데이터 마이닝(<b>분석</b>) 알고리즘 <small>(06)</small></li>
+      <li><b>데이터 정제 대상</b> : <span class="kw">결측값</span>(빠진 값) · 이상값(튀는 값) · 잡음 <small>(07)</small></li>
+      <li class="trap"><b>함정</b> : 실측값도 정제 대상 → 제대로 잰 값이라 <b>대상 아님</b> <small>(07)</small></li>
+      <li class="trap"><b>함정</b> : 통일된 형태로 변환하는 과정은 데이터 정제 → <b>ETL</b> (정제는 문제 있는 값 고치기) <small>(17②)</small></li>
+      <li><b>하둡 에코시스템</b> : 하둡 프레임워크를 이루고 있는 다양한 <span class="kw">서브 프로젝트들의 모임</span> <small>(17③)</small></li>
+      <li><b>DIKW 피라미드</b> : 아래부터 데이터 · 정보 · 지식 · 지혜 네 단계 <small>(17①)</small></li>
+    </ul>
+  </div></details>
   <div class="next"><label><input type="checkbox" data-done="t12">다 외웠어요</label></div>
 </section>
 </main>
