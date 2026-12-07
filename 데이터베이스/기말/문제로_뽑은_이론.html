@@ -424,7 +424,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
     <li><b>한 묶음</b> : 함수 종속성 · 데이터 이상 · 정규화는 한 이야기, <span class="kw">외부 조인</span>은 SQL 연산이라 연관성이 가장 적다 <small>(01)</small></li>
     <li><b>J → M (J는 키 아님)</b> : 결정자가 키의 일부가 아니니 <b>이행 종속</b> 재료 <small>(17)</small></li>
     <li><b>2NF</b> : 복합키여도 <b>부분 종속만 없으면</b> 2NF <small>(10)</small> <small>(추론)</small></li>
-    <li><b>16번 주문</b> : 기본키 일부인 도서명 → 도서유형이 <span class="kw">부분 종속</span>이라 제1정규형, 도서명 → 도서유형 → 가격이 이행 종속 <small>(16①)</small></li>
+    <li><b>16번 주문</b> : 키 {장바구니번호, 도서명, 저자명}의 일부가 결정하는 도서명 → 도서유형 · {도서명, 저자명} → 출판사가 <span class="kw">부분 종속</span>이라 제1정규형, 도서명 → 도서유형 → 가격이 이행 종속 <small>(16①)</small></li>
     <li><b>16번 최종 스키마</b> : 주문([장바구니번호, 도서명, 저자명], 주문수량) · 도서([도서명, 저자명], 출판사) · 도서분류([도서명], 도서유형) · <span class="kw">유형가격([도서유형], 가격)</span> 4개 <small>(16②)</small> <small>(추론)</small></li>
     <li><b>17번 R</b> : H나 I 혼자 결정하는 속성이 없어 부분 종속 없음, J → M · K → N · L → O가 이행 종속이라 <span class="kw">제2정규형</span> <small>(17)</small></li>
     <li><b>18번 수강</b> : (취미)는 여러 값이라 <span class="kw">1NF 위반</span>으로 먼저 떼고, 학번 → 단과대학이름 → 학장이름 이행 종속을 떼어 학생 · 단과대학 · 취미 · 교양과목 · 수강 5개 <small>(18)</small> <small>(추론)</small></li>
