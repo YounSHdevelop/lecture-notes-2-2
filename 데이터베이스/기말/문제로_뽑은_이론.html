@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>데이터베이스 · 기말 문제로 뽑은 이론 (CH07 · CH08 · CH09 · CH12)</title>
+<title>데이터베이스 · 기말 문제로 뽑은 이론 (CH07 · CH08 · CH09 · CH10 · CH12)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* study-html v3 · 교수님 설명을 다시 듣는 페이지 — 모든 수업 파일이 이 블록을 바이트 동일하게 공유한다 */
@@ -311,7 +311,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
 
 <main class="wrap">
   <div class="hero">
-    <div class="eyebrow">기말고사 대비 · 교재 연습문제에서 거꾸로 뽑은 이론 · CH07 · CH08 · CH09 · CH12</div>
+    <div class="eyebrow">기말고사 대비 · 교재 연습문제에서 거꾸로 뽑은 이론 · CH07 · CH08 · CH09 · CH10 · CH12</div>
     <h1>문제를 맞히는 데 필요한 것만, 겹치는 건 한 줄로</h1>
     <p class="lead">교재 연습문제 문제 · 보기 · 정답을 하나씩 보고, 그 문제를 맞히는 데 쓰이는 사실만 뽑았어요. 여러 문제에 반복해서 나오는 사실은 한 줄로 합치고, 줄 끝 괄호에 그 사실로 맞히는 문제 번호를 달았어요. 많이 나오는 것부터, 장마다 15줄 이하로 줄였어요. 문제 하나에만 나오는 것은 장 끝 접힌 칸에 있어요.</p>
     <div class="goal">
@@ -321,12 +321,12 @@ body.wr-only .cloze-box>p.rv-d{display:none}
         <li>○× 문장을 보고 맞는지 바로 판단할 수 있다</li>
         <li>실행 순서 · 정규형 판별 · 3NF 분해 · E-R 그리기를 푸는 순서대로 풀 수 있다</li>
       </ol>
-      <div class="time">외울 줄 59줄(장당 15줄 이하) · 장 4개 · 나머지는 장마다 접힌 칸 · 키워드 가리기로 확인 → <a href="CBT.html">CBT</a>로 바로 풀어 보기</div>
+      <div class="time">외울 줄 74줄(장당 15줄 이하) · 장 5개 · 나머지는 장마다 접힌 칸 · 키워드 가리기로 확인 → <a href="CBT.html">CBT</a>로 바로 풀어 보기</div>
     </div>
     <div class="exam">
       <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.4L12 18l-6.5 3.8 1.7-7.4L1.5 9.5 9 8.9z"/></svg>시험이랑 연결</h2>
       <ul>
-        <li><b>기말 범위 CH07~CH12</b>(CH12는 나간 데까지, CH11 보강 제외) · <b>문제는 교재 연습문제에서 90%</b></li>
+        <li><b>기말 범위 CH07~CH12</b>(CH12는 12/3에 끝까지 나감, CH11 보강 제외) · <b>문제는 교재 연습문제에서 90%</b></li>
         <li><small>(추론)</small> 표시는 교재 해답이 없어 교재 내용으로 추론한 답에 기댄 줄이에요</li>
       </ul>
     </div>
@@ -334,6 +334,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
       <a href="#t7"><b>7장</b>SQL 응용 · 트랜잭션</a>
       <a href="#t8"><b>8장</b>정규화</a>
       <a href="#t9"><b>9장</b>E-R 모델</a>
+      <a href="#t10"><b>10장</b>데이터베이스 설계</a>
       <a href="#t12"><b>12장</b>빅데이터 · NoSQL</a>
     </nav>
   </div>
@@ -491,6 +492,62 @@ body.wr-only .cloze-box>p.rv-d{display:none}
   <div class="next"><label><input type="checkbox" data-done="t9">다 외웠어요</label></div>
 </section>
 
+<section class="ch" id="t10">
+  <div class="ch-head"><span class="ch-num">10장</span>
+    <div><h2>CH10 데이터베이스 설계 · 문제로 뽑은 이론</h2><div class="sub"><b>난이도 중 · 설계 단계 순서 · 결과물 외우기 + E-R → 릴레이션 변환 손 풀이(06 · 09 · 10)</b><br><b>설계 단계 · 변환 규칙 · ERwin 기호 외우기 + 릴레이션 변환 2문제(06 · 09) · 설계 1문제(10)</b><br>교재 연습문제 01~13번 · 사실 15줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
+  <div class="box sheet" id="sheet-t10">
+    <p class="legend">한 줄 = 문제 하나 이상을 맞히는 사실 · 괄호 = 그 사실로 맞히는 교재 문제 번호 · 많이 나오는 순</p>
+    <div class="grp"><h4>① E-R → 릴레이션 변환 <span class="ex-t">문제 8개 · 06 · 07⑤ · 07⑥ · 08③ · 08⑤ · 09 · 10 · 13</span></h4><ul>
+      <li><b>1:n 변환</b> : 1쪽 기본키를 <span class="kw">n쪽</span>에 외래키 하나로 넣고, 관계 속성도 <span class="kw">n쪽</span>으로 <small>(06 · 08⑤ · 09 · 10)</small></li>
+      <li><b>카디널리티별 변환</b> : 1:1은 어느 한쪽에 외래키 · m:n은 <span class="kw">관계 릴레이션</span>(양쪽 기본키 조합이 기본키) <small>(08③ · 10)</small></li>
+      <li><b>개체 변환</b> : 개체 하나는 <span class="kw">독립된 릴레이션 하나</span>, 밑줄 친 키 속성이 기본키 <small>(07⑤ · 09 · 10)</small></li>
+      <li><b>다중값 · 일반화</b> : 다중값은 <span class="kw">따로 릴레이션</span> · 일반화는 상위 키를 하위의 기본키로, 상위에 구분 속성 <small>(07⑥ · 13)</small></li>
+      <li><b>푸는 순서</b> (E-R → 릴레이션) : 1) 사각형마다 릴레이션 2) 1:n은 n쪽에 외래키 + 관계 속성 3) m:n만 새 릴레이션 <small>(06 · 09)</small></li>
+      <li><b>푸는 순서</b> (요구명세서) : 1) 고유 번호 명사 = 개체 2) 동사 = 관계, "여러 · 하나"로 1:n · m:n 3) 변환 후 PK · FK 표시 <small>(10)</small></li>
+    </ul></div>
+    <div class="grp"><h4>② 설계 단계 · 결과물 <span class="ex-t">문제 9개 · 01 · 02 · 03 · 04 · 07① · 08① · 08④ · 11 · 12</span></h4><ul>
+      <li><b>설계 5단계</b> : 요구사항 분석 → <span class="kw">개념적 → 논리적 → 물리적</span> 설계 → 구현, 문제가 보이면 앞 단계로 <small>(01 · 12)</small></li>
+      <li><b>단계별 결과물</b> : 요구사항 명세서 · <span class="kw">E-R 다이어그램</span> · 논리적 DB 스키마 · 물리적 DB 스키마 <small>(12)</small></li>
+      <li><b>논리적 설계</b> : E-R 다이어그램을 <span class="kw">관계형</span> 데이터 모델로 변환, <span class="kw">정규화</span>도 이 단계 <small>(04 · 08①)</small> <small>(추론)</small></li>
+      <li><b>물리적 설계</b> : 트랜잭션 <span class="kw">세부 설계</span>, 응답 시간 · 저장 공간 · 처리도 고려, 저장 구조를 SQL로 <small>(02 · 03 · 08④)</small> <small>(추론)</small></li>
+      <li><b>모델링 3단계</b> : 개념적(개체 · 관계) · 논리적(<span class="kw">릴레이션</span>) · 물리적(테이블), 모델링은 분석 · 설계는 구현에 초점 <small>(07① · 11)</small></li>
+    </ul></div>
+    <div class="grp"><h4>③ 개체 · 관계 · 속성 <span class="ex-t">문제 6개 · 05 · 07② · 07③ · 07④ · 08② · 10</span></h4><ul>
+      <li><b>개체</b> : <span class="kw">고유한 명칭</span>(이름, 번호)을 가진 명사(학생 · 강의실 · 과목), E-R의 가장 중요한 요소 <small>(05 · 07② · 08② · 10)</small></li>
+      <li><b>관계 · 속성</b> : 관계는 <span class="kw">둘 이상의 개체</span>가 필요(수강 · 상담) · 속성은 종속적이라 상위 개념이 필요 <small>(05 · 07③ · 07④)</small></li>
+    </ul></div>
+    <div class="grp"><h4>④ ERwin(IE 표기법) <span class="ex-t">문제 5개 · 07⑦ · 07⑧ · 07⑨ · 08⑥ · 08⑦</span></h4><ul>
+      <li><b>식별 관계</b> : <span class="kw">실선</span>, 자식은 둥근 사각형(약 엔터티) · 비식별 관계는 점선, 자식은 <span class="kw">직사각형</span> <small>(07⑧ · 08⑦)</small></li>
+      <li><b>엔터티 · m:n</b> : 상자 위 칸 = <span class="kw">키 속성</span> · m:n은 <span class="kw">중간 엔터티</span>와 일대다 2개로, 논리 ↔ 물리 전환 가능 <small>(07⑦ · 07⑨ · 08⑥)</small></li>
+    </ul></div>
+    <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
+  </div>
+  <details class="ref"><summary>나머지 (문제 하나에만 나오는 것 · 상식으로 걸러지는 것) <small>21줄</small></summary><div class="ref-body"><ul>
+    <li><b>설계 순서 빈칸</b> : 요구사항 분석 다음은 <span class="kw">개념적 → 논리적 → 물리적</span> 설계 <small>(01)</small></li>
+    <li><b>트랜잭션 설계</b> : 개념적 설계 = 트랜잭션 모델링 · 논리적 설계 = 인터페이스 설계 · 물리적 설계 = <span class="kw">세부 설계</span> <small>(02)</small> <small>(추론)</small></li>
+    <li><b>종속성</b> : 함수 종속은 정규화에서 따지는 것이라 <span class="kw">논리적 설계</span>의 고려 요소, 물리적 설계는 성능(응답 시간 · 저장 공간 · 트랜잭션 처리도)을 따진다 <small>(03)</small> <small>(추론)</small></li>
+    <li><b>정규화 단계</b> : 정규화는 릴레이션을 나누는 작업, 릴레이션 스키마가 만들어지는 단계가 <span class="kw">논리적 설계</span> <small>(04)</small> <small>(추론)</small></li>
+    <li><b>개체 타입 예</b> : 학생 · 강의실 · 과목 · 교수는 개체(명사), 수강 · 상담 · 지도는 <span class="kw">관계</span>(행위) <small>(05)</small></li>
+    <li><b>06 변환 결과</b> : A(<u>a1</u>, a2) · B(<u>b1</u>, b2, <span class="kw">a1, c1</span>), 1쪽 A의 키 a1과 관계 속성 c1이 N쪽 B로 <small>(06)</small></li>
+    <li><b>모델링 · 설계</b> : 데이터베이스 모델링은 <span class="kw">분석</span>, 데이터베이스 설계는 <span class="kw">구현</span>에 초점 <small>(07①)</small> <small>(추론)</small></li>
+    <li><b>가장 중요한 요소</b> : <span class="kw">개체</span>, 개념적 설계는 개체 정의부터 시작하고 관계 · 속성은 개체가 있어야 붙는다 <small>(07②)</small> <small>(추론)</small></li>
+    <li><b>속성</b> : 실세계에서 <span class="kw">종속적 존재</span>이므로 반드시 상위 개념(개체 · 관계)이 필요 <small>(07④)</small></li>
+    <li><b>다중값 속성 변환</b> : 별도 릴레이션을 만들고 <span class="kw">원래 개체의 기본키 + 다중값 속성</span>을 묶어 기본키 <small>(07⑥)</small></li>
+    <li><b>ERwin 모델 유형</b> : Logical · Physical이 있어 논리적 모델링과 물리적 모델링을 <span class="kw">서로 연계해 전환</span>하며 진행 <small>(07⑦)</small> <small>(추론)</small></li>
+    <li><b>보통의 관계선</b> : 대부분 강 엔터티끼리라 <span class="kw">비식별(점선)</span>, 식별(실선)은 약 엔터티를 만들 때 <small>(07⑧)</small></li>
+    <li><b>08 빈칸 답</b> : ① <span class="kw">관계형</span> · ② <span class="kw">개체</span> · ③ <span class="kw">카디널리티</span> · ④ <span class="kw">물리적</span> <small>(08① · 08② · 08③ · 08④)</small></li>
+    <li><b>08 빈칸 답</b> : ⑤ 일대다 관계 자체는 하나의 <span class="kw">외래</span>키 속성 · ⑥ <span class="kw">중간</span> 엔터티 · ⑦ <span class="kw">둥근</span> · <span class="kw">직</span>사각형 <small>(08⑤ · 08⑥ · 08⑦)</small></li>
+    <li><b>09 변환 결과</b> : 교수(<u>교번</u>, 이름, 전공) · 학생(<u>학번</u>, 이름, <span class="kw">지도교수교번, 학점</span>), 지도 관계는 릴레이션이 되지 않는다 <small>(09)</small></li>
+    <li><b>10 개체 · 관계</b> : 회사 · 주차장 · 주차면(약개체) · 직원, 임대 = 회사 <span class="kw">m : 주차장 n</span> · 구성 = 주차장 1 : 주차면 n · 소속 = 회사 1 : 직원 n · 지정 = 직원 1 : 주차면 1 <small>(10)</small> <small>(추론)</small></li>
+    <li><b>10 릴레이션</b> : m:n인 <span class="kw">임대</span>(<u>회사명</u>, <u>주차장이름</u>)만 새 릴레이션, 주차면(<u>주차장이름</u>, <u>일련번호</u>), 지정 기간은 직원 쪽 <small>(10)</small> <small>(추론)</small></li>
+    <li><b>1:1 관계 속성</b> : 외래키를 넣은 쪽 릴레이션으로 같이 옮긴다 <small>(10)</small></li>
+    <li><b>모델링 3단계 답안</b> : 개념적 모델링은 현실 세계를 <span class="kw">개체와 관계</span>의 개념적 구조로, 논리적 모델링은 릴레이션의 논리적 구조로, 물리적 모델링은 실제 테이블의 물리적 구조로 <small>(11)</small></li>
+    <li><b>설계 과정 답안</b> : 요구사항 분석(명세서) · 개념적 설계(E-R 다이어그램) · 논리적 설계(논리적 스키마) · 물리적 설계(물리적 스키마) · 구현, <span class="kw">반복</span> 과정 <small>(12)</small></li>
+    <li><b>일반화 변환 예</b> : 의사(<u>의사번호</u>, 이름, 진료과목, <span class="kw">구분</span>) · 전문의(<u>의사번호</u>, 근무기간) · 전공의(<u>의사번호</u>, 수련기간) <small>(13)</small></li>
+  </ul></div></details>
+  <div class="next"><label><input type="checkbox" data-done="t10">다 외웠어요</label></div>
+</section>
+
 <section class="ch" id="t12">
   <div class="ch-head"><span class="ch-num">12장</span>
     <div><h2>CH12 빅데이터 · NoSQL · 문제로 뽑은 이론</h2><div class="sub"><b>난이도 하 · 외우면 끝(3V · NoSQL 4유형 · 장점), 손 풀이 없음</b><br>교재 연습문제 01~18번 · 사실 14줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
@@ -520,8 +577,8 @@ body.wr-only .cloze-box>p.rv-d{display:none}
     </ul></div>
     <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
   </div>
-  <details class="ref"><summary>나머지 (아직 안 나간 부분 · 문제 하나에만 나오는 것 · 상식으로 걸러지는 것) <small>38줄</small></summary><div class="ref-body">
-    <h4>아직 안 나간 부분 (마이닝 · 시각화, 12/1까지) · 13 · 14 · 16⑤ · 17⑤ · 17⑥</h4><ul>
+  <details class="ref"><summary>나머지 (12/3에 나간 마이닝 · 시각화 · 문제 하나에만 나오는 것)  <small>38줄</small></summary><div class="ref-body">
+    <h4>12/3 마지막 수업에서 나간 부분 (마이닝 · 시각화, 범위 포함) · 13 · 14 · 16⑤ · 17⑤ · 17⑥</h4><ul>
       <li><b>오피니언 마이닝</b> : 주관적인 의견이 포함된 데이터로부터 사용자의 의견과 <span class="kw">감정 패턴</span>을 분석하는 기법 <small>(14)</small></li>
       <li><b>오피니언 마이닝의 다른 이름</b> : 긍정적인지 부정적인지 분석할 수 있어 <span class="kw">감성 분석</span> <small>(14)</small></li>
       <li><b>오피니언 마이닝이 하는 일</b> : 웹사이트나 소셜 미디어의 여론이나 의견을 분석하여 객관적 정보로 재가공 <small>(14)</small></li>
@@ -567,7 +624,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
   <div class="next"><label><input type="checkbox" data-done="t12">다 외웠어요</label></div>
 </section>
 </main>
-<footer>데이터베이스 · 기말 문제로 뽑은 이론 · 교재 CH07 · CH08 · CH09 · CH12 연습문제 기준 · 진행률은 이 브라우저에만 저장됩니다.</footer>
+<footer>데이터베이스 · 기말 문제로 뽑은 이론 · 교재 CH07 · CH08 · CH09 · CH10 · CH12 연습문제 기준 · 진행률은 이 브라우저에만 저장됩니다.</footer>
 <script>
 /* study-html v3 공통 스크립트 */
 (function () {
