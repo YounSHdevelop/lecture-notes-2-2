@@ -373,7 +373,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
     <li><b>ROLLBACK</b> : 트랜잭션을 실행 이전 상태로 되돌리기 위해 작업 취소를 선언하는 <span class="kw">복귀 연산</span> (SAVEPOINT는 중간 저장 지점, START TRANSACTION은 시작 명령) <small>(15)</small></li>
     <li><b>REDO</b> (재실행, 롤포워드) : 장애 전에 <span class="kw">커밋된</span> 트랜잭션을 로그 순서대로 다시 실행해 결과를 반영 <small>(21)</small></li>
     <li><b>UNDO</b> (취소, 롤백) : <span class="kw">커밋하지 못한</span> 트랜잭션을 로그의 역순으로 취소해 시작 전 상태로 되돌림 <small>(21)</small></li>
-    <li><b>로그 먼저 쓰기</b> (WAL, Write-Ahead Logging, 교재 그림 "로그먼저쓰기 규약") : 변경된 데이터 페이지가 데이터베이스 파일에 쓰이기 전에 <span class="kw">로그 파일에 먼저</span> 기록되어야 하는 특성 <small>(14⑦)</small> <small>(추론)</small></li>
+    <li><b>로그 먼저 쓰기</b> (WAL, Write-Ahead Logging, 교재 그림 "로그먼저쓰기 규약") : 변경된 데이터 페이지가 데이터베이스 파일에 쓰이기 전에 <span class="kw">로그 파일에 먼저</span> 기록되어야 하는 특성 <small>(14⑦)</small></li>
     <li><b>숫자 함수</b> : <span class="kw">ABS</span>(절댓값) · CEIL(올림) · ROUND(반올림), ABS(-17), CEIL(3.28), ROUND(88.6667, 2)는 17, 4, 88.67 <small>(16)</small></li>
     <li><b>문자 함수</b> : <span class="kw">CONCAT</span>(이어 붙이기) · RIGHT · LEFT(끝에서 몇 글자 자르기) · SUBSTRING(중간 자르기) · LENGTH(길이) <small>(16)</small></li>
     <li><b>날짜 · 시간 함수</b> : <span class="kw">NOW</span>(현재 날짜와 시간) · CURRENT_DATE(현재 날짜) · YEAR(연도만 꺼내기) <small>(16)</small></li>
@@ -480,7 +480,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
     <li><b>1 : N 읽기</b> : 동아리 1 : 학생 N = 동아리 하나에 학생 여럿, <span class="kw">학생 한 명은 동아리 하나</span>에만 <small>(04)</small></li>
     <li><b>카디널리티 · 차수 · 참여</b> : 1:1 · 1:N · M:N = 카디널리티, 1진 · 2진 · 3진 = 차수, 전체 · 부분 = 참여 <small>(09⑤ · 12)</small></li>
     <li><b>강개체 · 약개체 사이 관계</b> : 보통 일대다의 <span class="kw">식별</span> 관계 <small>(09③)</small></li>
-    <li><b>요구명세서 푸는 순서(전체)</b> : 1) 고유한 번호를 가진 명사 = 개체(사각형) 2) 그 개체의 정보 = 속성(타원) 3) 동사(소속된다 · 근무했던 · 수강한다 · 강의한다 · 지도한다) = 관계(마름모) 4) 카디널리티 정하기 5) "1명 이상 · 반드시 · 오직"이면 이중선 6) 관계를 맺어야 생기는 정보는 관계에 붙이기 <small>(13-1 · 13-2)</small></li>
+    <li><b>요구명세서 푸는 순서(전체)</b> : 1) 고유한 번호를 가진 명사 = 개체(사각형) 2) 그 개체의 정보 = 속성(타원) 3) 동사(소속된다 · 근무했던 · 수강한다 · 강의한다 · 지도한다) = 관계(마름모) 4) 카디널리티 정하기 5) "1명 이상 · 반드시"처럼 빠짐없이 참여하면 이중선("오직 한"은 숫자 1을 정하는 말) 6) 관계를 맺어야 생기는 정보는 관계에 붙이기 <small>(13-1 · 13-2)</small></li>
     <li><b>키 고르기</b> : "<span class="kw">고유한 · 유일한</span>"이 붙은 번호가 키, 이름 · 부서이름은 겹칠 수 있어 키가 아니다 <small>(13-1 · 13-2)</small></li>
     <li><b>카디널리티 정하기</b> : 양쪽 다 "여러"면 M:N, 한쪽만 "여러"면 1:N, 양쪽 다 "오직 한"이면 <span class="kw">1:1</span> <small>(13-1 · 13-2)</small></li>
     <li><b>개체(키)</b> : 직원(<span class="kw">사번</span>) · 부서(부서번호) · 학생(학번) · 교수(교수번호) · 과목(과목번호) <small>(13-1 · 13-2)</small> <small>(추론)</small></li>
@@ -494,7 +494,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
 
 <section class="ch" id="t10">
   <div class="ch-head"><span class="ch-num">10장</span>
-    <div><h2>CH10 데이터베이스 설계 · 문제로 뽑은 이론</h2><div class="sub"><b>난이도 중 · 설계 단계 순서 · 결과물 외우기 + E-R → 릴레이션 변환 손 풀이(06 · 09 · 10)</b><br><b>설계 단계 · 변환 규칙 · ERwin 기호 외우기 + 릴레이션 변환 2문제(06 · 09) · 설계 1문제(10)</b><br>교재 연습문제 01~13번 · 사실 15줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
+    <div><h2>CH10 데이터베이스 설계 · 문제로 뽑은 이론</h2><div class="sub"><b>난이도 중 · 설계 단계 · 변환 규칙 · ERwin 기호 외우기 + 릴레이션 변환 2문제(06 · 09) · 설계 1문제(10)</b><br>교재 연습문제 01~13번 · 사실 15줄 · 키워드 가리기 → 노란 칸을 눌러 확인</div></div></div>
   <div class="box sheet" id="sheet-t10">
     <p class="legend">한 줄 = 문제 하나 이상을 맞히는 사실 · 괄호 = 그 사실로 맞히는 교재 문제 번호 · 많이 나오는 순</p>
     <div class="grp"><h4>① E-R → 릴레이션 변환 <span class="ex-t">문제 8개 · 06 · 07⑤ · 07⑥ · 08③ · 08⑤ · 09 · 10 · 13</span></h4><ul>
@@ -510,15 +510,15 @@ body.wr-only .cloze-box>p.rv-d{display:none}
       <li><b>단계별 결과물</b> : 요구사항 명세서 · <span class="kw">E-R 다이어그램</span> · 논리적 DB 스키마 · 물리적 DB 스키마 <small>(12)</small></li>
       <li><b>논리적 설계</b> : E-R 다이어그램을 <span class="kw">관계형</span> 데이터 모델로 변환, <span class="kw">정규화</span>도 이 단계 <small>(04 · 08①)</small> <small>(추론)</small></li>
       <li><b>물리적 설계</b> : 트랜잭션 <span class="kw">세부 설계</span>, 응답 시간 · 저장 공간 · 처리도 고려, 저장 구조를 SQL로 <small>(02 · 03 · 08④)</small> <small>(추론)</small></li>
-      <li><b>모델링 3단계</b> : 개념적(개체 · 관계) · 논리적(<span class="kw">릴레이션</span>) · 물리적(테이블), 모델링은 분석 · 설계는 구현에 초점 <small>(07① · 11)</small></li>
+      <li><b>모델링 3단계</b> : 개념적(개체 · 관계) · 논리적(<span class="kw">릴레이션</span>) · 물리적(테이블), 모델링은 분석 · 설계는 구현에 초점 <small>(07① · 11)</small> <small>(07①은 추론)</small></li>
     </ul></div>
     <div class="grp"><h4>③ 개체 · 관계 · 속성 <span class="ex-t">문제 6개 · 05 · 07② · 07③ · 07④ · 08② · 10</span></h4><ul>
-      <li><b>개체</b> : <span class="kw">고유한 명칭</span>(이름, 번호)을 가진 명사(학생 · 강의실 · 과목), E-R의 가장 중요한 요소 <small>(05 · 07② · 08② · 10)</small></li>
+      <li><b>개체</b> : <span class="kw">고유한 명칭</span>(이름, 번호)을 가진 명사(학생 · 강의실 · 과목), E-R의 가장 중요한 요소 <small>(05 · 07② · 08② · 10)</small> <small>(07②는 추론)</small></li>
       <li><b>관계 · 속성</b> : 관계는 <span class="kw">둘 이상의 개체</span>가 필요(수강 · 상담) · 속성은 종속적이라 상위 개념이 필요 <small>(05 · 07③ · 07④)</small></li>
     </ul></div>
     <div class="grp"><h4>④ ERwin(IE 표기법) <span class="ex-t">문제 5개 · 07⑦ · 07⑧ · 07⑨ · 08⑥ · 08⑦</span></h4><ul>
       <li><b>식별 관계</b> : <span class="kw">실선</span>, 자식은 둥근 사각형(약 엔터티) · 비식별 관계는 점선, 자식은 <span class="kw">직사각형</span> <small>(07⑧ · 08⑦)</small></li>
-      <li><b>엔터티 · m:n</b> : 상자 위 칸 = <span class="kw">키 속성</span> · m:n은 <span class="kw">중간 엔터티</span>와 일대다 2개로, 논리 ↔ 물리 전환 가능 <small>(07⑦ · 07⑨ · 08⑥)</small></li>
+      <li><b>엔터티 · m:n</b> : 상자 위 칸 = <span class="kw">키 속성</span> · m:n은 <span class="kw">중간 엔터티</span>와 일대다 2개로, 논리 ↔ 물리 전환 가능 <small>(07⑦ · 07⑨ · 08⑥)</small> <small>(07⑦은 추론)</small></li>
     </ul></div>
     <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
   </div>
@@ -559,7 +559,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
       <li><b>NoSQL 장점</b> : 유연성 · 확장성 · <span class="kw">경제성</span> · 가용성 (유 · 확 · 경 · 가) <small>(11)</small></li>
       <li><b>유연성 · 가용성</b> : 비고정 스키마라 반정형 · 비정형 저장 · 사본 <span class="kw">자동 복제</span>로 중단 없음 <small>(11 · 18)</small></li>
       <li><b>NoSQL 4유형</b> : 키-값(가장 간단) · 문서 · 컬럼 패밀리 · <span class="kw">그래프</span>(노드 · 링크) <small>(12 · 16④)</small></li>
-      <li><b>18번 답 쓰는 순서</b> : 1) SQL은 관계형 · 고정 스키마 · 정형 · ACID · 수직 확장 2) NoSQL은 비관계형 · 유연한 스키마 · 반정형/비정형 · 수평 확장 · 자동 복제 3) 둘은 상호 보완 <small>(18)</small></li>
+      <li><b>18번 답 쓰는 순서</b> : 1) SQL은 관계형 · 고정 스키마 · 정형 · 수직 확장(고비용) · 무결성 보장 2) NoSQL은 비관계형 · 유연한 스키마 · 반정형/비정형 · 수평 확장(저비용) · 무결성 완화 3) 둘은 상호 보완 <small>(18)</small></li>
     </ul></div>
     <div class="grp"><h4>② 빅데이터 특성 · 데이터 과학 <span class="ex-t">문제 4개 · 02 · 03 · 08 · 17①</span></h4><ul>
       <li><b>빅데이터 3V</b> : <span class="kw">규모 · 다양성 · 속도</span> (규 · 다 · 속) <small>(03 · 08)</small></li>
@@ -579,7 +579,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
       <li><b>데이터 마이닝</b> : 데이터 집합에서 의미 있는 <span class="kw">통계적 규칙이나 패턴</span>을 찾아 새 가치를 얻는 기법 <small>(17⑤)</small></li>
       <li><b>군집 · 분류 · 연관</b> : 군집 = <span class="kw">사전 지식 없이</span> 유사성으로 묶기 · 분류 = 미리 정의된 범주로 나누기 · 연관 = 발생 빈도로 연관성 찾기(패턴 분석) <small>(13)</small></li>
       <li><b>오피니언 · 소셜 마이닝</b> : 오피니언 = 주관적 의견의 <span class="kw">감정 패턴</span> 분석(감성 분석) · 소셜 = 사회 연결망 · 인간관계 분석 <small>(14)</small> <small>(추론)</small></li>
-      <li><b>예측에 쓰는 기법</b> : 장바구니 분석 · 의사결정나무 · <span class="kw">신경망 모델</span> · 시계열 분석 <small>(16⑤)</small></li>
+      <li><b>예측에 쓰는 기법</b> : 장바구니 분석 · 의사결정나무 · <span class="kw">신경망 모델</span> · 시계열 분석 (장바구니 분석은 연관 분석 예지만 교재는 예측 기법에도 넣음) <small>(16⑤)</small></li>
       <li><b>인포그래픽</b> : <span class="kw">정보</span> + 그래픽 합성어, 분석 결과를 그래픽과 텍스트로 시각적으로 표현 <small>(17⑥)</small></li>
     </ul></div>
     <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
