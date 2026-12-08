@@ -450,7 +450,7 @@ body.wr-only .cloze-box>p.rv-d{display:none}
 
   <section class="ch" id="c5">
     <div class="ch-head"><span class="ch-num">5장</span>
-      <div><h2>줄 선 프로세스들, CPU는 누구부터 줄까?</h2><div class="sub">선점 / 비선점 ★★★★★ · FCFS → SJF → HRN → RR → MLQ → MLFQ · 대기 시간 계산</div></div></div>
+      <div><h2>줄 선 프로세스들, CPU는 누구부터 줄까?</h2><div class="sub">선점 / 비선점 ★★★★★ · FCFS → SJF → HRN → RR → MLQ → MLFQ · 멀티프로세서 · 계산식과 교재 예제</div></div></div>
     <div class="box sheet" id="sheet-5">
       <p class="legend">한 줄에 "단어 : 뜻" 하나 · 노란 칸 = 떠올릴 것 · ★ 교수님 강조</p>
       <div class="grp"><ul>
@@ -470,10 +470,37 @@ body.wr-only .cloze-box>p.rv-d{display:none}
         <li><b>MLFQ</b> (다단계 피드백 큐) ★ : 우선순위 <span class="kw">변동</span>, CPU를 쓰면 낮아지고 아래 큐일수록 타임 슬라이스가 커지며 <span class="kw">맨 아래는 FCFS</span></li>
         <li><b>대기 시간</b> : 시작 시각 − 도착 시각, 나눠 실행되면 구간마다 "이번 시작 − 지난번 멈춘 시각"을 더한다</li>
         <li><b>반환 시간</b> : 끝난 시각 − 도착 시각 (= 대기 + 실행)</li>
-        <li><b>CPU 선호도</b> ★ : 같은 프로세스의 스레드를 계속 <span class="kw">같은 코어</span>에서 실행해 캐시를 활용</li>
-        <li><b>작업 훔치기</b> ★ : 스레드가 많은 큐에서 빈 큐로 작업을 가져오는 기법, CPU 선호도를 해침</li></ul></div>
+</ul></div>
+      <div class="grp"><h4>멀티프로세서 스케줄링 (10/14)</h4><ul>
+        <li><b>CPU 선호도</b> ★ : 같은 프로세스의 스레드를 계속 <span class="kw">같은 코어</span>에서 실행해 캐시를 계속 활용 (프로세스 · 코어 · 캐시 선호도)</li>
+        <li><b>SQMS</b> (단일 큐) : 모든 스레드를 <span class="kw">한 큐</span>에, 로드 밸런싱이 수월하지만 CPU 선호도 구현이 어려움</li>
+        <li><b>MQMS</b> (다중 큐) : <span class="kw">코어마다 큐</span>, CPU 선호도는 쉽지만 부하 불균형이 생김</li>
+        <li><b>작업 훔치기</b> ★ : 스레드가 많은 큐에서 <span class="kw">빈 큐로 작업을 가져오는</span> 기법, MQMS의 불균형을 풀지만 CPU 선호도를 해침</li></ul></div>
+      <div class="grp"><h4>계산식 (선점 · 비선점) ★ "평균 대기 시간 계산 문제는 나온다"</h4><ul>
+        <li><b>푸는 순서</b> : ① 간트 차트(누가 언제부터 언제까지) → ② 프로세스마다 대기 시간 → ③ 더해서 <span class="kw">합</span>, 개수로 나눠 <span class="kw">평균</span></li>
+        <li><b>대기 시간</b> : <span class="kw">시작 시각 − 도착 시각</span></li>
+        <li><b>나눠 실행된 경우의 대기 시간</b> (RR · SRT) : 구간마다 <span class="kw">이번 시작 − 지난번 멈춘 시각</span>을 구해 모두 더한다 (첫 구간은 시작 − 도착)</li>
+        <li><b>반환 시간</b> : <span class="kw">끝난 시각 − 도착 시각</span> (= 대기 + 실행)</li>
+        <li><b>비선점형이 고르는 시점</b> : <span class="kw">앞 작업이 끝났을 때</span>, 그때 도착해 있는 것 중에서 고른다 (FCFS · SJF · HRN)</li>
+        <li><b>선점형이 고르는 시점</b> : <span class="kw">타임 슬라이스가 끝났을 때</span> (RR · SRT), 아직 도착 안 한 프로세스는 고를 수 없다</li>
+        <li><b>FCFS</b> : 도착한 순서대로 끝날 때까지</li>
+        <li><b>SJF</b> : 앞 작업이 끝났을 때 도착해 있는 것 중 <span class="kw">실행 시간이 가장 짧은</span> 것</li>
+        <li><b>HRN</b> : 앞 작업이 끝났을 때 <span class="kw">응답률 = (대기 + 실행) ÷ 실행</span>이 가장 큰 것, 대기 = 지금 시각 − 도착 시각</li>
+        <li><b>RR</b> : 도착 순서대로 타임 슬라이스만큼, 안 끝나면 <span class="kw">큐 맨 뒤로</span></li>
+        <li><b>SRT</b> : 타임 슬라이스가 끝날 때마다 <span class="kw">남은 시간이 가장 적은</span> 것</li>
+        <li><b>합으로 물을 수도</b> : 교수님 "평균 대신 총 대기 시간의 합으로 낼 수도 있다", 문맥 교환 시간은 빼고 계산</li></ul></div>
       <div class="btns"><button class="btn" type="button" data-note="hide">키워드 가리기</button><button class="btn" type="button" data-note="show">모두 보기</button></div>
     </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>교재 예제 P1(도착 0, 실행 30) · P2(3, 18) · P3(6, 9)</th><th>간트 차트</th><th>대기 시간</th><th>합 · 평균</th></tr></thead>
+      <tbody>
+        <tr><td><b>FCFS</b> (비선점)</td><td>P1 0~30 → P2 30~48 → P3 48~57</td><td>P1 0 · P2 30−3=27 · P3 48−6=42</td><td>69 · 23</td></tr>
+        <tr><td><b>SJF</b> (비선점)</td><td>P1 0~30 → P3 30~39 → P2 39~57</td><td>P1 0 · P3 30−6=24 · P2 39−3=36</td><td>60 · 20</td></tr>
+        <tr><td><b>HRN</b> (비선점)</td><td>30 시점 응답률 P2 (27+18)÷18 = 2.5, P3 (24+9)÷9 ≈ 3.67 → P1 0~30 → P3 30~39 → P2 39~57</td><td>P1 0 · P3 24 · P2 36</td><td>60 · 20</td></tr>
+        <tr><td><b>RR</b> (선점, 10ms)</td><td>P1 0~10 → P2 10~20 → P3 20~29 → P1 29~39 → P2 39~47 → P1 47~57</td><td>P1 0 · P2 10−3=7 · P3 20−6=14 · P1 29−10=19 · P2 39−20=19 · P1 47−39=8</td><td>67 · 22.33</td></tr>
+        <tr><td><b>SRT</b> (선점, 10ms)</td><td>P1 0~10 (남은 20) → P3 10~19 → P2 19~37 → P1 37~57</td><td>P1 0 · P3 10−6=4 · P2 19−3=16 · P1 37−10=27</td><td>47 · 15.66</td></tr>
+      </tbody>
+    </table></div>
     <div class="next"><label><input type="checkbox" data-done="c5">외웠어요</label><a href="#c6">6장으로 →</a></div>
   </section>
 
